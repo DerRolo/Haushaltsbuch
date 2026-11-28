@@ -71,6 +71,17 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Binance per API (ab 4.15)
+Buchen → Importieren → **Binance (API)**. Die App ruft Binance direkt vom Gerät ab, ohne Server dazwischen.
+- **Schlüssel:** In Binance unter Konto → API-Verwaltung einen Schlüssel mit **nur Leserechten** anlegen. Schlüssel und Secret liegen nur auf dem Gerät (`localStorage` `kb-bn`), nie im GitHub-Repository und nicht im Backup. „Schlüssel löschen“ entfernt sie.
+- **Was geholt wird (einzeln abwählbar):** Ein-/Auszahlungen (Krypto mit Hash, Euro, Karten-/Bankkäufe), Spot-Trades, Convert, Kleinstbeträge (→ BNB), Rewards/Airdrops und Simple Earn. Zusätzlich die Bestände (Spot, Funding, Earn).
+- **Vorschau statt Automatik:** Alles landet in der üblichen Import-Vorschau. Gebucht wird erst nach „Importieren“. Schon vorhandene Buchungen (auch aus der CSV) werden erkannt.
+- **Gebühren:** Auszahlungen: Betrag minus Gebühr wird übertragen, die Gebühr getrennt beim Sender gebucht. Kartenkäufe: Gebühr getrennt vom Kaufpreis.
+- **Abgleich:** Nach dem Import werden die Binance-Bestände mit dem Wallet verglichen. Abweichungen erscheinen bei den Auffälligkeiten.
+- **Trades:** Binance liefert Trades nur je Handelspaar. Die App prüft Paare zu allen Coins, die sie bei Bestand, Ein-/Auszahlungen, Convert und Rewards findet. „Weitere Coins“ und „Gründlich“ erweitern die Suche für Coins, die komplett verkauft wurden.
+- **EUR-Werte:** Aus Binance-Kursen zum Zeitpunkt (geschätzt). Mit „EUR-Werte später holen“ geht der Abruf schneller, die Werte fehlen dann zunächst.
+- **Grenzen:** Nicht getestet gegen das echte Konto (Entwicklung ohne Netzzugang). Pro Abruf werden mehrere hundert Anfragen gestellt. Delistete Paare werden evtl. nicht gefunden. Nicht-EUR-Fiat wird übersprungen.
+
 ### Version und Updates
 - Oben rechts steht die Version (zum Beispiel `v4.9`). Unten in den Einstellungen zeigt „Version … Details und Updates“ App-Version, Build-Nummer der APK, Plattform und Repository.
 - **Nach Update suchen** (nur sinnvoll in der Android-App) liest die neueste **Release** im öffentlichen GitHub-Repository. Gibt es eine neuere APK, erscheint „Update verfügbar“ mit **Installieren**. Die App lädt die Datei selbst herunter (mit Prozentanzeige) und startet die Installation. Du bestätigst nur noch einmal im Android-Dialog. Beim ersten Mal fragt Android, ob die App „Apps installieren“ darf. Ohne den eingebauten Installer (ältere APK) öffnet der Knopf stattdessen den Browser-Download. Optional sucht die App beim Start von selbst (höchstens alle 12 Stunden).
@@ -94,6 +105,7 @@ Der Buchen-Knopf ist grau, bis Datum, Betrag, Von, Nach und Kategorie ausgefüll
 - Ein Wallet kann **mehrere öffentliche Adressen** in verschiedenen Netzwerken haben. Das Netzwerk wählst du aus einer Liste mit Logos.
 - Ein Wallet kann einem anderen Menschen gehören („Verwahrt bei"), zum Beispiel Familie. Anteile lassen sich ausweisen („Mit anderen geteilt").
 - **Vergleich bei ähnlichen Buchungen:** Fund aus der Blockchain und deine vorhandene Buchung stehen untereinander mit Pfeil, Menge, Datum und Hash. „Ja, dieselbe Transaktion“ verbindet beide und übernimmt Hash, Gegenadresse und Gebühr.
+- **Netzwerk automatisch erkennen:** In der Netzwerk-Auswahl einer 0x-Adresse prüft **„🔍 Netzwerk automatisch erkennen“** alle EVM-Chains (Ethereum, BNB Chain, Polygon, Arbitrum, Optimism, Base, Avalanche) auf Guthaben und Transaktionen. Aktive Netzwerke lassen sich einzeln wählen oder alle zusammen übernehmen. Ein Netzwerkname im Feld passt nur, wenn die Adresse dazu passt.
 - **Netzwerk:** Bei einer eingetragenen Adresse zeigt die Auswahl nur passende Netzwerke. BEP2-Adressen (`bnb1…`) werden erkannt, die Chain ist aber eingestellt; bitte die 0x-Adresse (BNB Chain, BEP20) nutzen.
 - **Löschen oder zusammenführen:** Im Wallet-Editor gibt es **Zusammenführen** (Buchungen wandern in ein anderes Wallet) und **Wallet löschen** (mit Rückfrage und Rückgängig; Buchungen des Wallets werden mitgelöscht).
 - **Status:** aktiv, archiviert, tot, gehackt, infiltriert. Tote und gehackte Wallets zählen nicht zum Portfolio, ihre Buchungen bleiben für die Steuer erhalten.

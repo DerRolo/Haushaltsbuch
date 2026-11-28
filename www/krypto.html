@@ -379,8 +379,11 @@ I18N.add({"⚡ Ähnliche Buchung gefunden":"⚡ Similar booking found","Gefunden
 I18N.add({"Mit dem Daten-Repository verbinden":"Connect to the data repository","Oder von Hand":"Or manually","Name des Daten-Repositorys":"Name of the data repository","Mit Code verbinden":"Connect with code","Gleicher Zugang wie das Haushaltsbuch":"Same access as the household book","Bitte den Kopplungscode einfügen.":"Please paste the pairing code.","Bitte Benutzername und Token ausfüllen.":"Please enter user name and token."});
 I18N.add({"🔒 Haushaltsbuch und Krypto-Buch nutzen getrennte Repositories. Die App schreibt nie in ein Repository mit Daten der anderen App.":"🔒 Household book and crypto book use separate repositories. The app never writes to a repository containing the other app's data."});
 I18N.add({"Design":"Design","Hell oder dunkel":"Light or dark","Farbschema":"Color scheme","System":"System","Hell":"Light","Dunkel":"Dark","Ozean":"Ocean","Wald":"Forest","Sonnenuntergang":"Sunset","Lavendel":"Lavender","Rosé":"Rosé","Graphit":"Graphite","Sepia":"Sepia","AMOLED-Schwarz":"AMOLED black"});
+I18N.add({"🔍 Netzwerk automatisch erkennen":"🔍 Detect network automatically","Eine Adresse mit 0x gibt es auf vielen Chains gleichzeitig. Die App prüft, wo sie benutzt wird.":"An address starting with 0x exists on many chains at once. The app checks where it is used.","Ergebnis":"Result"});
+I18N.add({"Binance (API)": "Binance (API)", "Direkt von Binance abrufen (nur Lesezugriff, Schlüssel bleibt auf dem Gerät)": "Fetch directly from Binance (read-only, the key stays on this device)", "Das kann bei vielen Jahren ein paar Minuten dauern. Bitte die App offen lassen.": "With many years of history this can take a few minutes. Please keep the app open.", "Abbrechen": "Cancel", "API-Schlüssel": "API key", "Secret": "Secret", "Abrufen ab": "Fetch from", "Weitere Coins (optional)": "More coins (optional)", "z. B. DOGE, SHIB": "e.g. DOGE, SHIB", "Was soll geholt werden?": "What should be fetched?", "Ein- und Auszahlungen (Krypto und Euro, Kartenkäufe)": "Deposits and withdrawals (crypto and euro, card purchases)", "Trades (Spot)": "Trades (spot)", "Convert und Kleinstbeträge": "Convert and dust", "Earn und Rewards": "Earn and rewards", "Gründlich: auch alle EUR- und USDT-Paare prüfen (dauert länger)": "Thorough: also check all EUR and USDT pairs (takes longer)", "EUR-Werte später holen (schneller)": "Fetch EUR values later (faster)", "Gebucht wird nichts von selbst. Du siehst zuerst eine Vorschau. Bestände von Binance werden danach mit deinem Wallet verglichen.": "Nothing is booked automatically. You see a preview first. Binance balances are then compared with your wallet.", "Von Binance abrufen": "Fetch from Binance", "Schlüssel löschen": "Delete key", "Lege bei Binance unter Konto → API-Verwaltung einen Schlüssel an. <b>Nur „Lesen aktivieren“</b>, alles andere (Handel, Auszahlung, Transfers) bleibt aus. Schlüssel und Secret bleiben auf diesem Gerät. Sie werden nicht in GitHub gespeichert und nicht gesichert.": "In Binance go to Account → API Management and create a key. <b>Enable reading only</b>; everything else (trading, withdrawals, transfers) stays off. Key and secret stay on this device. They are not stored in GitHub and not backed up."});
 </script>
 <script src="upd.js"></script>
+<script src="bn.js"></script>
 <script src="ghk.js"></script>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/jspdf.plugin.autotable.min.js"></script>
@@ -473,6 +476,8 @@ function parseBinance(text){const rows=csvRows(text.replace(/^\ufeff/,'')),H=row
     if(!(ex>0)||!(am>0))return{err:'Zeile nicht lesbar: '+r.join(',')};
     const fx=r[ix('Fee')].trim(),fcand=[...new Set(['BNB',q,base,'BUSD','USDT'])].find(c=>fx.endsWith(c));
     fills.push({no:r[ix('Order No')],t:r[ix('Time')].trim().replace(' ','T'),side:r[ix('Side')].toUpperCase(),base,q,ex,am,p:am/ex,fc:fcand||'?',fs:fcand?cut(fx,fcand):0})}
+  return binAgg(fills)}
+function binAgg(fills){
   const ms=t=>Date.parse(t+'Z'),STB=['USDT','BUSD','USDC'];
   const px=(c,t,d)=>{if(c==='EUR')return 1;if(d<0)return null;const T=ms(t),WIN=(STB.includes(c)?90:7)*864e5;
     const cand=fills.filter(f=>(f.base===c||f.q===c)&&Math.abs(ms(f.t)-T)<=WIN).sort((a,b)=>Math.abs(ms(a.t)-T)-Math.abs(ms(b.t)-T)).slice(0,6);
@@ -810,14 +815,15 @@ const ghCard=()=>{if(!KB)return'';if(db){const c=KB.ghLoad();return`<div class="
   ${hb?`<div class="card"><h3>Gleicher Zugang wie das Haushaltsbuch</h3><div class="small muted">Nutzt denselben GitHub-Benutzer und Token <b>(${esc(hb.owner)})</b>, du musst nichts eintippen. Die Krypto-Daten kommen in ein eigenes Repository <b>krypto-daten</b>, damit sich beide Apps nicht gegenseitig überschreiben.</div><div class="btns"><button class="btn" data-act="ghHb" style="flex:1">Mit Zugang des Haushaltsbuchs verbinden</button></div></div>`:''}
   <div class="card"><div class="small muted" style="margin:0">🔒 <b>Haushaltsbuch und Krypto-Buch bleiben streng getrennt:</b> Jede App braucht ein <b>eigenes</b> Repository. Die App verweigert das Verbinden mit einem Repository, das Daten der anderen App enthält, und schreibt dort nie. Ein gemeinsames Repository ist vielleicht später möglich.</div></div><div id="gh-err" class="small neg"></div>`};
 const dispCard=()=>`<div class="card"><h3>Darstellung ${inf('d','Zahlenformat nur für das Krypto-Buch. Das Haushaltsbuch hat sein eigenes. <b>Beteiligte Personen</b>: Namen, mit denen du gemeinsam investierst. Sie stehen bei „Mit anderen geteilt“ zur Auswahl.')}</h3><div class="field"><label>Zahlenformat</label><div class="seg">${[['de','1.234,56'],['en','1,234.56']].map(([k,l])=>`<button class="${(S.cfg.dec||'de')===k?'on':''}" data-act="dec" data-v="${k}">${l}</button>`).join('')}</div></div><div class="field"><label>Sprache</label><div class="seg">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="${(window.I18N&&I18N.lang())===k?'on':''}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div><div class="field"><label for="ppl">Beteiligte Personen (mit Komma trennen)</label><input id="ppl" value="${esc(PEOPLE().join(', '))}"></div><div class="btns"><button class="btn" data-act="pplSave">Speichern</button></div></div>`;
-const SRC=[{id:'binance',n:'Binance',d:'Spot Trade History (CSV mit Gebühren)',parse:parseBinance},{id:'atomic',n:'Atomic Wallet',d:'Transaktionsverlauf (History als CSV exportieren)',parse:parseAtomic}];
+const SRC=[{id:'binance',n:'Binance',d:'Spot Trade History (CSV mit Gebühren)',parse:parseBinance},{id:'bnapi',n:'Binance (API)',wn:'Binance',d:'Direkt von Binance abrufen (nur Lesezugriff, Schlüssel bleibt auf dem Gerät)',parse:null},{id:'atomic',n:'Atomic Wallet',d:'Transaktionsverlauf (History als CSV exportieren)',parse:parseAtomic}];
 V.import=()=>{if(!IMPV)return`<div class="card"><h3>Buchungen importieren</h3><div class="small muted">Woher kommen die Daten? Bereits vorhandene Buchungen werden erkannt und übersprungen.</div></div><div class="card flat">${SRC.map(q=>`<div class="kv" data-act="impSrc" data-v="${q.id}" role="button" tabindex="0"><span><b>${q.n}</b><br><span class="muted small">${q.d}</span></span><span>›</span></div>`).join('')}</div><div class="small muted">Weitere Börsen und Wallets folgen, sobald passende CSV-Dateien vorliegen.</div>`;
   const q=SRC.find(x=>x.id===IMPV)||SRC[0];let h=`<div class="card"><h3>${q.n}</h3><div class="small muted">${q.d}</div>`;
+  if(IMPV==='bnapi'&&!IM)return h+bnForm()+'</div>';
   if(!IM)return h+`<div class="btns"><label class="btn pri">CSV wählen<input type="file" accept=".csv" id="impf" hidden></label></div></div>`;
   const t=IM.st,neu=IM.tx.filter(x=>!S.tx.some(y=>sameTx(y,x))).length,ws=S.wallets.slice().sort((a,b)=>(a.st==='archiv')-(b.st==='archiv'));
   return h+`<div class="kv" style="padding:0;border:0"><span>${esc(IM.name)}</span><span class="num">${t.lbl||t.orders+' Orders · '+t.fills+' Fills'}</span></div><div class="small">Neu: <b>${neu}</b> · schon vorhanden: ${t.orders-neu}<br>EUR-Wert exakt: ${t.exact} · geschätzt: ${t.est} · fehlt: ${t.miss}<br>Gebühren: ${Object.entries(t.fees).map(([c,n])=>qty(n)+' '+esc(c)).join(', ')||'–'}${t.feeEst?' · Gebührenwert geschätzt: '+t.feeEst:''}${t.feeMiss?' · Gebührenwert fehlt: '+t.feeMiss:''}</div>
-    <div class="field"><label for="im-w">Ziel-Wallet</label><select id="im-w">${ws.map(w=>`<option value="${w.id}" ${w.n===q.n?'selected':''}>${esc(w.n)}${w.st==='archiv'?' (archiviert)':''}</option>`).join('')}<option value="">+ neues Wallet „${q.n}“</option></select></div>
-    ${(()=>{const w0=ws.find(w=>w.n===q.n),c=w0&&w0.cut;if(!c)return'';const sk=IM.tx.filter(x=>x.d<=c&&!S.tx.some(y=>sameTx(y,x))).length;return`<div class="banner"><b>Stichtag ${dmy(c.slice(0,10))} bei „${esc(w0.n)}“</b><span class="small">${sk} neue Buchungen liegen davor und werden ${IM.all?'trotzdem importiert':'übersprungen'}.</span><button class="btn sm" data-act="imAll">${IM.all?'Doch überspringen':'Trotzdem importieren'}</button></div>`})()}<div class="hint">Zeiten bleiben UTC. „Geschätzt“ = Wert aus nahen Kursen derselben Datei, später per Kurs-Abfrage ersetzbar (Mehr).</div><div class="btns"><button class="btn pri" data-act="imGo">${neu} Buchungen importieren</button><button class="btn ghost" data-act="imNo">Abbrechen</button></div></div>`};
+    ${IM.sum?`<div class="small">${esc(IM.sum)}</div>`:''}${(IM.warn||[]).length?`<div class="small neg">${IM.warn.map(esc).join('<br>')}</div>`:''}<div class="field"><label for="im-w">Ziel-Wallet</label><select id="im-w">${ws.map(w=>`<option value="${w.id}" ${w.n===(q.wn||q.n)?'selected':''}>${esc(w.n)}${w.st==='archiv'?' (archiviert)':''}</option>`).join('')}<option value="">+ neues Wallet „${q.wn||q.n}“</option></select></div>
+    ${(()=>{const w0=ws.find(w=>w.n===(q.wn||q.n)),c=w0&&w0.cut;if(!c)return'';const sk=IM.tx.filter(x=>x.d<=c&&!S.tx.some(y=>sameTx(y,x))).length;return`<div class="banner"><b>Stichtag ${dmy(c.slice(0,10))} bei „${esc(w0.n)}“</b><span class="small">${sk} neue Buchungen liegen davor und werden ${IM.all?'trotzdem importiert':'übersprungen'}.</span><button class="btn sm" data-act="imAll">${IM.all?'Doch überspringen':'Trotzdem importieren'}</button></div>`})()}<div class="hint">Zeiten bleiben UTC. „Geschätzt“ = Wert aus nahen Kursen derselben Datei, später per Kurs-Abfrage ersetzbar (Mehr).</div><div class="btns"><button class="btn pri" data-act="imGo">${neu} Buchungen importieren</button><button class="btn ghost" data-act="imNo">Abbrechen</button></div></div>`};
 const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||UI.introX||(db&&!ready))return'';
   const ck=d=>d?'✓':'•';
   return`<div class="card"><h3>Willkommen im Krypto-Buch</h3><div class="small muted">So kommst du in drei Schritten zu deinem Portfolio.</div>
@@ -827,8 +833,50 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg" style="align-self:flex-start">${[['form','Eintragen'],['rec','Regelmäßig'],['import','Importieren']].map(([k,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}">${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():_vb0());
-const APP_VER='4.13',APP_DATE='27.11.2026';
+const APP_VER='4.15',APP_DATE='28.11.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
+
+/* ---------- Binance-API ---------- */
+const BNK=()=>{try{return JSON.parse(localStorage.getItem('kb-bn')||'{}')||{}}catch(e){return{}}};
+const BNS=o=>{try{localStorage.setItem('kb-bn',JSON.stringify(o))}catch(e){}};
+let BNST={busy:false,prog:'',err:'',stop:false};
+function bnForm(){const c=BNK(),has=!!(c.k&&c.s),P=c.parts||{},ck=(id,on,l)=>`<div><label class="qchk"><input type="checkbox" id="${id}" ${on?'checked':''}> ${l}</label></div>`;
+  if(BNST.busy)return`<div class="small" id="bn-prog">${esc(BNST.prog)}</div><div class="hint">Das kann bei vielen Jahren ein paar Minuten dauern. Bitte die App offen lassen.</div><div class="btns"><button class="btn ghost" data-act="bnStop">Abbrechen</button></div>`;
+  return`<div class="small muted">Lege bei Binance unter Konto → API-Verwaltung einen Schlüssel an. <b>Nur „Lesen aktivieren“</b>, alles andere (Handel, Auszahlung, Transfers) bleibt aus. Schlüssel und Secret bleiben auf diesem Gerät. Sie werden nicht in GitHub gespeichert und nicht gesichert.</div>
+  ${BNST.err?`<div class="small neg">${esc(BNST.err)}</div>`:''}
+  <div class="field"><label for="bn-k">API-Schlüssel</label><input id="bn-k" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${has?'••••'+esc(c.k.slice(-4))+' (gespeichert)':'API-Schlüssel'}"></div>
+  <div class="field"><label for="bn-s">Secret</label><input id="bn-s" type="password" autocomplete="off" placeholder="${has?'•••••• (gespeichert)':'Secret'}"></div>
+  <div class="field"><label for="bn-d">Abrufen ab</label><input id="bn-d" type="date" value="${esc(c.d||'2021-01-01')}"></div>
+  <div class="field"><label for="bn-x">Weitere Coins (optional)</label><input id="bn-x" autocapitalize="characters" placeholder="z. B. DOGE, SHIB" value="${esc(c.x||'')}"></div>
+  <div class="small muted" style="margin-top:6px">Was soll geholt werden?</div>
+  ${ck('bn-p-money',P.money!==false,'Ein- und Auszahlungen (Krypto und Euro, Kartenkäufe)')}${ck('bn-p-trades',P.trades!==false,'Trades (Spot)')}${ck('bn-p-convert',P.convert!==false,'Convert und Kleinstbeträge')}${ck('bn-p-earn',P.earn!==false,'Earn und Rewards')}
+  ${ck('bn-deep',!!c.deep,'Gründlich: auch alle EUR- und USDT-Paare prüfen (dauert länger)')}${ck('bn-nopx',!!c.nopx,'EUR-Werte später holen (schneller)')}
+  <div class="hint">Gebucht wird nichts von selbst. Du siehst zuerst eine Vorschau. Bestände von Binance werden danach mit deinem Wallet verglichen.</div>
+  <div class="btns"><button class="btn pri" data-act="bnRun">Von Binance abrufen</button>${has?'<button class="btn ghost" data-act="bnDel">Schlüssel löschen</button>':''}</div>`}
+function bnTick(){const el=$('#bn-prog');if(el)el.textContent=BNST.prog}
+async function bnPrice(tx){const cache=new Map(),get=async(c,d,day)=>{if(!c||c==='€'||c==='EUR')return 1;const k=c+'|'+d.slice(0,day?10:13);if(cache.has(k))return cache.get(k);let p=null;try{p=await priceAt(c,d)}catch(e){}cache.set(k,p);return p};
+  const todo=tx.filter(t=>t.est===2||t.fest===2);let n=0;
+  for(const t of todo){if(BNST.stop)break;BNST.prog='Kurse holen '+(++n)+'/'+todo.length;bnTick();
+    if(t.est===2){const rw=t.t==='reward',c=rw?t.b:t.a;let p=await get(c,t.d,rw),v=p?p*(rw?t.bs:t.as):0;if(!v&&!rw){p=await get(t.b,t.d);v=p?p*t.bs:0}if(v>0){t.eur=Math.round(v*100)/100;t.est=1}}
+    if(t.fest===2&&t.fc){const p=await get(t.fc,t.d);if(p>0){t.fe=Math.round(p*t.fs*100)/100;t.fest=1}}}}
+async function bnRun(){if(!window.BNAPI)return toast('Binance-Modul nicht geladen');
+  const c=BNK(),k=($('#bn-k').value||'').trim()||c.k,s=($('#bn-s').value||'').trim()||c.s;if(!k||!s)return toast('Bitte Schlüssel und Secret eintragen');
+  const d=$('#bn-d').value||'2021-01-01',x=($('#bn-x').value||'').split(/[\s,;]+/).filter(Boolean).map(v=>v.toUpperCase()),on=id=>$('#'+id).checked,
+    parts={money:on('bn-p-money'),trades:on('bn-p-trades'),convert:on('bn-p-convert'),earn:on('bn-p-earn')},deep=on('bn-deep'),nopx=on('bn-nopx');
+  BNS({k,s,d,x:x.join(', '),parts,deep,nopx});BNST={busy:true,prog:'Verbinde mit Binance …',err:'',stop:false};render();
+  try{const cl=BNAPI.create({key:k,secret:s,subtle:window.crypto&&crypto.subtle,onProg:p=>{BNST.prog=p;bnTick()},stop:()=>BNST.stop});
+    const R=await cl.run({from:Date.parse(d+'T00:00:00Z'),parts,extra:x,deep}),D=BNAPI.toDrafts(R,binAgg),tx=D.tx;
+    if(!nopx)await bnPrice(tx);
+    const fees={};let feeEst=0,feeMiss=0;tx.forEach(t=>{if(t.fc&&t.fs>0){fees[t.fc]=(fees[t.fc]||0)+t.fs;if(t.fest===1)feeEst++;else if(t.fest===2)feeMiss++}});
+    const miss=tx.filter(t=>t.est===2).length,est=tx.filter(t=>t.est===1).length,cnt=f=>tx.filter(f).length,wn=[...R.warn];
+    if(D.agg&&D.agg.feeMiss)wn.push('Bei '+D.agg.feeMiss+' Trades fehlt der Gebührenwert.');
+    D.st.fiatSkip&&wn.push(D.st.fiatSkip+' Fiat-Zahlungen in anderer Währung als EUR wurden übersprungen.');
+    if(BNST.stop)wn.push('Abgebrochen: Die Liste ist unvollständig.');
+    IM={tx,st:{orders:tx.length,fills:R.fills.length,exact:tx.length-est-miss,est,miss,fees,feeEst,feeMiss,lbl:tx.length+' Buchungen · '+R.fills.length+' Trades'},name:'Binance API',real:R.bal,warn:wn,
+      sum:'Einzahlungen '+cnt(t=>/^bnd:/.test(t.src))+' · Auszahlungen '+cnt(t=>/^bnw:/.test(t.src))+' · Euro/Karte '+cnt(t=>/^bn[fp]:/.test(t.src))+' · Trades '+cnt(t=>/^bn:/.test(t.src))+' · Convert/Dust '+cnt(t=>/^bn[cx]:/.test(t.src))+' · Rewards '+cnt(t=>t.t==='reward')+' · '+R.syms+' Handelspaare geprüft'};
+    if(!tx.length)BNST.err='Nichts gefunden. Prüfe das Startdatum und ob der Schlüssel Leserechte hat.'}
+  catch(e){BNST.err=e&&e.stopped?'Abgebrochen.':String(e&&e.message||e)}
+  BNST.busy=false;if(BNST.err)IM=null;render()}
 /* ---------- Regelmäßige Buchungen ---------- */
 const IVS={d:'täglich',w:'wöchentlich',w2:'alle 2 Wochen',m:'monatlich',q:'vierteljährlich',y:'jährlich'};
 function addIv(iso,iv,d0){const D=new Date(iso+'Z');
@@ -882,7 +930,7 @@ const isEvm=a=>/^0x[0-9a-fA-F]{40}$/.test(a),isBtc=a=>/^(bc1[a-z0-9]{20,90}|[13]
 const ADRX={btc:isBtc,evm:isEvm,sol:a=>/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(a),trx:a=>/^T[1-9A-HJ-NP-Za-km-z]{33}$/.test(a),ada:a=>/^(addr1|stake1)[a-z0-9]{20,120}$/.test(a),xrp:a=>/^r[1-9A-HJ-NP-Za-km-z]{24,34}$/.test(a),tia:a=>/^celestia1[a-z0-9]{38}$/.test(a),zil:a=>/^zil1[a-z0-9]{38}$/.test(a),vet:isEvm,ltc:a=>/^(ltc1[a-z0-9]{20,90}|[LM3][a-km-zA-HJ-NP-Z1-9]{26,33})$/.test(a),xlm:a=>/^G[A-Z2-7]{55}$/.test(a),atom:a=>/^cosmos1[a-z0-9]{38}$/.test(a),egld:a=>/^erd1[a-z0-9]{58}$/.test(a),bep2:a=>/^bnb1[a-z0-9]{38}$/.test(a)};
 const adrOk=(n,a)=>{const t=NETS[n]&&NETS[n].t;return !!(t&&ADRX[t]&&ADRX[t](a))};
 const NGUESS=[[/BEP2|BEACON/,'bnb2'],[/BTC|BITCOIN/,'btc'],[/BNB|BSC|BEP/,'bsc'],[/ETH|ERC/,'eth'],[/SOL/,'sol'],[/ADA|CARDANO/,'ada'],[/TRX|TRON/,'trx'],[/POL|MATIC/,'pol'],[/ARB/,'arb'],[/OPTIM|^OP$/,'op'],[/BASE/,'base'],[/AVAX|AVALANCHE/,'avax'],[/XRP|RIPPLE/,'xrp'],[/TIA|CELESTIA/,'tia'],[/ZIL/,'zil'],[/VET|VECHAIN/,'vet'],[/LTC|LITECOIN/,'ltc'],[/XLM|STELLAR/,'xlm'],[/ATOM|COSMOS/,'atom'],[/EGLD|ELROND|MULTIVERS/,'egld']];
-function netsOf(q){const a=(q.a||'').trim();if(q.n&&NETS[q.n])return[q.n];const lb=String(q.c||'').toUpperCase().trim();for(const[r,n]of NGUESS)if(lb&&r.test(lb))return[n];
+function netsOf(q){const a=(q.a||'').trim();if(q.n&&NETS[q.n])return[q.n];const lb=String(q.c||'').toUpperCase().trim();for(const[r,n]of NGUESS)if(lb&&r.test(lb)&&(!a||adrOk(n,a)))return[n];
   if(isEvm(a))return['eth','bsc'];if(isBtc(a))return['btc'];for(const n of['bnb2','ada','tia','zil','atom','egld','xlm','ltc','trx','xrp','sol'])if(adrOk(n,a))return[n];return[]}
 const wkind=w=>w.k||((w.addrs&&w.addrs.length)||w.adr?'wallet':'boerse');
 const canSync=w=>wnorm(w).addrs.some(q=>q.q&&q.a);
@@ -1039,9 +1087,17 @@ V.auff=()=>{const sc=S.cfg.scope;S.cfg.scope='wallet';const R=calc(S.cfg.meth);S
   return h+det};
 const synSt=w=>{const k=CHK[w.id];if(k&&k.busy)return'busy';if(!k)return'';const items=PR[w.id]||[];return k.errs.length&&!k.cov.length?'e':(items.length||k.errs.length)?'w':'ok'};
 /* Netzwerk-Auswahl und CoinGecko */
-let NETP=null,CGP=null;
+let NETP=null,CGP=null,PROBE=null;
+async function netProbe(a){const nets=Object.keys(NETS).filter(k=>NETS[k].t==='evm');
+  return Promise.all(nets.map(async net=>{const o={net};try{const r=await rpcBatch(net,[['eth_getBalance',[a,'latest']],['eth_getTransactionCount',[a,'latest']]]);o.bal=hexN(r[0],18);o.nonce=parseInt(r[1],16)||0}catch(e){o.err=String(e&&e.message||e);return o}
+    for(const act of['txlist','tokentx']){for(const u of ESCAPI(net)){try{const j=await jf(u+(u.includes('?')?'&':'?')+'module=account&action='+act+'&address='+a+'&page=1&offset=1&sort=asc');if(j&&Array.isArray(j.result)){if(j.result.length)o[act]=true;break}}catch(e){}}}
+    o.act=o.bal>0||o.nonce>0||!!o.txlist||!!o.tokentx;return o}))}
+const probeHtml=a=>{if(!PROBE||PROBE.a!==a)return`<div style="padding:4px 14px 8px"><button class="btn sm" data-act="netProbe">🔍 Netzwerk automatisch erkennen</button><div class="small muted" style="margin-top:4px">Eine Adresse mit 0x gibt es auf vielen Chains gleichzeitig. Die App prüft, wo sie benutzt wird.</div></div>`;
+  if(PROBE.busy)return'<div style="padding:8px 14px" class="small muted"><span class="spin">⟳</span> prüfe alle Netzwerke …</div>';
+  const R=PROBE.res,act=R.filter(x=>x.act),bad=R.filter(x=>x.err),none=R.filter(x=>!x.act&&!x.err);
+  return`<div style="padding:4px 14px 8px"><div class="small"><b>Ergebnis</b></div>${act.length?act.map(x=>`<div style="display:flex;gap:8px;align-items:center;padding:6px 0"><div style="flex:1"><b>${esc(NETS[x.net].n)}</b><div class="small muted">${x.bal>0?qty(x.bal)+' '+NETS[x.net].s+' · ':''}${x.nonce?x.nonce+' gesendete Transaktionen':'Transaktionen vorhanden'}</div></div><button class="btn sm pri" data-act="netSet" data-n="${x.net}" style="flex:none">Wählen</button></div>`).join(''):'<div class="small muted" style="padding:6px 0">Auf keiner Chain wurde Aktivität gefunden.</div>'}${act.length>1?`<button class="btn sm" data-act="netAll" style="margin-top:4px">Alle ${act.length} aktiven übernehmen</button>`:''}${none.length?`<div class="small muted" style="margin-top:6px">Keine Aktivität: ${none.map(x=>esc(NETS[x.net].n)).join(', ')}</div>`:''}${bad.length?`<div class="small neg" style="margin-top:4px">Nicht prüfbar: ${bad.map(x=>esc(NETS[x.net].n)).join(', ')}</div>`:''}</div>`};
 const netIco=n=>{const o=NETS[n];return o?ico((o.ic||o.s).toUpperCase()):'<span class="ci">?</span>'};
-const netHtml=()=>{const a=((W&&W.addrs[NETP]||{}).a||'').trim(),ok=a?Object.keys(NETS).filter(k=>adrOk(k,a)):[],lst=ok.length?ok:Object.keys(NETS);return`<div class="mbd" data-act="netX"></div><div class="msh"><div style="padding:12px 14px 4px"><b>Netzwerk wählen</b>${ok.length&&ok.length<Object.keys(NETS).length?`<div class="small muted">Nur Netzwerke, die zur Adresse passen.${ok.length>1?' (Adressen mit 0x gibt es auf mehreren Chains.)':''}</div>`:''}</div>${lst.map(k=>[k,NETS[k]]).map(([k,o])=>`<button data-act="netSet" data-n="${k}" class="netopt">${netIco(k)}<span>${esc(o.n)}</span><small class="muted">${o.s}</small></button>`).join('')}</div>`};
+const netHtml=()=>{const a=((W&&W.addrs[NETP]||{}).a||'').trim(),ok=a?Object.keys(NETS).filter(k=>adrOk(k,a)):[],lst=ok.length?ok:Object.keys(NETS);return`<div class="mbd" data-act="netX"></div><div class="msh"><div style="padding:12px 14px 4px"><b>Netzwerk wählen</b>${a&&adrOk('eth',a)?probeHtml(a):''}${ok.length&&ok.length<Object.keys(NETS).length?`<div class="small muted">Nur Netzwerke, die zur Adresse passen.${ok.length>1?' (Adressen mit 0x gibt es auf mehreren Chains.)':''}</div>`:''}</div>${lst.map(k=>[k,NETS[k]]).map(([k,o])=>`<button data-act="netSet" data-n="${k}" class="netopt">${netIco(k)}<span>${esc(o.n)}</span><small class="muted">${o.s}</small></button>`).join('')}</div>`};
 const cgHtml=()=>`<div class="mbd" data-act="cgX"></div><div class="msh"><div style="padding:12px 14px 4px"><b>Welcher ${esc(CGP.c)} ist gemeint?</b><div class="small muted">Es gibt mehrere Coins mit diesem Kürzel.</div></div>${CGP.list.map(o=>`<button data-act="cgSet" data-id="${esc(o.id)}" data-n="${esc(o.name)}" class="netopt"><span>${esc(o.name)}</span><small class="muted">${o.market_cap_rank?'Rang '+o.market_cap_rank:'ohne Rang'}</small></button>`).join('')}</div>`;
 async function cgFind(sym){try{const nm=(S.cfg.cn&&S.cfg.cn[sym]&&S.cfg.cn[sym].n)||sym;toast('Suche …');const j=await jf('https://api.coingecko.com/api/v3/search?query='+encodeURIComponent(nm),null,15000),L=(j.coins||[]).filter(x=>String(x.symbol).toUpperCase()===sym.toUpperCase());
   if(!L.length){toast('Nichts gefunden. Du kannst den Kurs von Hand eintragen.');return}if(L.length===1){cgPick(sym,L[0].id,L[0].name);return}CGP={c:sym,list:L.slice(0,8)};render()}catch(e){toast('Suche nicht möglich')}}
@@ -1154,7 +1210,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='csv'){const R=calc(S.cfg.meth);csvDl('krypto-'+YR+'-'+S.cfg.meth+'.csv','Datum;Coin;Menge;Erwerb;Erlös;Kosten;Gewinn;steuerpflichtig\n'+R.disp.filter(x=>x.d.startsWith(YR)).map(x=>[x.d.slice(0,10),x.c,x.s,x.acq.slice(0,10),x.pr.toFixed(2),x.cost.toFixed(2),x.g.toFixed(2),x.tax?'ja':'nein'].join(';').replace(/\./g,',')).join('\n'))}
   else if(a==='imNo'){IM=null;if(!leave()){IMPV=null;render()}}
   else if(a==='imAll'){IM.all=!IM.all;render()}
-  else if(a==='imGo'){let w=$('#im-w').value;if(!w){w=uid();S.wallets.push({id:w,n:(SRC.find(x=>x.id===IMPV)||SRC[0]).n,adr:'',net:'',cust:'',st:'aktiv',note:''})}const n=applyImport(IM.tx,w,IM.all);IM=null;IMPV=null;toast(n+' Buchungen importiert'+(IMSK?', '+IMSK+' vor dem Stichtag übersprungen':''));go('verlauf')}
+  else if(a==='bnRun')bnRun();
+  else if(a==='bnStop'){BNST.stop=true;BNST.prog='Wird abgebrochen …';render()}
+  else if(a==='bnDel'){if(confirm('Schlüssel und Secret von diesem Gerät löschen?')){try{localStorage.removeItem('kb-bn')}catch(e){}toast('Schlüssel gelöscht');render()}}
+  else if(a==='imGo'){let w=$('#im-w').value;if(!w){w=uid();S.wallets.push({id:w,n:(x=>x.wn||x.n)(SRC.find(x=>x.id===IMPV)||SRC[0]),adr:'',net:'',cust:'',st:'aktiv',note:''})}const n=applyImport(IM.tx,w,IM.all);if(IM.real){const hold=holdOf(w),k={real:IM.real,meta:{},cov:[...new Set([...Object.keys(IM.real),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};try{k.nd=difOf(S.wallets.find(x=>x.id===w),k,hold).dif.length}catch(e){}CHK[w]=k;try{syncSave()}catch(e){}}IM=null;IMPV=null;toast(n+' Buchungen importiert'+(IMSK?', '+IMSK+' vor dem Stichtag übersprungen':''));go('verlauf')}
   else if(a==='exp')saveF('krypto-backup.json',JSON.stringify(S,null,1))
   else if(a==='prices')loadPrices()
   else if(a==='refill')refillEst()
@@ -1217,6 +1276,8 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='wkind'){wcollect();W.k=v;render()}
   else if(a==='netPick'){wcollect();NETP=+b.dataset.id;render()}
   else if(a==='netSet'){if(NETP!==null&&W&&W.addrs[NETP]){W.addrs[NETP].n=b.dataset.n;W.addrs[NETP].c=NETS[b.dataset.n].n}NETP=null;render()}
+  else if(a==='netProbe'){const ad=((W&&W.addrs[NETP]||{}).a||'').trim();if(!ad)return;PROBE={a:ad,busy:true,res:[]};render();netProbe(ad).then(r=>{PROBE={a:ad,busy:false,res:r};render()})}
+  else if(a==='netAll'){const ad=W&&W.addrs[NETP];if(ad&&PROBE){const L=PROBE.res.filter(x=>x.act).map(x=>x.net);if(L.length){const q=ad.q;ad.n=L[0];ad.c=NETS[L[0]].n;for(const n of L.slice(1))W.addrs.push({n,c:NETS[n].n,a:ad.a,q})}}NETP=null;render()}
   else if(a==='netX'){NETP=null;render()}
   else if(a==='prBook'){const w=S.wallets.find(x=>x.id===b.dataset.w),L=PR[b.dataset.w]||[],it=L[+b.dataset.i];if(!w||!it)return;if((it.sel==='tr'||it.sel==='trin')&&it.tg&&!it.ack&&findSimilar(w,it).some(o=>o.t.w===it.tg||o.t.w2===it.tg)){it.ack=true;render();return toast('Es gibt schon eine ähnliche Buchung bei diesem Wallet. Bitte prüfen, oder noch einmal auf Buchen tippen.')}
     const nid=bookItem(w,it);if(!nid)return toast('Bitte erst die Art wählen');L.splice(+b.dataset.i,1);save();render();toast('Gebucht',()=>{S.tx=S.tx.filter(x=>x.i!==nid);L.unshift(it);save();render()})}
