@@ -71,6 +71,9 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Wallet-Zeile (ab 4.16)
+Adressen zeigen statt des Netzwerknamens das Coin-Symbol (Name als Tooltip). Bei mehr als drei Adressen klappt „+N weitere Adressen“ die ganze Liste aus. Das Synchronisieren ist nur noch ein Symbol (⟳, ✓ wenn synchron) direkt neben „Abfragen erlauben“.
+
 ### Binance per API (ab 4.15)
 Buchen → Importieren → **Binance (API)**. Die App ruft Binance direkt vom Gerät ab, ohne Server dazwischen.
 - **Schlüssel:** In Binance unter Konto → API-Verwaltung einen Schlüssel mit **nur Leserechten** anlegen. Schlüssel und Secret liegen nur auf dem Gerät (`localStorage` `kb-bn`), nie im GitHub-Repository und nicht im Backup. „Schlüssel löschen“ entfernt sie.
