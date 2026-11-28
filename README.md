@@ -71,6 +71,11 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Kursansicht, Börsen-API-Zugang, zuletzt benutzte App (ab 4.17)
+- **Kursansicht:** In der Übersicht bei den Beständen auf den unterstrichenen **Kurs** (oder „Kurs fehlt“) tippen. Von unten öffnet sich ein Diagramm mit 1T, 1W, 1M, 1J und Max (Quelle Binance, notfalls CoinGecko). Mit dem Finger über das Diagramm fahren zeigt den Kurs zu jedem Zeitpunkt. „Kurs von Hand ändern“ setzt den Kurs in der App.
+- **API-Zugang:** Wallets → Börse bearbeiten → „Anbindung per API“ → „Binance per API abrufen“. Außerdem im aufgeklappten Börsen-Wallet der Knopf „Per API abrufen“. Das Ziel-Wallet ist dann schon vorausgewählt.
+- **Zuletzt benutzte App:** Haushaltsbuch und Krypto-Buch merken sich, wo du zuletzt warst, und öffnen beim Start wieder diese App. Der Wechselknopf setzt das neu.
+
 ### Wallet-Zeile (ab 4.16)
 Adressen zeigen statt des Netzwerknamens das Coin-Symbol (Name als Tooltip). Bei mehr als drei Adressen klappt „+N weitere Adressen“ die ganze Liste aus. Das Synchronisieren ist nur noch ein Symbol (⟳, ✓ wenn synchron) direkt neben „Abfragen erlauben“.
 
