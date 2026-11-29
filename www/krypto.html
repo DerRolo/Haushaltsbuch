@@ -163,6 +163,7 @@ div.wx>.wc{grid-template-columns:30px minmax(0,1fr) auto auto}div.wx>.wc.wsm{gri
 .expg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.exp{display:flex;align-items:center;gap:10px;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;color:var(--ink)}.exp span{display:flex;flex-direction:column;min-width:0}.exp small{color:var(--muted);font-size:11px}.exp:active{background:var(--soft)}.exp svg{flex:none;color:var(--ink)}@media(max-width:420px){.expg{grid-template-columns:1fr}}
 #toast.on{pointer-events:auto}.fxh{display:flex;align-items:center;gap:6px}.fxh .ci{width:32px;height:32px;font-size:14px;margin-right:2px}.fxc{font-size:19px;line-height:1.1}.fxq{font-size:16px;margin-left:auto;padding-left:10px}.fxw{font-weight:600;font-size:13px;margin:1px 0 2px 40px}.adrow2{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) auto;gap:6px;align-items:center;margin-top:8px}.netb{display:flex;align-items:center;gap:4px;border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px;font-size:13px;text-align:left;color:var(--ink);min-height:40px}.netb .ci{width:22px;height:22px;margin-right:2px;font-size:10px}.netb span:not(.ci){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .netopt{display:flex!important;align-items:center;gap:8px}.netopt .ci{margin-right:0}.netopt span:not(.ci){flex:1}
+#fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:24;border-radius:999px;padding:13px 24px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.28)}#fab[hidden]{display:none}@media(min-width:861px){#fab{bottom:24px}}
 .klink{color:var(--accent,#0e6b5b);text-decoration:underline;text-underline-offset:2px;cursor:pointer}.kch{touch-action:pan-y;user-select:none}.krng{display:flex;gap:6px;margin:8px 0}.krng .chip{flex:1;text-align:center;padding:4px 0;min-height:30px}.chip.sy{font-size:13px;padding:2px 9px;min-height:28px;line-height:1}.qrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chip.adr{white-space:nowrap;display:inline-flex;align-items:center;align-self:flex-start;gap:0}.chip.adr .ci{width:18px;height:18px;margin-right:6px}.adx{color:var(--accent,#0e6b5b);font-weight:600;cursor:pointer;padding:2px 0;align-self:flex-start}.chip.sy.ok,.syc.ok{background:#d6ece4;color:#0e6b5b;border-color:#9fd3c3}.chip.sy.w{background:#fdf0d6;color:#8a5a00}.chip.sy.e,.syc.e{background:#fbe0dd;color:#9b2c20}.syc{display:inline-block;border-radius:999px;padding:3px 12px;font-weight:600;font-size:13px;margin:4px 0}.syc.w{background:#fdf0d6;color:#8a5a00}
 .qchk{display:inline-flex;align-items:center;gap:6px;padding:2px 4px;font-size:12px;font-weight:500;color:var(--muted);cursor:pointer}.qchk input{width:16px;height:16px;margin:0;flex:none;accent-color:var(--accent,#0e6b5b)}.wtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}.wtl{display:flex;flex-wrap:wrap;gap:8px}.wtr{display:flex;align-items:center;gap:10px;flex:1;justify-content:space-between;min-width:200px}.chip.qt{font-size:12px;padding:4px 10px;margin-left:4px}.msh{max-height:82vh;overflow:auto}.sybig{font-weight:700;font-size:15px;padding:10px 18px}.spin{display:inline-block;animation:kbspin 1s linear infinite}@keyframes kbspin{to{transform:rotate(360deg)}}
 .pr{border-top:1px solid var(--line);padding:10px 0}.pr .fxw{font-weight:400;font-size:12px;color:var(--muted)}.pr .row2{display:flex!important;flex-wrap:wrap;gap:6px}.pr .row2 select{flex:1 1 150px;min-width:0}
@@ -566,7 +567,7 @@ function render(){syncSave();const y0=window.scrollY||0,same=render.v===view;ren
   $('#menu').innerHTML=KURS?kursHtml():NOTI?notiHtml():QOFF?qoffHtml():NETP!==null?netHtml():CGP?cgHtml():INFOK?infoHtml():KILL?killHtml():ADJ?adjHtml():SPAR?sparHtml():MENU?menuHtml():WARNW?warnHtml():'';
   const R=calc(S.cfg.meth),h=holdings(R);ntScan(R);$('#hsum').textContent=eur(h.ok.reduce((a,o)=>a+o.cost,0))+' investiert · '+S.cfg.meth;
   if(window.scrollTo)window.scrollTo(0,same?y0:0);
-  sbarInit();
+  sbarInit();try{fabUpdate()}catch(e){}
   if(view==='uebersicht'||view==='wallets')ensurePrices();if(view==='uebersicht')ensureHist()}
 function sbarInit(){const t=$('#tbl'),b=$('#sbar');if(!t||!b||!t.addEventListener)return;const th=b.querySelector('i'),up=()=>{const w=t.clientWidth,sw=t.scrollWidth,o=sw>w+2;b.classList.toggle('on',o);if(!o)return;th.style.width=(w/sw*100)+'%';th.style.left=(t.scrollLeft/sw*100)+'%'};t.addEventListener('scroll',up,{passive:true});up();setTimeout(up,300)}
 function ensurePrices(){if(typeof fetch==='undefined')return;if(PLtry&&Date.now()-PLtry<3e5)return;if(LP.t&&Date.now()-Date.parse(LP.t)<18e5)return;PLtry=Date.now();loadPrices(true)}
@@ -842,12 +843,18 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small"><b>• 3. Kurse und Steuer</b><br>In der Übersicht holst du aktuelle Kurse. Im Tab „Steuer“ siehst du die Berechnung nach FIFO (Standard) und den Bericht fürs Finanzamt. Ein ⚠ am Wallet zeigt dir, wenn Bestand fehlt, und du kannst es dort ausgleichen.</div>
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
-const _vb0=V.buchen;V.buchen=()=>`<div class="seg" style="align-self:flex-start">${[['form','Eintragen'],['quick','⚡ Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','Regelmäßig'],['import','Importieren']].map(([k,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}">${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.20',APP_DATE='29.11.2026';
+const _vb0=V.buchen;V.buchen=()=>`<div class="seg" style="align-self:flex-start">${[['form','Eintragen'],['quick','⚡ Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','Regel'],['import','Import']].map(([k,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}">${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
+const APP_VER='4.21',APP_DATE='29.11.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
 
+/* Schwebender Speichern-Knopf (wie im Haushaltsbuch) */
+function fabUpdate(){let f=document.getElementById('fab');const sb=view==='buchen'&&!W?document.querySelector('#app [data-act=saveE],#app [data-act=qSave]'):null;
+  if(!sb){if(f)f.hidden=true;return}
+  if(!f){f=document.createElement('button');f.id='fab';f.type='button';f.className='btn pri';f.addEventListener('click',()=>{const b=document.querySelector('#app [data-act=saveE],#app [data-act=qSave]');if(b)b.click()});document.body.appendChild(f)}
+  f.textContent=sb.dataset.act==='qSave'?'Merken':'Speichern';const r=sb.getBoundingClientRect();f.hidden=!(r.top>=window.innerHeight-(innerWidth>860?8:64))}
+window.addEventListener('scroll',fabUpdate,{passive:true});window.addEventListener('resize',fabUpdate);
 /* ---------- Schnelle Einträge (Zwischenspeicher, je Eintrag eine eigene Datei kschnell/<id>) ---------- */
 const QM=new Map();let QID=null,QD={t:'kauf',w:'',w2:'',a:'',as:'',b:'',bs:'',note:'',d:''};
 const QT=['kauf','verkauf','tausch','transfer','reward'];
@@ -874,20 +881,20 @@ function quickK(){
   const f=QFLD[QD.t],coins=qCoins(),firstC=f.find(x=>x[2]==='c');
   const chips=(a,key,cur,act)=>a.map(w=>`<button type="button" class="chip ${w.id===cur?'on':''}" data-act="${act}" data-v="${w.id}">${esc(w.n)}</button>`).join('');
   const rows=[...QM.values()].sort((x,y)=>(y.d||'')<(x.d||'')?-1:(y.d||'')>(x.d||'')?1:(y.c||0)-(x.c||0));
-  return`<div class="card" id="qk"><datalist id="dl-qc">${coins.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><div class="small muted" style="margin-bottom:8px">Unterwegs schnell erfassen. Hier wird noch nichts gebucht. Die Einträge warten unten im Zwischenspeicher, bis du sie prüfst.</div>
+  return`<div class="card" id="qk"><datalist id="dl-qc">${coins.map(c=>`<option value="${esc(c)}">`).join('')}</datalist><div class="small muted" style="margin-bottom:8px">Nur merken, noch nicht gebucht.</div>
   <div class="field"><label>Art</label><div class="chips">${QT.map(k=>`<button type="button" class="chip ${QD.t===k?'on':''}" data-act="qt" data-v="${k}">${TYPES[k]}</button>`).join('')}</div></div>
   <div class="field"><label>${QD.t==='transfer'?'Von Wallet':'Wallet / Börse'}</label><div class="chips">${chips(ws,'w',QD.w,'qw')}</div></div>
   ${QD.t==='transfer'?`<div class="field"><label>Nach Wallet</label><div class="chips">${chips(qWallets2(),'w2',QD.w2,'qw2')}</div></div>`:''}
   ${f.map(([k,l,ty])=>`<div class="field"><label for="q-${k}">${l}</label><input id="q-${k}" data-qf="${k}" ${ty==='c'?'data-c="1" list="dl-qc" style="text-transform:uppercase" autocapitalize="characters"':'inputmode="decimal"'} autocomplete="off" value="${esc(QD[k]||'')}">${ty==='c'&&firstC&&firstC[0]===k?`<div class="chips" style="margin-top:6px">${coins.slice(0,6).map(c=>`<button type="button" class="chip" data-act="qc" data-f="${k}" data-v="${esc(c)}">${esc(c)}</button>`).join('')}</div>`:''}</div>`).join('')}
   <div class="field"><label for="q-d">Zeit (UTC)</label><input id="q-d" data-qf="d" value="${esc(QD.d)}" autocomplete="off"></div>
-  <div class="btns"><button type="button" class="btn pri" data-act="qSave" style="flex:1">Zwischenspeichern</button></div></div>
+  <div class="btns"><button type="button" class="btn pri" data-act="qSave" style="flex:1">Merken</button></div></div>
   <div class="card flat" id="q-list"><div style="padding:12px 14px"><h3 style="margin:0">Zwischengespeichert (${rows.length})</h3></div>${rows.map(d=>{const m=qMissK(d);return`<div class="qd"><div class="qm"><b>${esc(TYPES[d.t]||d.t)}: ${esc(qLine(d))}</b><small>${esc((d.d||'').slice(0,16))} · ${esc(wname(d.w)||'?')}${d.t==='transfer'?' → '+esc(wname(d.w2)||'?'):''}</small>${m.length?`<span class="qmiss">fehlt noch: ${m.join(', ')}</span>`:''}</div><button class="btn sm pri" data-act="qEdit" data-id="${esc(d.i)}">Buchen</button><button class="btn sm ghost" data-act="qDel" data-id="${esc(d.i)}" aria-label="Entfernen" title="Entfernen">✕</button></div>`}).join('')||'<div class="empty">Noch nichts zwischengespeichert.</div>'}</div>`}
 function qSaveK(){qSyncF();
   const f=QFLD[QD.t];if(!f.some(([k,l,ty])=>ty==='n'&&num(QD[k])>0)){toast('Bitte eine Menge eintragen');return}
   const d={i:uid(),t:QD.t,d:pd(QD.d)||newE().d,w:QD.w,w2:QD.t==='transfer'?QD.w2:'',a:'',as:'',b:'',bs:'',note:'',c:Date.now()};
   f.forEach(([k])=>{d[k]=QD[k]||''});
   qPut(d);QD=Object.assign({},QD,{a:'',as:'',b:'',bs:'',w2:'',d:''});
-  toast('Zwischengespeichert: '+qLine(d),{label:'Rückgängig',fn:()=>{qRemove(d.i);render()}});render();
+  toast('Gemerkt: '+qLine(d),{label:'Rückgängig',fn:()=>{qRemove(d.i);render()}});render();
 }
 /* ---------- Kursansicht (Chart in der App) ---------- */
 let KURS=null;const KR={'1T':['15m',96,1],'1W':['1h',168,7],'1M':['4h',180,30],'1J':['1d',365,365],'Max':['1w',1000,3650]};

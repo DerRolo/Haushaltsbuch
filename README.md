@@ -71,6 +71,10 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Schwebender Knopf auch bei Schnell, kürzere Texte (ab 4.21)
+- Der schwebende Knopf unten rechts (er erscheint, sobald der Speichern-Knopf außerhalb des Bildschirms liegt) gibt es jetzt auch bei „⚡ Schnell“ (Haushaltsbuch und Krypto-Buch). Er heißt dort **Merken**. Im Krypto-Buch gibt es ihn auch im Formular „Eintragen“ („Speichern“).
+- Der Schnell-Knopf heißt kurz „Merken“ statt „Zwischenspeichern“, der Erklärtext ist auf eine Zeile gekürzt. Die Reiter im Krypto-Buch heißen „Eintragen · Schnell · Regel · Import“, damit sie in einer Zeile bleiben.
+
 ### Weniger Hinweise, Regelbuchungen in „Zuletzt“ (ab 4.20)
 - **Auffällige Buchungen** erscheinen nicht mehr in der Glocke und zählen nicht mehr im roten Zähler. Sie stehen nur noch im manuellen Prüfen (Menü). Außerdem sind sie viel strenger: nur Buchungen der letzten 45 Tage, bei Empfängern mit mindestens 8 Buchungen, mehr als das Sechsfache des üblichen Betrags und mindestens 150 € darüber. Betrag 0, negativ oder weit in der Zukunft bleiben im Prüfen. Die Glocke meldet nur noch mögliche Doppelbuchungen, ähnliche Namen und wartende Schnell-Einträge.
 - **Regelmäßige Buchungen** erscheinen jetzt in „Zuletzt“ (Sortierung „zuletzt eingetragen“), sobald sie gebucht wurden. Schon gebuchte ältere Regelbuchungen werden nach ihrem Datum einsortiert.

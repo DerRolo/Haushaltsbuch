@@ -508,10 +508,10 @@ function chipsZ(p){const sel=FC[p].z;return activeZus(sel).map(k=>`<button type=
 function stOpts(sel){return '<option value="">– nicht für die Steuer –</option>'+CFG().steuerKats.filter(k=>k.a!==false||k.n===sel).map(k=>`<option ${k.n===sel?'selected':''}>${esc(k.n)}</option>`).join('')}
 function keepOpen(k){try{return localStorage.getItem('hb-det-'+k)==='1'}catch(e){return false}}
 document.addEventListener('toggle',ev=>{const d=ev.target;if(d&&d.dataset&&d.dataset.keep){try{localStorage.setItem('hb-det-'+d.dataset.keep,d.open?'1':'0')}catch(e){}}setTimeout(fabUpdate,0)},true);
-function fabUpdate(){let f=document.getElementById('fab');const sb=S.view==='eintragen'?document.querySelector('#main form .btn.pri[type=submit]'):null;
+function fabUpdate(){let f=document.getElementById('fab');const sb=S.view==='eintragen'?document.querySelector('#main form .btn.pri[type=submit], #main #qf [data-act=qSave]'):null;
   if(!sb){if(f)f.hidden=true;return}
-  if(!f){f=document.createElement('button');f.id='fab';f.type='button';f.className='btn pri';f.addEventListener('click',()=>{const b=document.querySelector('#main form .btn.pri[type=submit]');if(b){const fm=b.closest('form');if(fm.requestSubmit)fm.requestSubmit(b);else b.click()}});document.body.appendChild(f)}
-  f.textContent=sb.textContent.trim()||'Buchen';const r=sb.getBoundingClientRect();f.hidden=!(r.top>=window.innerHeight-8);f.classList.toggle('dis',sb.classList.contains('dis'))}
+  if(!f){f=document.createElement('button');f.id='fab';f.type='button';f.className='btn pri';f.addEventListener('click',()=>{const b=document.querySelector('#main form .btn.pri[type=submit], #main #qf [data-act=qSave]');if(b){const fm=b.closest('form');if(fm&&b.type==='submit'){if(fm.requestSubmit)fm.requestSubmit(b);else b.click()}else b.click()}});document.body.appendChild(f)}
+  f.textContent=sb.textContent.trim()||'Buchen';const r=sb.getBoundingClientRect();f.hidden=!(r.top>=window.innerHeight-(innerWidth>860?8:64));f.classList.toggle('dis',sb.classList.contains('dis'))}
 window.addEventListener('scroll',fabUpdate,{passive:true});window.addEventListener('resize',fabUpdate);
 function entryFields(p,e){
   FC[p]={k:e.k||'',z:new Set(e.z||[]),touched:!!e.i};
@@ -1067,7 +1067,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.20',APP_DATE='29.11.2026';
+const APP_VER='4.21',APP_DATE='29.11.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}${verCard()}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1211,14 +1211,14 @@ function qListHtml(){const a=QK().slice().sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:(y.c|
   return `<div class="card flat" id="q-list"><div style="padding:12px 14px"><h3 style="margin:0">Zwischengespeichert (${a.length})</h3></div>`+(a.map(d=>{const m=qMiss(d);return `<div class="qd"><div class="qm"><b>${esc(d.n||'ohne Empfänger')}</b><small>${pd(d.d)} · von ${esc(d.v||'?')}${d.k?' · '+esc(d.k):''}${d.t?' · '+esc(d.t):''}</small>${m.length?`<span class="qmiss">fehlt noch: ${m.join(', ')}</span>`:''}</div><div class="qa">${eur(d.b)}</div><button class="btn sm pri" data-act="qEdit" data-id="${esc(d.i)}">Buchen</button><button class="btn sm ghost" data-act="qDel" data-id="${esc(d.i)}" aria-label="Entfernen" title="Entfernen">✕</button></div>`}).join('')||'<div class="empty">Noch nichts zwischengespeichert.</div>')+'</div>'}
 function quickForm(){
   if(!S.qf.v)S.qf.v=defVon();
-  return `<div class="card" id="qf"><div class="small muted" style="margin-bottom:8px">Unterwegs schnell erfassen. Hier wird noch nichts gebucht. Die Einträge warten unten im Zwischenspeicher, bis du sie prüfst.</div>
+  return `<div class="card" id="qf"><div class="small muted" style="margin-bottom:8px">Nur merken, noch nicht gebucht.</div>
   ${dateField('q','Datum',DSEL())}
   <div class="field"><label for="q-amt">Betrag in €</label><input id="q-amt" class="amt-in" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
   <div class="field"><label>Von (Konto)</label><div class="qv" id="q-vc">${qVc()}</div></div>
-  <div class="field"><label for="q-nach">Nach</label><div class="qv" id="q-nc">${qNc()}</div><input id="q-nach" data-ac="1" autocomplete="off" placeholder="Empfänger eintragen oder oben wählen" style="margin-top:8px" value="${esc(S.qf.n||'')}"></div>
+  <div class="field"><label for="q-nach">Nach</label><div class="qv" id="q-nc">${qNc()}</div><input id="q-nach" data-ac="1" autocomplete="off" placeholder="Empfänger" style="margin-top:8px" value="${esc(S.qf.n||'')}"></div>
   <div class="hint" id="q-kat">${qKat()}</div>
   <div class="field"><label for="q-info">Info (optional)</label><input id="q-info" autocomplete="off"></div>
-  <div class="btns"><button type="button" class="btn pri" data-act="qSave" style="flex:1">Zwischenspeichern</button></div></div>${qListHtml()}`}
+  <div class="btns"><button type="button" class="btn pri" data-act="qSave" style="flex:1">Merken</button></div></div>${qListHtml()}`}
 function qRefresh(){const a=$('#q-vc'),b=$('#q-nc'),c=$('#q-kat'),l=$('#q-list');if(a)a.innerHTML=qVc();if(b)b.innerHTML=qNc();if(c)c.innerHTML=qKat();if(l)l.outerHTML=qListHtml();const t=document.querySelector('[data-act="emode"][data-v="q"]');if(t)t.textContent='⚡ Schnell'+(QK().length?' ('+QK().length+')':'')}
 function qSave(){
   const b=parseNum($('#q-amt').value);if(isNaN(b)||b<=0){toast('Bitte einen Betrag eintragen');$('#q-amt').focus();return}
