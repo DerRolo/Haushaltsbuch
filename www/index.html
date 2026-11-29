@@ -574,7 +574,7 @@ function updateEntry(e){const old=S.byId.get(e.i);if(old&&old.d.slice(0,7)!==e.d
 function removeEntry(id){const old=S.byId.get(id);if(!old)return;const k=old.d.slice(0,7);S.months.set(k,(S.months.get(k)||[]).filter(x=>x.i!==id));saveMonth(k);rebuild();refresh()}
 
 /* ---------- Regelmäßige Buchungen ---------- */
-function ruleEntry(r,d){const out=r.typ==='out';const e={i:'r_'+r.id+'_'+d,d,v:out?r.konto:r.n,n:out?r.n:r.konto,b:r.b,t:r.t||'',k:r.k};if(r.z&&r.z.length)e.z=r.z;if(r.st)e.st=r.st;return e}
+function ruleEntry(r,d){const out=r.typ==='out';const e={i:'r_'+r.id+'_'+d,d,v:out?r.konto:r.n,n:out?r.n:r.konto,b:r.b,t:r.t||'',k:r.k,ts:Date.now()};if(r.z&&r.z.length)e.z=r.z;if(r.st)e.st=r.st;return e}
 function autoBook(){
   const cfg=CFG();let n=0,changed=false;const t=today();
   for(const r of cfg.regeln){
@@ -691,7 +691,8 @@ function tankForm(){
 AFTER.eintragen=()=>{fillEintragen();updPrev('f');updPrev('s');serPrev();setTimeout(()=>{const a=$('#f-amt')||$('#t-p')||$('#s-amt');if(a&&innerWidth>860)a.focus()},0)};
 function recentList(){
   if(S.rmode==='d')return S.all.slice(0,12);
-  return S.all.filter(e=>e.ts).sort((a,b)=>b.ts-a.ts).slice(0,12);
+  const T=e=>e.ts||(e.i.startsWith('r_')?Date.parse(e.d+'T12:00:00')||0:0);
+  return S.all.filter(e=>T(e)&&(e.ts||e.d<=today())).sort((a,b)=>T(b)-T(a)).slice(0,12);
 }
 function fillEintragen(){
   const r=$('#recent');if(!r)return;
@@ -1066,7 +1067,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.19',APP_DATE='29.11.2026';
+const APP_VER='4.20',APP_DATE='29.11.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}${verCard()}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1176,8 +1177,8 @@ function runChecks(){
   const outs=[],grp=new Map(),t=today();
   for(const e of asc){if(e.i.startsWith('r_'))continue;const k=lc(e.n);(grp.get(k)||grp.set(k,[]).get(k)).push(e)}
   grp.forEach(l=>{
-    if(l.length<5)return;const v=l.map(e=>e.b).sort((a,b)=>a-b),med=v[Math.floor(v.length/2)];
-    for(const e of l){if(e.b>3*med&&e.b-med>=20&&!ign.has('o:'+e.i))outs.push({e,why:'sonst um '+eur(med)+' bei „'+e.n+'“',key:'o:'+e.i})}
+    if(l.length<8)return;const v=l.map(e=>e.b).sort((a,b)=>a-b),med=v[Math.floor(v.length/2)],cut=isoAdd(t,-45);
+    for(const e of l){if(e.d>=cut&&e.b>6*med&&e.b-med>=150&&!ign.has('o:'+e.i))outs.push({e,why:'sonst um '+eur(med)+' bei „'+e.n+'“',key:'o:'+e.i})}
   });
   for(const e of asc){
     if(ign.has('o:'+e.i)||outs.some(o=>o.e===e))continue;
@@ -1232,7 +1233,7 @@ function qSave(){
 /* ---------- Glocke: Ungereimtheiten und wartende Einträge ---------- */
 const NTH=()=>{try{return JSON.parse(localStorage.getItem('hb-notif')||'{}')||{}}catch(e){return{}}};
 let bellT=null;
-function bellKeys(){const r=runChecks();return{r,keys:[...r.dups.map(x=>x.key),...r.sims.map(x=>x.key),...r.outs.map(x=>x.key),...QK().map(d=>'q:'+d.i)]}}
+function bellKeys(){const r=runChecks();return{r,keys:[...r.dups.map(x=>x.key),...r.sims.map(x=>x.key),...QK().map(d=>'q:'+d.i)]}}
 function bellUpdate(){clearTimeout(bellT);bellT=setTimeout(()=>{if(!S.booted)return;let n=0;try{const seen=new Set(NTH().seen||[]);n=bellKeys().keys.filter(k=>!seen.has(k)).length}catch(e){}const el=$('#bdg');if(el){el.textContent=n>99?'99+':n;el.hidden=!n}},300)}
 function checkSections(r){
   let h=`<h3>Mögliche Doppelbuchungen (${r.dups.length})</h3>`+(r.dups.map(x=>`<div class="card" style="padding:10px">${chkRow(x.a)}${chkRow(x.b)}<div class="btns"><button class="btn sm dng" data-act="chkDel" data-id="${esc(x.b.i)}">Zweite löschen</button><button class="btn sm" data-act="chkDel" data-id="${esc(x.a.i)}">Erste löschen</button><button class="btn sm" data-act="chkOk" data-k="${esc(x.key)}">Passt so</button></div></div>`).join('')||'<div class="small muted">Keine gefunden.</div>');
@@ -1241,7 +1242,7 @@ function checkSections(r){
   return h}
 function bellOpen(){
   const b=bellKeys();try{localStorage.setItem('hb-notif',JSON.stringify({seen:b.keys.slice(-3000)}))}catch(e){}
-  const n=b.r.dups.length+b.r.sims.length+b.r.outs.length,q=QK().length;
+  b.r=Object.assign({},b.r,{outs:[]});const n=b.r.dups.length+b.r.sims.length,q=QK().length;
   let h='<h2>Benachrichtigungen</h2><div class="small muted">Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.</div>';
   if(q)h+=`<div class="card" style="padding:10px;margin-top:10px"><div class="small"><b>⚡ ${q===1?'1 schneller Eintrag wartet':q+' schnelle Einträge warten'}</b> auf dein Okay.</div><div class="btns" style="margin-top:6px"><button class="btn sm pri" data-act="qGo">Ansehen</button></div></div>`;
   if(!n&&!q)h+='<div class="empty" style="margin-top:10px">Alles in Ordnung. Keine Hinweise.</div>';

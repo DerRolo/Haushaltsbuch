@@ -71,6 +71,10 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Weniger Hinweise, Regelbuchungen in „Zuletzt“ (ab 4.20)
+- **Auffällige Buchungen** erscheinen nicht mehr in der Glocke und zählen nicht mehr im roten Zähler. Sie stehen nur noch im manuellen Prüfen (Menü). Außerdem sind sie viel strenger: nur Buchungen der letzten 45 Tage, bei Empfängern mit mindestens 8 Buchungen, mehr als das Sechsfache des üblichen Betrags und mindestens 150 € darüber. Betrag 0, negativ oder weit in der Zukunft bleiben im Prüfen. Die Glocke meldet nur noch mögliche Doppelbuchungen, ähnliche Namen und wartende Schnell-Einträge.
+- **Regelmäßige Buchungen** erscheinen jetzt in „Zuletzt“ (Sortierung „zuletzt eingetragen“), sobald sie gebucht wurden. Schon gebuchte ältere Regelbuchungen werden nach ihrem Datum einsortiert.
+
 ### Schnell-Einträge im Krypto-Buch, eigene Datei je Eintrag (ab 4.19)
 - **Krypto-Buch:** Buchen → „⚡ Schnell“. Art (Kauf, Verkauf, Tausch, Transfer, Reward), Wallet antippen (aktive Wallets, zuletzt genutzte zuerst), Coin (Vorschläge aus den letzten 120 Tagen), Menge, „Zwischenspeichern“. Gebucht wird nichts. In der Liste zeigt „fehlt noch“, was zum Buchen fehlt. „Buchen“ öffnet das normale Formular, nach dem Speichern verschwindet der Eintrag. Die Glocke meldet neue wartende Einträge.
 - **Speicherung:** In beiden Apps ist jeder Schnell-Eintrag eine eigene Datei (`hschnell/<id>` im Haushalts-Repo, `kschnell/<id>` im Krypto-Repo). So überschreiben sich Handy und PC nicht mehr. Entfernte Einträge werden als Grabstein `{i,del:1}` markiert. Schnell-Einträge aus 4.18 (in der Konfiguration) werden beim ersten Start automatisch umgezogen.
