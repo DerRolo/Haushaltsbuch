@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.26 (29.11.2026)
+
+**Verbessert**
+- „Bald fällig“ ist einklappbar (Standard: zu), der Zustand bleibt gespeichert
+- „Bald fällig“ nur noch Anzeige, kein Antippen mehr
+- Überall derselbe Stift wie bei den Wallets
+
 ## 4.25 (29.11.2026)
 
 **Neu**

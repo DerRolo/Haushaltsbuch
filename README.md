@@ -71,6 +71,10 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### „Bald fällig“ einklappbar, einheitlicher Stift (ab 4.26)
+- Die Vorschau über dem Eintragen-Formular ist standardmäßig zu („🔁 Bald fällig (2) ▾“), damit schnelle Buchungen nicht nach unten scrollen müssen. Antippen klappt die Liste auf, der Zustand bleibt gespeichert. Die Zeilen sind nur Anzeige, nichts darin führt woanders hin. Vorlauf: 7 Tage.
+- Das Stift-Symbol ist überall das schlichte aus der Wallet-Zeile (Krypto-Reiter „Eintragen“, Haushalt „Bearbeiten“).
+
 ### Hinweise in Reitern, Zurück-Taste, Vorschau (ab 4.25)
 - **Glocke (Haushalt):** Reiter „Doppelt · Namen · Auffällig · ⚡“ mit Zahl. Grau = nichts zu tun. Beim Öffnen springt sie zum ersten Reiter mit Inhalt. Die roten Zahl an der Glocke zählt weiter nur Doppelte, Namen und wartende Schnell-Einträge, nicht die auffälligen Buchungen.
 - **Auffällige Buchungen** erscheinen wieder (vorher waren sie durch die strengere Regel aus 4.20 fast immer leer): ab 6 Buchungen beim Empfänger, mehr als das Fünffache des üblichen Betrags und mindestens 100 € darüber, nur die letzten 60 Tage, höchstens 15.

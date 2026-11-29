@@ -7,6 +7,7 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Kursansicht mit Diagramm, Wallet-Zeile kompakt – 4.16/4.17
 - Schnell-Einträge, Glocke und Vorschläge nach Gewohnheit im Haushaltsbuch – 4.18
 - Schnell-Einträge im Krypto-Buch, je Eintrag eine eigene Datei (beide Apps) – 4.19
+- „Bald fällig“ einklappbar, einheitlicher Stift – 4.26
 - Hinweise in Reitern, Zurück-Taste schließt Fenster, Vorschau „Bald fällig“, Reiter mit Symbolen – 4.25
 - Prüfen mit Farben, Löschen bei auffälligen Buchungen, eindeutige Zuordnung bei ähnlichen Namen – 4.24
 - Coin zuordnen per Namenssuche, Update-Hinweis bei jedem Start, Version unten in den Einstellungen – 4.23
