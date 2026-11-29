@@ -1,5 +1,18 @@
 [
 {
+"v": "4.33",
+"d": "30.11.2026",
+"neu": [
+"Binance (API) läuft unter dem normalen Synchronisieren-Knopf, gesamt und pro Wallet"
+],
+"besser": [
+"Überall dasselbe Sync-Symbol (wie beim Laden)"
+],
+"fix": [
+"Binance-Abruf: Fehler „reading 'checked'“ behoben"
+]
+},
+{
 "v": "4.32",
 "d": "30.11.2026",
 "neu": [
