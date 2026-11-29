@@ -250,3 +250,14 @@ Damit die APK sich über die alte installieren lässt, nutzt der Android-Bau imm
 ## Für Entwickler und KI-Helfer
 
 Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfassung: Änderungen gelten app-weit für vergleichbare Stellen, beide Apps sehen und bedienen sich gleich, Daten und Einstellungen werden nie unbeabsichtigt überschrieben, und der Prüfstatus wird ehrlich gemeldet.
+
+## 4.29 Binance-Status, Doppelte, Abschreibung entfernen
+- Binance-API: Karte „API verbunden“ in Wallets, Leiste/Glocken-Puls während des Abrufs, Vorschau bleibt bei Wechsel/Neustart. Warnung beim Verlassen der App-Seite während des Abrufs. Echter Hintergrund-Abruf ist ohne natives Plugin nicht möglich (nur Wake Lock).
+- Auffälligkeiten: Doppelte Buchungen (gleiche Wallet, ≤3 h, Menge ±0,5 %) → eine löschen oder „Passt so“.
+- Bestandsabweichung: passende frühere Abschreibung/Zubuchung wird zum Entfernen angeboten.
+
+## 4.30 Nur Neues laden
+- Binance-Abruf lädt ab der letzten Übernahme (−14 Tage), Haken „Alles ab Startdatum neu laden“ für den vollen Abruf. Synchronisieren-Knopf groß oben.
+
+## 4.32 Vergleich vor dem Import
+- Binance-Vorschau zeigt „Jetzt / Nach Import / Nur API / Echt“ pro Coin und zählt, wie viele Coins mit dem Binance-Bestand übereinstimmen.

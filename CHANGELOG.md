@@ -2,6 +2,36 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.32 (30.11.2026)
+
+**Neu**
+- Binance-Vorschau: Vergleichstabelle Jetzt / Nach Import / Nur API / Echt (Bestand laut Binance) mit Zähler, wie viele Coins stimmen
+
+## 4.31 (30.11.2026)
+
+**Neu**
+- Binance Erstabruf: Buchungen vor dem Stichtag werden gleich mit übernommen (abwählbar); danach Vergleich mit dem echten Binance-Bestand
+
+## 4.30 (30.11.2026)
+
+**Neu**
+- Binance: erneuter Abruf lädt nur noch Neues (seit letzter Übernahme, 14 Tage Überlappung); „Alles neu laden“ als Haken
+
+**Verbessert**
+- Synchronisieren-Knopf größer, ganz oben, Symbol dreht sich mittig
+
+## 4.29 (30.11.2026)
+
+**Neu**
+- Binance: Status „API verbunden“ in Wallets, Importleiste und an der Glocke
+- Binance-Vorschau bleibt beim Wechsel/Neustart erhalten; Warnung beim Verlassen während des Abrufs
+- Auffälligkeiten: doppelte Buchungen erkennen, eine löschen oder „Passt so“
+- Bestandsabweichung: „Abschreibung/Zubuchung entfernen“, wenn eine frühere Buchung sie erklärt
+
+**Verbessert**
+- Glocke nennt die betroffenen Wallets
+- Binance-Abruf hält das Gerät wach (Wake Lock)
+
 ## 4.28 (29.11.2026)
 
 **Neu**

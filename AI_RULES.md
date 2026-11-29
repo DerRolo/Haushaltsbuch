@@ -215,3 +215,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 ## 17. Leitgedanke
 
 **Der Nutzer beschreibt oft eine konkrete Stelle, meint aber eine allgemeine Regel.** Erkenne die Regel, übertrage sie auf beide Apps und halte die Konsistenz aktiv. Ist die Reichweite unklar, lieber eine gezielte Rückfrage als eine unvollständige oder uneinheitliche Lösung.
+
+- Lange Abrufe (API, Sync) müssen Status in Wallet-Ansicht, Glocke und Importleiste zeigen und Ansichtswechsel überstehen (Vorschau persistieren, Verlassen warnen).
+- Doppelte-Buchungen-Ignorierliste liegt in cfg.dupIgn.
