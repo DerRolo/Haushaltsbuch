@@ -1,5 +1,43 @@
 [
 {
+"v": "4.32",
+"d": "30.11.2026",
+"neu": [
+"Binance-Vorschau: Vergleichstabelle Jetzt / Nach Import / Nur API / Echt (Bestand laut Binance) mit Zähler, wie viele Coins stimmen"
+]
+},
+{
+"v": "4.31",
+"d": "30.11.2026",
+"neu": [
+"Binance Erstabruf: Buchungen vor dem Stichtag werden gleich mit übernommen (abwählbar); danach Vergleich mit dem echten Binance-Bestand"
+]
+},
+{
+"v": "4.30",
+"d": "30.11.2026",
+"neu": [
+"Binance: erneuter Abruf lädt nur noch Neues (seit letzter Übernahme, 14 Tage Überlappung); „Alles neu laden“ als Haken"
+],
+"besser": [
+"Synchronisieren-Knopf größer, ganz oben, Symbol dreht sich mittig"
+]
+},
+{
+"v": "4.29",
+"d": "30.11.2026",
+"neu": [
+"Binance: Status „API verbunden“ in Wallets, Importleiste und an der Glocke",
+"Binance-Vorschau bleibt beim Wechsel/Neustart erhalten; Warnung beim Verlassen während des Abrufs",
+"Auffälligkeiten: doppelte Buchungen erkennen, eine löschen oder „Passt so“",
+"Bestandsabweichung: „Abschreibung/Zubuchung entfernen“, wenn eine frühere Buchung sie erklärt"
+],
+"besser": [
+"Glocke nennt die betroffenen Wallets",
+"Binance-Abruf hält das Gerät wach (Wake Lock)"
+]
+},
+{
 "v": "4.28",
 "d": "29.11.2026",
 "neu": [
