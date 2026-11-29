@@ -1,5 +1,12 @@
 [
 {
+"v": "4.27",
+"d": "29.11.2026",
+"fix": [
+"Krypto: „Als Zubuchung / Als Abschreibung“ im Blockchain-Abgleich tat nichts, funktioniert wieder"
+]
+},
+{
 "v": "4.26",
 "d": "29.11.2026",
 "besser": [

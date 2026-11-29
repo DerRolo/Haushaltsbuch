@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.27 (29.11.2026)
+
+**Behoben**
+- Krypto: „Als Zubuchung / Als Abschreibung“ im Blockchain-Abgleich tat nichts, funktioniert wieder
+
 ## 4.26 (29.11.2026)
 
 **Verbessert**
