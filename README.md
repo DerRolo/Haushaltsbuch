@@ -261,3 +261,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.32 Vergleich vor dem Import
 - Binance-Vorschau zeigt „Jetzt / Nach Import / Nur API / Echt“ pro Coin und zählt, wie viele Coins mit dem Binance-Bestand übereinstimmen.
+
+## 4.33 Ein Synchronisieren-Knopf
+- Binance (API) läuft unter dem normalen „Synchronisieren“ (gesamt und pro Wallet, gleiches Symbol). Ergebnis wird als Vorschau zur Prüfung bereitgestellt, nichts wird ohne Bestätigung gebucht.

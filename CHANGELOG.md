@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.33 (30.11.2026)
+
+**Neu**
+- Binance (API) läuft unter dem normalen Synchronisieren-Knopf, gesamt und pro Wallet
+
+**Verbessert**
+- Überall dasselbe Sync-Symbol (wie beim Laden)
+
+**Behoben**
+- Binance-Abruf: Fehler „reading 'checked'“ behoben
+
 ## 4.32 (30.11.2026)
 
 **Neu**
