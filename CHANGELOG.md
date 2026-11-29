@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.24 (29.11.2026)
+
+**Neu**
+- Auffällige Buchungen: Löschen (mit Rückgängig)
+
+**Verbessert**
+- Prüfen: eindeutige Farben (grün ✓ Passt so, rot 🗑 Löschen, orange ✎ Bearbeiten)
+- Ähnliche Namen: links der häufigere Name, jeder Knopf steht direkt unter seinem Namen
+- Doppelte: Löschen-Symbol direkt an jeder Zeile
+
 ## 4.23 (29.11.2026)
 
 **Neu**

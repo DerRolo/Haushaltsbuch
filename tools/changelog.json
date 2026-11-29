@@ -1,5 +1,17 @@
 [
 {
+"v": "4.24",
+"d": "29.11.2026",
+"neu": [
+"Auffällige Buchungen: Löschen (mit Rückgängig)"
+],
+"besser": [
+"Prüfen: eindeutige Farben (grün ✓ Passt so, rot 🗑 Löschen, orange ✎ Bearbeiten)",
+"Ähnliche Namen: links der häufigere Name, jeder Knopf steht direkt unter seinem Namen",
+"Doppelte: Löschen-Symbol direkt an jeder Zeile"
+]
+},
+{
 "v": "4.23",
 "d": "29.11.2026",
 "neu": [

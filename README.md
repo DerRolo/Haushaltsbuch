@@ -71,6 +71,13 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Prüfen: klare Knöpfe (ab 4.24)
+- Farben überall gleich: **grün ✓ Passt so**, **rot 🗑 Löschen**, **orange ✎ Bearbeiten**, blau = Hauptaktion (zum Beispiel „Alle zu diesem“, „Buchen“).
+- **Doppelbuchungen:** Jede Zeile hat ihr eigenes Löschen-Symbol. So gibt es keine Verwechslung mit „Erste/Zweite“.
+- **Ähnliche Namen:** Zwei Spalten. Links immer der häufigere Name (blauer Knopf), rechts der seltenere. Jeder „Alle zu diesem“-Knopf steht direkt unter seinem Namen.
+- **Auffällige Buchungen:** neu mit Löschen (Rückgängig im Hinweis möglich). Löschen in der Prüfliste lässt sich auch bei Doppelten rückgängig machen.
+- Krypto-Buch: Der Knopf „Spam“ in den Buchungsvorschlägen ist jetzt rot mit Papierkorb-Symbol.
+
 ### Coin zuordnen, Kopfzeile, Update-Hinweis (ab 4.23)
 - **Krypto-Buch, Übersicht:** Coin aufklappen → „Coin zuordnen“. Name oder Kürzel eintippen, „Suchen“, den richtigen Treffer antippen (Kürzel-Treffer stehen oben, mit Rang). Der Kurs wird danach über diese Zuordnung geladen. Ohne Treffer bleibt „Kurs ändern“ für die Eingabe von Hand.
 - **Kopfzeile Krypto:** wie im Haushaltsbuch. „Gesamtwert“ und der Betrag fett, dahinter in Klammern, was investiert ist. Die Methode (FIFO) steht nur noch in den Steuer-Einstellungen.
