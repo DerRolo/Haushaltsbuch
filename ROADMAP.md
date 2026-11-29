@@ -6,9 +6,9 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Binance per API (Bestände, Ein-/Auszahlungen, Trades, Convert, Earn) – 4.15
 - Kursansicht mit Diagramm, Wallet-Zeile kompakt – 4.16/4.17
 - Schnell-Einträge, Glocke und Vorschläge nach Gewohnheit im Haushaltsbuch – 4.18
+- Schnell-Einträge im Krypto-Buch, je Eintrag eine eigene Datei (beide Apps) – 4.19
 
 ## Geplant
-- Schnell-Einträge auch im Krypto-Buch (Zwischenspeicher zum späteren Nachbearbeiten)
 - Weitere Börsen per API (nach Binance)
 - Verlauf per Abfrage für weitere Netzwerke (SOL, ADA, TRX …)
 - Karten „größte Gewinne / Verluste“ in der Übersicht

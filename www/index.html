@@ -1066,7 +1066,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.18',APP_DATE='28.11.2026';
+const APP_VER='4.19',APP_DATE='29.11.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}${verCard()}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1192,7 +1192,12 @@ function modalCheck(){
   const r=runChecks();openModal('<h2>Auffälligkeiten prüfen</h2><div class="small muted">Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.</div>'+checkSections(r)+'<div class="btns" style="margin-top:12px"><button class="btn ghost" data-act="close">Schließen</button></div>');
 }
 /* ---------- Schnelle Einträge (Zwischenspeicher) ---------- */
-const QK=()=>{const c=CFG();return c.quick||(c.quick=[])};
+/* Jeder Schnell-Eintrag ist eine eigene Datei (hschnell/<id>), damit sich Geräte nicht überschreiben. Gelöscht = Grabstein {i,del:1}. */
+S.qmap=new Map();
+const QK=()=>[...S.qmap.values()];
+function qPut(d){S.qmap.set(d.i,d);if(db)db.doc('hschnell/'+d.i).set(d)}
+function qRemove(id){S.qmap.delete(id);if(db)db.doc('hschnell/'+id).set({i:id,del:1})}
+function qMigrate(){const c=S.cfg;if(!c||!c.quick||!db||S.qmig)return;S.qmig=true;if(c.quick.length){c.quick.forEach(d=>{if(d&&d.i&&!S.qmap.has(d.i))qPut(d)})}delete c.quick;saveCfg()}
 S.qf=S.qf||{v:'',n:''};
 function qKonten(){const names=konten().filter(k=>k.a!==false).map(k=>k.n);return rankBy(names,rankScore('v',''))}
 function qNames(){const sc=rankScore('n',S.qf.v),names=[...konten().filter(k=>k.a!==false).map(k=>k.n),...(S.names||[])].filter((v,i,a)=>a.indexOf(v)===i&&lc(v)!==lc(S.qf.v||''));return rankBy(names,sc).filter(n=>sc.get(n)>0).slice(0,8)}
@@ -1219,9 +1224,9 @@ function qSave(){
   const d={i:uid('q'),d:getDate('q')||today(),b:Math.round(b*100)/100,v:S.qf.v||'',n:($('#q-nach').value||'').trim(),t:$('#q-info').value.trim(),c:Date.now()};
   const last=(d.n||d.v)?S.lastBy.get(lc(isKonto(d.n)?d.v:d.n)):null;
   if(last){d.k=last.k;if(last.z&&last.z.length)d.z=[...last.z];if(last.st)d.st=last.st}
-  QK().push(d);saveCfg();bellUpdate();
+  qPut(d);bellUpdate();
   S.qf.n='';$('#q-amt').value='';$('#q-nach').value='';$('#q-info').value='';qRefresh();$('#q-amt').focus();
-  toast('Zwischengespeichert: '+eur(d.b)+(d.n?' → '+d.n:''),{label:'Rückgängig',fn:()=>{const a=QK(),i=a.findIndex(x=>x.i===d.i);if(i>=0){a.splice(i,1);saveCfg();bellUpdate();qRefresh()}}});
+  toast('Zwischengespeichert: '+eur(d.b)+(d.n?' → '+d.n:''),{label:'Rückgängig',fn:()=>{qRemove(d.i);bellUpdate();qRefresh()}});
 }
 
 /* ---------- Glocke: Ungereimtheiten und wartende Einträge ---------- */
@@ -1298,7 +1303,7 @@ function pdfJahr(){
   pdf('Jahresübersicht','Einnahmen, Ausgaben und Übrig pro Jahr',['Jahr','Einnahmen EUR','Ausgaben EUR','Übrig EUR'],yr.map(r=>[r.y,pn(r.t.ein),pn(r.t.aus),pn(r.t.ein-r.t.aus)]),null,'Jahresuebersicht.pdf');
 }
 function csvAll(){saveFile('Haushaltsbuch.csv',csv([['Datum','Von','Nach','Betrag','Info','Kategorie','Zusatz','Steuer','Beleg','Fahrzeug','Art','km'],...S.asc.map(e=>[pd(e.d),e.v,e.n,String(e.b).replace('.',','),e.t,e.k,(e.z||[]).join(', '),e.st||'',e.bl||'',((vehicles().find(x=>x.id===e.fz)||{}).n)||'',e.ak||'',e.km||''])]))}
-function backup(){const o={config:CFG(),buchungen:S.asc,sprit:Object.fromEntries(S.sprit),steuer:Object.fromEntries(S.steuer),stand:new Date().toISOString()};saveFile('Haushaltsbuch-Sicherung-'+today()+'.json',JSON.stringify(o))}
+function backup(){const o={config:CFG(),schnell:QK(),buchungen:S.asc,sprit:Object.fromEntries(S.sprit),steuer:Object.fromEntries(S.steuer),stand:new Date().toISOString()};saveFile('Haushaltsbuch-Sicherung-'+today()+'.json',JSON.stringify(o))}
 
 /* ---------- Aktionen ---------- */
 const A={
@@ -1315,7 +1320,7 @@ const A={
   qn:t=>{S.qf.n=t.dataset.v;const i=$('#q-nach');if(i)i.value=S.qf.n;qRefresh()},
   qSave:()=>qSave(),
   qEdit:t=>{const d=QK().find(x=>x.i===t.dataset.id);if(!d)return;S.qFill=Object.assign({},d);S.qid=d.i;S.emode='b';render()},
-  qDel:t=>{const a=QK(),i=a.findIndex(x=>x.i===t.dataset.id);if(i<0)return;const d=a.splice(i,1)[0];saveCfg();bellUpdate();qRefresh();toast('Entfernt: '+eur(d.b),{label:'Rückgängig',fn:()=>{QK().push(d);saveCfg();bellUpdate();render()}})},
+  qDel:t=>{const a=QK(),i=a.findIndex(x=>x.i===t.dataset.id);if(i<0)return;const d=a[i];qRemove(d.i);bellUpdate();qRefresh();toast('Entfernt: '+eur(d.b),{label:'Rückgängig',fn:()=>{qPut(d);bellUpdate();render()}})},
   qBack:()=>{S.qid=null;S.qFill=null;S.emode='q';render()},
   qGo:()=>{closeModal();S.emode='q';S.qid=null;if(S.view==='eintragen')render();else go('eintragen')},
   rmode:t=>{S.rmode=t.dataset.v;fillEintragen()},
@@ -1385,7 +1390,7 @@ const FORMS={
     const e=readEntry('f');if(!e)return;
     try{localStorage.setItem('hb-von',e.v)}catch(x){}
     addEntry(e);
-    if(S.qid){const a=QK(),i=a.findIndex(x=>x.i===S.qid);let d=null;if(i>=0){d=a.splice(i,1)[0];saveCfg();bellUpdate()}S.qid=null;S.emode='q';render();toast('Gebucht: '+eur(e.b)+' → '+e.n,{label:'Rückgängig',fn:()=>{undoEntry(e.i);if(d){QK().push(d);saveCfg();bellUpdate()}}});return}
+    if(S.qid){const d=QK().find(x=>x.i===S.qid)||null;if(d){qRemove(d.i);bellUpdate()}S.qid=null;S.emode='q';render();toast('Gebucht: '+eur(e.b)+' → '+e.n,{label:'Rückgängig',fn:()=>{undoEntry(e.i);if(d){qPut(d);bellUpdate()}}});return}
     $('#f-amt').value='';$('#f-info').value='';$('#f-nach').value='';$('#f-bl').value='';$('#f-st').value='';$('#f-fz').value='';$('#f-ak').value='';$('#f-km').value='';
     FC.f.touched=false;FC.f.z=new Set();$('#f-zc').innerHTML=chipsZ('f');acHide();updPrev('f');
     toast('Gebucht: '+eur(e.b)+' → '+e.n,{label:'Rückgängig',fn:()=>undoEntry(e.i)});$('#f-amt').focus();
@@ -1511,6 +1516,7 @@ function maybeBoot(){
   if(!S.got.c||!S.got.m)return;
   if(!S.booted){S.booted=true;rebuild();updateHeader();updateLists();route()}
   if(S.fresh.c&&S.fresh.m&&!S.auto){S.auto=true;autoBook()}
+  if(S.fresh.c&&S.fresh.m)qMigrate();
   if(S.fresh.c&&S.fresh.m&&!window.GH_MODE)setSync(true,'synchron')
 }
 async function start(){
@@ -1530,6 +1536,7 @@ async function start(){
     S.got.m=true;if(!s.metadata.fromCache)S.fresh.m=true;
     if(S.booted){rebuild();refresh()}maybeBoot();
   },err);
+  try{db.collection('hschnell').onSnapshot(s=>{S.qmap=new Map(s.docs.map(d=>d.data()).filter(x=>x&&x.i&&!x.del).map(x=>[x.i,x]));if(S.booted){bellUpdate();if(S.view==='eintragen'&&S.emode==='q'&&!(document.activeElement&&/^(INPUT|SELECT|TEXTAREA)$/.test(document.activeElement.tagName)))qRefresh()}},err)}catch(e){}
   db.collection('sprit').onSnapshot(s=>{
     s.docChanges().forEach(ch=>{const id=ch.doc.id;if(dirty.s.has(id))return;if(ch.type==='removed')S.sprit.delete(id);else S.sprit.set(id,clone(ch.doc.data().f||[]))});
     if(S.booted)refresh();

@@ -71,6 +71,11 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Schnell-Einträge im Krypto-Buch, eigene Datei je Eintrag (ab 4.19)
+- **Krypto-Buch:** Buchen → „⚡ Schnell“. Art (Kauf, Verkauf, Tausch, Transfer, Reward), Wallet antippen (aktive Wallets, zuletzt genutzte zuerst), Coin (Vorschläge aus den letzten 120 Tagen), Menge, „Zwischenspeichern“. Gebucht wird nichts. In der Liste zeigt „fehlt noch“, was zum Buchen fehlt. „Buchen“ öffnet das normale Formular, nach dem Speichern verschwindet der Eintrag. Die Glocke meldet neue wartende Einträge.
+- **Speicherung:** In beiden Apps ist jeder Schnell-Eintrag eine eigene Datei (`hschnell/<id>` im Haushalts-Repo, `kschnell/<id>` im Krypto-Repo). So überschreiben sich Handy und PC nicht mehr. Entfernte Einträge werden als Grabstein `{i,del:1}` markiert. Schnell-Einträge aus 4.18 (in der Konfiguration) werden beim ersten Start automatisch umgezogen.
+- Ohne Verbindung zum Repo liegen die Krypto-Einträge lokal (`kb-quick`).
+
 ### Haushaltsbuch: Schnell-Einträge, Glocke, bessere Vorschläge (ab 4.18)
 - **Schnell-Einträge:** Eintragen → „⚡ Schnell“. Betrag eintippen, ein Konto antippen, einen vorgeschlagenen Empfänger antippen (oder tippen), „Zwischenspeichern“. Es wird nichts gebucht. Unten steht die Liste „Zwischengespeichert“. „Buchen“ übernimmt einen Eintrag ins normale Formular (alles vorausgefüllt, du ergänzt, was fehlt). Nach dem Buchen verschwindet er aus der Liste. Das ✕ entfernt einen Eintrag (mit „Rückgängig“). Die Liste wird mit deinen Einstellungen synchronisiert und gesichert.
 - **Glocke:** Wie im Krypto-Buch. Rote Zahl für Neues. Die Liste zeigt wartende Schnell-Einträge, mögliche Doppelbuchungen, ähnlich geschriebene Namen und auffällige Buchungen, jeweils mit Knöpfen zum Korrigieren („Zweite löschen“, „Alle zu …“, „Bearbeiten“, „Passt so“).

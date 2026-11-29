@@ -20,7 +20,7 @@ function parseCode(s){
 }
 
 /* ----- Schutz: Das Haushaltsbuch darf nie in ein Repository schreiben, das Krypto-Buch-Daten enthält ----- */
-const BADP=/^data\/orders\//;
+const BADP=/^data\/(orders|kschnell)\//;
 const OTHER_KEY='kb-gh';
 const nameBad=(o,r)=>{if(/krypto/i.test(String(r)))return true;try{const x=JSON.parse(localStorage.getItem(OTHER_KEY)||'null');if(x&&x.owner&&x.repo&&String(x.owner).toLowerCase()===String(o).toLowerCase()&&String(x.repo).toLowerCase()===String(r).toLowerCase())return true}catch(e){}return false};
 const WRONG='Falsches Repository: Dieses Repository enthält Daten des Krypto-Buchs. Es wurde nichts gespeichert. Das Haushaltsbuch und Krypto-Buch brauchen zwei getrennte Repositories.';
