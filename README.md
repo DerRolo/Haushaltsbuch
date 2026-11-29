@@ -71,6 +71,13 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Hinweise in Reitern, Zurück-Taste, Vorschau (ab 4.25)
+- **Glocke (Haushalt):** Reiter „Doppelt · Namen · Auffällig · ⚡“ mit Zahl. Grau = nichts zu tun. Beim Öffnen springt sie zum ersten Reiter mit Inhalt. Die roten Zahl an der Glocke zählt weiter nur Doppelte, Namen und wartende Schnell-Einträge, nicht die auffälligen Buchungen.
+- **Auffällige Buchungen** erscheinen wieder (vorher waren sie durch die strengere Regel aus 4.20 fast immer leer): ab 6 Buchungen beim Empfänger, mehr als das Fünffache des üblichen Betrags und mindestens 100 € darüber, nur die letzten 60 Tage, höchstens 15.
+- **Zurück-Taste:** Sie schließt jetzt Fenster und Glocke, statt die App zu verlassen. Ursache war ein Namenskonflikt (eine eigene Funktion `history` verdeckte das Browser-`history`), dadurch funktionierten die Rückschritt-Einträge nie. Das gilt für alle Fenster im Haushaltsbuch.
+- **Reiter mit Symbolen** (Eintragen-Seite im Haushaltsbuch: Buchung, Tanken, Serie, Schnell; im Krypto-Buch unter Buchen: Eintragen, Schnell, Regel, Import). Alle in einer Zeile, Symbol über dem Namen.
+- **Bald fällig:** Über dem Formular zeigt das Haushaltsbuch Regelbuchungen, die in den nächsten 7 Tagen anstehen (bis zu vier, Tippen führt zu „Regelmäßig“).
+
 ### Prüfen: klare Knöpfe (ab 4.24)
 - Farben überall gleich: **grün ✓ Passt so**, **rot 🗑 Löschen**, **orange ✎ Bearbeiten**, blau = Hauptaktion (zum Beispiel „Alle zu diesem“, „Buchen“).
 - **Doppelbuchungen:** Jede Zeile hat ihr eigenes Löschen-Symbol. So gibt es keine Verwechslung mit „Erste/Zweite“.

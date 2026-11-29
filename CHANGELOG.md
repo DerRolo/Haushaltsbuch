@@ -2,6 +2,20 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.25 (29.11.2026)
+
+**Neu**
+- Haushalt: Vorschau „Bald fällig“ für Regelbuchungen der nächsten 7 Tage
+- Hinweise (Glocke) in Reitern: Doppelt, Namen, Auffällig, Schnell
+
+**Verbessert**
+- Zurück-Taste schließt Fenster und Glocke (statt die App zu verlassen)
+- Reiter mit Symbolen, in einer Zeile (beide Apps)
+- Prüfen-Knöpfe kompakt nebeneinander, Reihenfolge wie die Anzeige
+
+**Behoben**
+- Auffällige Buchungen waren aus der Glocke verschwunden, jetzt wieder im Reiter (nicht im roten Zähler)
+
 ## 4.24 (29.11.2026)
 
 **Neu**

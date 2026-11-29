@@ -1,5 +1,21 @@
 [
 {
+"v": "4.25",
+"d": "29.11.2026",
+"neu": [
+"Haushalt: Vorschau „Bald fällig“ für Regelbuchungen der nächsten 7 Tage",
+"Hinweise (Glocke) in Reitern: Doppelt, Namen, Auffällig, Schnell"
+],
+"besser": [
+"Zurück-Taste schließt Fenster und Glocke (statt die App zu verlassen)",
+"Reiter mit Symbolen, in einer Zeile (beide Apps)",
+"Prüfen-Knöpfe kompakt nebeneinander, Reihenfolge wie die Anzeige"
+],
+"fix": [
+"Auffällige Buchungen waren aus der Glocke verschwunden, jetzt wieder im Reiter (nicht im roten Zähler)"
+]
+},
+{
 "v": "4.24",
 "d": "29.11.2026",
 "neu": [
