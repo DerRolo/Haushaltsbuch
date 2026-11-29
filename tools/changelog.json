@@ -1,5 +1,18 @@
 [
 {
+"v": "4.23",
+"d": "29.11.2026",
+"neu": [
+"Krypto: Coin selbst zuordnen (Name suchen, Treffer wählen)",
+"Update-Hinweis bei jedem App-Start"
+],
+"besser": [
+"Version steht ganz unten in den Einstellungen",
+"Krypto-Kopfzeile wie im Haushaltsbuch: Gesamtwert fett, investiert in Klammern",
+"Haushalt: Zuletzt-Liste breiter, Rückgängig nur als Symbol auf dem Handy"
+]
+},
+{
 "v": "4.22",
 "d": "29.11.2026",
 "neu": [

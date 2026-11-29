@@ -7,6 +7,7 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Kursansicht mit Diagramm, Wallet-Zeile kompakt – 4.16/4.17
 - Schnell-Einträge, Glocke und Vorschläge nach Gewohnheit im Haushaltsbuch – 4.18
 - Schnell-Einträge im Krypto-Buch, je Eintrag eine eigene Datei (beide Apps) – 4.19
+- Coin zuordnen per Namenssuche, Update-Hinweis bei jedem Start, Version unten in den Einstellungen – 4.23
 - Änderungsliste „Was ist neu“ in den Einstellungen – 4.22
 - Schwebender Knopf bei Schnell, kürzere Texte – 4.21
 - Auffällige Buchungen aus der Glocke und strenger, Regelbuchungen in „Zuletzt“ – 4.20
@@ -22,3 +23,4 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Ein gemeinsames Daten-Repository mit Unterordnern (großer Umbau, bisher bewusst zwei getrennte Repositories)
 - Atomic-Wallet-Adresse: Coin der Adresse nicht automatisch erkennbar
 - Alte Testskripte (t5 bis t9) an die aktuelle Menüstruktur anpassen
+- Feedback-Reiter (Fehler/Vorschlag als GitHub-Issue mit Version und Zeit): zurückgestellt. Kein Schreibschlüssel in der App, daher entweder vorausgefülltes Issue oder kleiner Zwischendienst.

@@ -71,6 +71,13 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Coin zuordnen, Kopfzeile, Update-Hinweis (ab 4.23)
+- **Krypto-Buch, Übersicht:** Coin aufklappen → „Coin zuordnen“. Name oder Kürzel eintippen, „Suchen“, den richtigen Treffer antippen (Kürzel-Treffer stehen oben, mit Rang). Der Kurs wird danach über diese Zuordnung geladen. Ohne Treffer bleibt „Kurs ändern“ für die Eingabe von Hand.
+- **Kopfzeile Krypto:** wie im Haushaltsbuch. „Gesamtwert“ und der Betrag fett, dahinter in Klammern, was investiert ist. Die Methode (FIFO) steht nur noch in den Steuer-Einstellungen.
+- **Update-Hinweis:** Die APK sucht bei jedem Start nach einem Update (nicht mehr nur alle 12 Stunden) und zeigt ein Banner. „Später“ gilt nur bis zum nächsten Start. Neben der Versionsnummer oben steht dann ein ⬆.
+- **Einstellungen:** Die Version mit „Was ist neu“ steht in beiden Apps ganz unten, unter der Sicherung.
+- **Haushaltsbuch, Zuletzt-Liste:** Auf dem Handy ist „Rückgängig“ nur noch ein ↩-Symbol, damit die Kategorien mehr Platz haben.
+
 ### „Was ist neu“ in den Einstellungen (ab 4.22)
 - Unter „Version … Details und Updates“ steht jetzt eine kurze Änderungsliste (Neu / Besser / Behoben), die letzten drei Versionen offen, ältere unter „Ältere Versionen“. Sie ist in der App eingebaut und funktioniert offline, in APK, Web-App und Browser gleich.
 - Quelle ist `changelog.json`. `python3 gen_changelog.py` erzeugt daraus `www/changelog.js` (Anzeige) und `CHANGELOG.md`. Bei jedem Update zuerst dort die Zeilen eintragen, dann das Skript laufen lassen.

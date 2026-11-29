@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.23 (29.11.2026)
+
+**Neu**
+- Krypto: Coin selbst zuordnen (Name suchen, Treffer wählen)
+- Update-Hinweis bei jedem App-Start
+
+**Verbessert**
+- Version steht ganz unten in den Einstellungen
+- Krypto-Kopfzeile wie im Haushaltsbuch: Gesamtwert fett, investiert in Klammern
+- Haushalt: Zuletzt-Liste breiter, Rückgängig nur als Symbol auf dem Handy
+
 ## 4.22 (29.11.2026)
 
 **Neu**
