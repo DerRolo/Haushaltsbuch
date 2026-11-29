@@ -21,6 +21,7 @@ function parseCode(s){
 
 /* ----- Schutz: Das Haushaltsbuch darf nie in ein Repository schreiben, das Krypto-Buch-Daten enthält ----- */
 const BADP=/^data\/(orders|kschnell)\//;
+const BADK=/^backup\/k-/;
 const OTHER_KEY='kb-gh';
 const nameBad=(o,r)=>{if(/krypto/i.test(String(r)))return true;try{const x=JSON.parse(localStorage.getItem(OTHER_KEY)||'null');if(x&&x.owner&&x.repo&&String(x.owner).toLowerCase()===String(o).toLowerCase()&&String(x.repo).toLowerCase()===String(r).toLowerCase())return true}catch(e){}return false};
 const WRONG='Falsches Repository: Dieses Repository enthält Daten des Krypto-Buchs. Es wurde nichts gespeichert. Das Haushaltsbuch und Krypto-Buch brauchen zwei getrennte Repositories.';
@@ -30,7 +31,7 @@ async function repoCheck(c,branch){
   if(r.status===409||r.status===404)return;                 /* leeres Repository: unbedenklich */
   if(!r.ok)throw Object.assign(new Error('HTTP '+r.status),{http:r.status});
   const t=await r.json(),paths=(t.tree||[]).map(x=>x.path);
-  if(paths.some(p=>BADP.test(p)))throw Object.assign(new Error(WRONG),{wrong:true});
+  if(paths.some(p=>BADP.test(p)||BADK.test(p)))throw Object.assign(new Error(WRONG),{wrong:true});
   if(paths.includes('data/config/main.json')){const j=await fetch(A+'/contents/data/config/main.json'+(branch?'?ref='+encodeURIComponent(branch):''),{headers:H});if(j.ok){const m=await j.json();let d={};try{d=JSON.parse(b64d(m.content))}catch(e){}if(d&&typeof d==='object'&&Array.isArray(d.wallets))throw Object.assign(new Error(WRONG),{wrong:true})}}
 }
 async function ghConnect(c){
@@ -141,6 +142,17 @@ function ghMake(cfg,onStatus){
     collection:c=>({
       onSnapshot:fn=>{const s={kind:'col',c,fn};subs.push(s);if(hasCache||firstDone)setTimeout(()=>fn(mkCol(c)),0);return()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}}
     }),
+    /* Sicherungen: 5 Plätze im Repo unter backup/h-1 … h-5 (außerhalb von data/, werden also nicht auf alle Geräte synchronisiert) */
+    bk:(()=>{const P='h',REF=cfg.branch?'?ref='+encodeURIComponent(cfg.branch):'',HR=Object.assign({},H,{Accept:'application/vnd.github.raw+json'});
+      const url=n=>API+'/contents/backup/'+P+'-'+n+'.json';
+      async function rd(n){const r=await fetch(url(n)+REF,{headers:HR});if(r.status===404)return null;if(!r.ok)throw httpErr(r);return JSON.parse(await r.text())}
+      async function wr(n,obj){const g=await fetch(url(n)+REF,{headers:H});let sha;if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw httpErr(g);
+        const res=await fetch(url(n),{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Sicherung '+P+'-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}))});if(!res.ok)throw httpErr(res)}
+      const list=async()=>(await rd('index'))||{slots:[]};
+      return{list,
+        async put(snap,count){const idx=await list();let n;if(idx.slots.length<5)n=idx.slots.length+1;else n=idx.slots.slice().sort((a,b)=>a.t<b.t?-1:1)[0].n;
+          await wr(n,snap);const t=new Date().toISOString();idx.slots=idx.slots.filter(x=>x.n!==n).concat([{n,t,c:count||0}]);await wr('index',idx);return idx},
+        get:n=>rd(n)}})(),
     sync,pending,
     startSync(){sync();setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('online',sync)}
   };

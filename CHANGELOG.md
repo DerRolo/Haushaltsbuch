@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.28 (29.11.2026)
+
+**Neu**
+- Automatische Sicherungen: täglich, 5 Plätze im Daten-Repo, die ältesten werden überschrieben
+- Einstellungen: Liste „Sicherungen“ mit Wiederherstellen, „Jetzt sichern“ (Haushalt auch „Aus Datei“)
+
+**Verbessert**
+- Wiederherstellen sichert vorher den jetzigen Stand
+- Alle Tests wieder grün (veraltete Prüfungen angepasst)
+
 ## 4.27 (29.11.2026)
 
 **Behoben**

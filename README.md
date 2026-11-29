@@ -71,6 +71,12 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Automatische Sicherungen (ab 4.28)
+- Beide Apps legen höchstens einmal pro Tag eine Sicherung im eigenen Daten-Repo ab (`backup/h-1…5.json` im Haushalts-Repo, `backup/k-1…5.json` im Krypto-Repo, dazu `…-index.json`). Es gibt 5 Plätze, der älteste wird überschrieben. Die Dateien liegen außerhalb von `data/` und werden deshalb nicht auf die Geräte synchronisiert.
+- Einstellungen → „Sicherungen“: Liste mit Datum und Anzahl der Buchungen, „Wiederherstellen“ (mit Rückfrage; der jetzige Stand wird vorher gesichert, außer er ist leer), „Jetzt sichern“. Haushaltsbuch zusätzlich „Aus Datei“ (nimmt die JSON-Sicherung aus „Komplette Sicherung“). Das Krypto-Buch hat „Wiederherstellen“ aus Datei weiter unter „Sichern (JSON)“.
+- Wiederherstellen gilt für alle Geräte, sobald sie synchronisieren. Haushalt/Krypto-Wächter sperren die jeweils fremden Sicherungsnamen (`backup/k-`, `backup/h-`).
+- Größe: etwa 220 Byte pro Eintrag, also bei 10.000 Einträgen etwa 2 MB je Sicherung.
+
 ### „Bald fällig“ einklappbar, einheitlicher Stift (ab 4.26)
 - Die Vorschau über dem Eintragen-Formular ist standardmäßig zu („🔁 Bald fällig (2) ▾“), damit schnelle Buchungen nicht nach unten scrollen müssen. Antippen klappt die Liste auf, der Zustand bleibt gespeichert. Die Zeilen sind nur Anzeige, nichts darin führt woanders hin. Vorlauf: 7 Tage.
 - Das Stift-Symbol ist überall das schlichte aus der Wallet-Zeile (Krypto-Reiter „Eintragen“, Haushalt „Bearbeiten“).

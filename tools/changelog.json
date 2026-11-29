@@ -1,5 +1,17 @@
 [
 {
+"v": "4.28",
+"d": "29.11.2026",
+"neu": [
+"Automatische Sicherungen: täglich, 5 Plätze im Daten-Repo, die ältesten werden überschrieben",
+"Einstellungen: Liste „Sicherungen“ mit Wiederherstellen, „Jetzt sichern“ (Haushalt auch „Aus Datei“)"
+],
+"besser": [
+"Wiederherstellen sichert vorher den jetzigen Stand",
+"Alle Tests wieder grün (veraltete Prüfungen angepasst)"
+]
+},
+{
 "v": "4.27",
 "d": "29.11.2026",
 "fix": [
