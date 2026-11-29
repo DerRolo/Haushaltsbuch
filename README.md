@@ -71,6 +71,12 @@ Beim ersten Start fragt jede App nach dem Daten-Repository: entweder per **Koppl
 
 **Getrennte Repositories:** Haushaltsbuch und Krypto-Buch brauchen **jeweils ein eigenes** Repository. Die Apps verweigern das Verbinden mit einem Repository, das Daten der anderen App enthält (geprüft am Namen, am Inhalt und vor jedem Synchronisieren), und schreiben dort nichts. So können Haushaltsdaten nie versehentlich überschrieben werden.
 
+### Haushaltsbuch: Schnell-Einträge, Glocke, bessere Vorschläge (ab 4.18)
+- **Schnell-Einträge:** Eintragen → „⚡ Schnell“. Betrag eintippen, ein Konto antippen, einen vorgeschlagenen Empfänger antippen (oder tippen), „Zwischenspeichern“. Es wird nichts gebucht. Unten steht die Liste „Zwischengespeichert“. „Buchen“ übernimmt einen Eintrag ins normale Formular (alles vorausgefüllt, du ergänzt, was fehlt). Nach dem Buchen verschwindet er aus der Liste. Das ✕ entfernt einen Eintrag (mit „Rückgängig“). Die Liste wird mit deinen Einstellungen synchronisiert und gesichert.
+- **Glocke:** Wie im Krypto-Buch. Rote Zahl für Neues. Die Liste zeigt wartende Schnell-Einträge, mögliche Doppelbuchungen, ähnlich geschriebene Namen und auffällige Buchungen, jeweils mit Knöpfen zum Korrigieren („Zweite löschen“, „Alle zu …“, „Bearbeiten“, „Passt so“).
+- **Vorschläge nach Gewohnheit:** Bei Von und Nach stehen die Konten und Empfänger oben, die du in den letzten 120 Tagen am häufigsten benutzt hast. Hast du eine Seite gewählt, kommen die dazu passenden Gegenstücke zuerst. Schon der Klick ins leere Feld zeigt die Liste.
+- **Eingeklappte Bereiche:** Unter „Zusatz, Steuer, Beleg“ und „Auto / Scheckheft“ stehen die gewählten Werte als kleine Chips, auch wenn der Bereich zu ist.
+
 ### Kursansicht, Börsen-API-Zugang, zuletzt benutzte App (ab 4.17)
 - **Kursansicht:** In der Übersicht bei den Beständen auf den unterstrichenen **Kurs** (oder „Kurs fehlt“) tippen. Von unten öffnet sich ein Diagramm mit 1T, 1W, 1M, 1J und Max (Quelle Binance, notfalls CoinGecko). Mit dem Finger über das Diagramm fahren zeigt den Kurs zu jedem Zeitpunkt. „Kurs von Hand ändern“ setzt den Kurs in der App.
 - **API-Zugang:** Wallets → Börse bearbeiten → „Anbindung per API“ → „Binance per API abrufen“. Außerdem im aufgeklappten Börsen-Wallet der Knopf „Per API abrufen“. Das Ziel-Wallet ist dann schon vorausgewählt.

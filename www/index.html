@@ -2,6 +2,9 @@
 <html lang="de"><head><meta charset="utf-8"><script src="theme.js"></script><script>try{var _q=/[?&]a=h/.test(location.search);if(!_q&&localStorage.getItem('last-app')==='krypto'&&!/[?&]a=/.test(location.search)){location.replace('krypto.html')}else localStorage.setItem('last-app','haushalt')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0E6B5B"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}body{font:14px/1.45 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}#fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:24;border-radius:999px;padding:13px 24px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.28)}#fab[hidden]{display:none}@media(min-width:860px){#fab{bottom:24px}.btn.pri.dis{opacity:.45;filter:grayscale(1)}}
 .ktype{display:flex;width:100%;margin-bottom:8px}.ktype button{flex:1}
+.bell{position:relative;display:inline-flex;align-items:center;padding:5px 9px}.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#d93025;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding:0 4px}.bdg[hidden]{display:none}.nti{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.nti.new{background:rgba(217,48,37,.07)}.nti .nd{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:transparent}.nti.new .nd{background:#d93025}.nti small{display:block;color:var(--muted)}
+.dsum{display:block;margin-top:3px;font-weight:400}.dsum:empty{display:none}details[open] .dsum{display:none}.mini{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:rgba(14,107,91,.12);color:var(--accent,#0e6b5b);margin:0 4px 2px 0}
+.qv{display:flex;flex-wrap:wrap;gap:6px}.qd{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center}.qd .qm{flex:1;min-width:0}.qd .qm small{display:block;color:var(--muted)}.qd .qa{font-weight:700;white-space:nowrap}.qmiss{color:#b26a00;font-size:12px}
 </style>
 </head><body>
 <title>Haushaltsbuch</title>
@@ -139,7 +142,7 @@ header.top .btn{white-space:nowrap}.gear{display:inline-flex;align-items:center;
     <div><h1>Haushaltsbuch</h1><div class="sum" id="hsum">Lade Daten …</div></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
       <div class="sync wait" id="sync"><i></i><span>verbinde …</span></div>
-      <div style="display:flex;gap:6px"><a class="btn sm ghost" href="krypto.html?a=k" style="text-decoration:none">Krypto ›</a><button class="btn sm ghost gear" data-act="go" data-v="einstellungen" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
+      <div style="display:flex;gap:6px;align-items:center"><button class="btn sm ghost bell" id="bell" data-act="bell" aria-label="Benachrichtigungen" title="Benachrichtigungen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><a class="btn sm ghost" href="krypto.html?a=k" style="text-decoration:none">Krypto ›</a><button class="btn sm ghost gear" data-act="go" data-v="einstellungen" aria-label="Einstellungen" title="Einstellungen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
     </div>
   </header>
   <nav class="tabs" id="tabs"></nav>
@@ -268,6 +271,7 @@ I18N.add({
 });
 I18N.add({"{} 1. Konten anlegen":"{} 1. Create accounts","{} 2. Erste Buchung eintragen":"{} 2. Enter your first entry","{} 3. Regelmäßiges anlegen":"{} 3. Set up recurring items"});
 I18N.add({"Design":"Design","Hell oder dunkel":"Light or dark","Farbschema":"Color scheme","System":"System","Hell":"Light","Dunkel":"Dark","Ozean":"Ocean","Wald":"Forest","Sonnenuntergang":"Sunset","Lavendel":"Lavender","Rosé":"Rosé","Graphit":"Graphite","Sepia":"Sepia","AMOLED-Schwarz":"AMOLED black"});
+I18N.add({"⚡ Schnell": "⚡ Quick", "Unterwegs schnell erfassen. Hier wird noch nichts gebucht. Die Einträge warten unten im Zwischenspeicher, bis du sie prüfst.": "Capture quickly on the go. Nothing is booked here. Entries wait in the holding area below until you review them.", "Von (Konto)": "From (account)", "Empfänger eintragen oder oben wählen": "Enter a payee or pick one above", "Zwischenspeichern": "Save for later", "Noch nichts zwischengespeichert.": "Nothing saved for later yet.", "ohne Empfänger": "no payee", "Entfernen": "Remove", "Benachrichtigungen": "Notifications", "Alles in Ordnung. Keine Hinweise.": "All good. No notices.", "Ansehen": "View", "Aus dem Zwischenspeicher. Nach dem Buchen wird der Eintrag dort entfernt.": "From the holding area. After booking, the entry is removed there.", "Zurück zu Schnell": "Back to Quick", "Konto antippen oder Empfänger eintragen. Kategorie und Zusatz kommen aus deiner letzten Buchung an denselben Empfänger.": "Tap an account or enter a payee. Category and tag come from your last entry for the same payee.", "Die Kategorie wählst du später beim Buchen.": "You choose the category later when booking.", "Lege zuerst ein Konto an.": "Create an account first.", "Bitte einen Betrag eintragen": "Please enter an amount", "Beleg": "Receipt", "auf dein Okay.": "waiting for your OK.", "Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.": "Notices only. Nothing is changed automatically. “Fine as is” hides a notice for good."});
 </script>
 <script src="vendor/jspdf.umd.min.js"></script>
 <script src="vendor/jspdf.plugin.autotable.min.js"></script>
@@ -517,20 +521,31 @@ function entryFields(p,e){
   <div class="field"><label for="${p}-nach">Nach (Konto / Empfänger)</label><input id="${p}-nach" data-ac="1" autocomplete="off" data-p="${p}" value="${esc(e.n||'')}"></div></div>
   <div class="field"><label for="${p}-info">Info (optional)</label><input id="${p}-info" autocomplete="off" value="${esc(e.t||'')}"></div>
   <div class="hint" id="${p}-prev"></div>
-  <details id="${p}-ad" data-keep="ad" ${e.fz||e.ak||keepOpen('ad')?'open':''}><summary>Auto / Scheckheft</summary>
+  <details id="${p}-ad" data-keep="ad" ${e.fz||e.ak||keepOpen('ad')?'open':''}><summary>Auto / Scheckheft<span class="dsum" id="${p}-adsum"></span></summary>
     <div class="row2"><div class="field"><label for="${p}-fz">Fahrzeug</label><select id="${p}-fz"><option value="">– keins –</option>${vehicles().filter(v=>v.a!==false||v.id===e.fz).map(v=>`<option value="${v.id}" ${v.id===e.fz?'selected':''}>${esc(v.n)}</option>`).join('')}</select></div>
     <div class="field"><label for="${p}-ak">Art</label><select id="${p}-ak"><option value="">– keine –</option>${[...AK,...(e.ak==='Sprit'?['Sprit']:[])].map(a=>`<option ${a===e.ak?'selected':''}>${esc(a)}</option>`).join('')}</select></div></div>
     <div class="field"><label for="${p}-km">Kilometerstand (optional)</label><input id="${p}-km" inputmode="numeric" autocomplete="off" value="${e.km!=null?e.km:''}"></div></details>
   <div class="field"><label>Kategorie</label><div id="${p}-kc">${chipsK(p)}</div></div>
-  <details id="${p}-mo" data-keep="mo" ${(e.z&&e.z.length)||e.st||e.bl||keepOpen('mo')?'open':''}><summary>Zusatz, Steuer, Beleg</summary>
+  <details id="${p}-mo" data-keep="mo" ${(e.z&&e.z.length)||e.st||e.bl||keepOpen('mo')?'open':''}><summary>Zusatz, Steuer, Beleg<span class="dsum" id="${p}-mosum"></span></summary>
   <div class="field"><label>Zusatz (optional, mehrere möglich)</label><div class="chips" id="${p}-zc">${chipsZ(p)}</div></div>
   <div class="row2"><div class="field"><label for="${p}-st">Für die Steuererklärung</label><select id="${p}-st" data-act-change="stsel" data-p="${p}">${stOpts(e.st||'')}</select></div>
   <div class="field"><label for="${p}-bl">Beleg / Hinweis</label><input id="${p}-bl" autocomplete="off" placeholder="z. B. Rechnung im Ordner" value="${esc(e.bl||'')}"></div></div></details>`;
 }
+function updDsum(){
+  Object.keys(FC).forEach(p=>{
+    const m=document.getElementById(p+'-mosum');
+    if(m){const parts=[...(FC[p]&&FC[p].z||[])].map(x=>`<span class="mini">${esc(x)}</span>`),st=document.getElementById(p+'-st'),bl=document.getElementById(p+'-bl');
+      if(st&&st.value)parts.push(`<span class="mini">Steuer: ${esc(st.options[st.selectedIndex].text)}</span>`);if(bl&&bl.value.trim())parts.push('<span class="mini">Beleg</span>');m.innerHTML=parts.join('')}
+    const a=document.getElementById(p+'-adsum');
+    if(a){const fz=document.getElementById(p+'-fz'),ak=document.getElementById(p+'-ak'),km=document.getElementById(p+'-km'),parts=[];
+      if(fz&&fz.value)parts.push(fz.options[fz.selectedIndex].text);if(ak&&ak.value)parts.push(ak.value);if(km&&km.value.trim())parts.push(km.value.trim()+' km');
+      a.innerHTML=parts.map(x=>`<span class="mini">${esc(x)}</span>`).join('')}
+  })
+}
 function missingF(p,id){const m=[],g=x=>{const e=document.getElementById(p+'-'+x);return e?e.value.trim():''};
   if(!readDate(p))m.push('Datum');if(isNaN(parseNum(g('amt'))))m.push('Betrag');if(!g('von'))m.push('Von');if(!g('nach'))m.push('Nach');if(FC[p]&&!FC[p].k&&!id)m.push('Kategorie');return m}
 function btnReady(){const b=document.querySelector('#ef .btn.pri[type=submit]');if(b)b.classList.toggle('dis',missingF('f').length>0);fabUpdate()}
-['input','change','click'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(btnReady,0),true));
+['input','change','click'].forEach(ev=>document.addEventListener(ev,()=>setTimeout(()=>{btnReady();updDsum();qSync()},0),true));
 function readEntry(p,id){
   const d=getDate(p),b=parseNum($('#'+p+'-amt').value),v=$('#'+p+'-von').value.trim(),n=$('#'+p+'-nach').value.trim();
   const mi=missingF(p,id);if(mi.length){toast('Es fehlt noch: '+mi.join(', '));return null}
@@ -585,7 +600,7 @@ function render(){
   if(!S.booted){m.innerHTML='<div class="empty">Lade Daten …</div>';return}
   m.innerHTML=tabInfo()+V[S.view]();
   if(AFTER[S.view])AFTER[S.view]();
-  window.scrollTo(0,0);btnReady();
+  window.scrollTo(0,0);btnReady();updDsum();
 }
 function refresh(){
   const act=document.activeElement;
@@ -599,6 +614,7 @@ function refresh(){
   const y=window.scrollY;$('#main').innerHTML=tabInfo()+V[S.view]();if(AFTER[S.view])AFTER[S.view]();window.scrollTo(0,y);
 }
 function updateHeader(){
+  bellUpdate();
   if(!S.cfg&&!S.asc.length){return}
   const bal=balances();let tot=0;konten().forEach(k=>{if(k.a!==false)tot+=bal[lc(k.n)]});
   $('#hsum').innerHTML='Vermögen aktive Konten <b>'+eur(tot)+'</b>';
@@ -619,10 +635,11 @@ V.eintragen=()=>{
   const last=(()=>{try{return localStorage.getItem('hb-von')}catch(e){return ''}})();
   const first=konten().find(k=>k.a!==false);
   const e={d:DSEL(),v:last||(first?first.n:''),k:'Andere'};
+  if(S.qFill){Object.assign(e,S.qFill);S.qFill=null}
   const t=S.emode==='t';
   return `<div id="banner"></div>
-  <div class="chips mb" style="margin-bottom:10px;align-items:center;flex-wrap:nowrap"><button type="button" class="chip ${t?'':'on'}" data-act="emode" data-v="b">Buchung</button><button type="button" class="chip ${t?'on':''}" data-act="emode" data-v="t">⛽ Tanken</button><button type="button" class="chip ${S.emode==='s'?'on':''}" data-act="emode" data-v="s">🔁 Serie nachtragen</button>${ib('eintragen')}</div>
-  ${t?tankForm():S.emode==='s'?serieForm():`<form class="card" id="ef" autocomplete="off">${entryFields('f',e)}
+  <div class="chips mb" style="margin-bottom:10px;align-items:center"><button type="button" class="chip ${t||S.emode==='s'||S.emode==='q'?'':'on'}" data-act="emode" data-v="b">Buchung</button><button type="button" class="chip ${t?'on':''}" data-act="emode" data-v="t">⛽ Tanken</button><button type="button" class="chip ${S.emode==='s'?'on':''}" data-act="emode" data-v="s">🔁 Serie nachtragen</button><button type="button" class="chip ${S.emode==='q'?'on':''}" data-act="emode" data-v="q">⚡ Schnell${QK().length?' ('+QK().length+')':''}</button>${ib('eintragen')}</div>
+  ${t?tankForm():S.emode==='s'?serieForm():S.emode==='q'?quickForm():`${S.qid?'<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Buchen wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>':''}<form class="card" id="ef" autocomplete="off">${entryFields('f',e)}
     <div class="btns"><button class="btn pri" type="submit" style="flex:1">Buchen</button></div>
 </form>
   <div class="card" id="tplbox" hidden><h3>Häufig in den letzten Monaten</h3><div class="chips" id="tpls"></div></div>`}
@@ -715,14 +732,22 @@ function tankPrev(){const el=$('#t-prev');if(!el)return;const p=parseNum($('#t-p
 
 /* Autocomplete für Von / Nach (Enter wählt nur, wenn ein Eintrag markiert ist) */
 const AC={inp:null,idx:-1,items:[]};
-function acItems(q){
+/* Vorschläge nach Gewohnheit: nur die letzten 120 Tage zählen, ein Treffer mit dem schon gewählten Gegenstück zählt mehr */
+function rankScore(side,other){
+  const cut=isoOf(new Date(Date.now()-120*864e5)),ol=lc(other||''),sc=new Map(),L=S.asc.length;
+  for(let i=L-1;i>=0;i--){const e=S.asc[i];if(e.d<cut)break;const me=side==='n'?e.n:e.v,ot=side==='n'?e.v:e.n;if(!me)continue;let w=1+i/L;if(ol&&lc(ot)===ol)w+=4;sc.set(me,(sc.get(me)||0)+w)}
+  return sc;
+}
+const rankBy=(names,sc)=>names.map((n,i)=>[n,i]).sort((a,b)=>((sc.get(b[0])||0)-(sc.get(a[0])||0))||(a[1]-b[1])).map(x=>x[0]);
+function acItems(q,inp){
   const names=[...konten().filter(k=>k.a!==false).map(k=>k.n),...(S.names||[])].filter((v,i,a)=>a.indexOf(v)===i);q=lc(q);
-  if(!q)return names.slice(0,8);
-  return [...names.filter(n=>lc(n).startsWith(q)),...names.filter(n=>!lc(n).startsWith(q)&&lc(n).includes(q))].slice(0,8);
+  const side=inp&&/-nach$/.test(inp.id)?'n':'v',p=inp?inp.id.split('-')[0]:'f',oe=inp&&document.getElementById(p+(side==='n'?'-von':'-nach')),sc=rankScore(side,oe?oe.value.trim():(p==='q'&&S.qf?S.qf.v:''));
+  if(!q)return rankBy(names,sc).slice(0,8);
+  return [...rankBy(names.filter(n=>lc(n).startsWith(q)),sc),...rankBy(names.filter(n=>!lc(n).startsWith(q)&&lc(n).includes(q)),sc)].slice(0,8);
 }
 function acBox(inp){let b=inp.parentNode.querySelector('.ac');if(!b){inp.parentNode.classList.add('acw');b=document.createElement('div');b.className='ac';b.hidden=true;inp.parentNode.appendChild(b)}return b}
 function acShow(inp){
-  const q=inp.value.trim(),items=acItems(q).filter(n=>lc(n)!==lc(q));const b=acBox(inp);
+  const q=inp.value.trim(),items=acItems(q,inp).filter(n=>lc(n)!==lc(q));const b=acBox(inp);
   AC.inp=inp;AC.items=items;AC.idx=q&&items.length?0:-1;
   if(!items.length){b.hidden=true;return}
   b.hidden=false;acDraw();
@@ -731,7 +756,7 @@ function acDraw(){const b=acBox(AC.inp);b.innerHTML=AC.items.map((n,i)=>`<div cl
 function acHide(){document.querySelectorAll('.ac').forEach(b=>b.hidden=true);AC.idx=-1;AC.items=[]}
 const acOpen=()=>AC.inp&&!acBox(AC.inp).hidden&&AC.items.length;
 function acPick(v){
-  const inp=AC.inp;if(!inp)return;inp.value=v;acHide();const p=inp.id.split('-')[0];
+  const inp=AC.inp;if(!inp)return;inp.value=v;acHide();const p=inp.id.split('-')[0];if(p==='q'){if(S.qf)S.qf.n=v;qRefresh();const i=$('#q-info');if(i)i.focus();return}
   if(inp.id.endsWith('-nach'))fillFromKnown(p);else if(isKonto($('#'+p+'-nach').value))fillFromKnown(p);
   updPrev(p);const nx=$('#'+p+(inp.id.endsWith('-von')?'-nach':'-info'));if(nx){nx.focus();if(nx.select)nx.select()}
 }
@@ -1041,7 +1066,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.17',APP_DATE='28.11.2026';
+const APP_VER='4.18',APP_DATE='28.11.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}${verCard()}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1051,7 +1076,7 @@ V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}${ve
 <div class="card"><h3>Sicherung</h3><div class="small muted">Lädt alle Daten als Datei herunter. Zum Aufbewahren oder für Excel.</div><div class="btns"><button class="btn" data-act="csvAll">Buchungen als CSV</button><button class="btn" data-act="backup">Komplette Sicherung (JSON)</button></div></div>`;
 
 /* ---------- Modale Fenster ---------- */
-function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open')}
+function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open');updDsum()}
 function closeModal(){$('#modal').classList.remove('open');$('#sheet').innerHTML='';if(S.pending){S.pending=false;refresh()}}
 const btnRow=(del,extra)=>`<div class="btns"><button class="btn pri" type="submit" style="flex:1">Speichern</button><button class="btn" type="button" data-act="close">Abbrechen</button>${del?`<button class="btn dng" type="button" data-act="${del}" data-confirm="1">Löschen</button>`:''}${extra||''}</div>`;
 function fld(id,label,val,attrs){return `<div class="field"><label for="${id}">${label}</label><input id="${id}" value="${esc(val==null?'':val)}" ${attrs||''}></div>`}
@@ -1164,12 +1189,60 @@ function runChecks(){
 }
 const chkRow=e=>`<div class="small" style="padding:4px 0">${pd(e.d)} · <b>${esc(e.v)} → ${esc(e.n)}</b> · ${eur(e.b)}${e.t?' · '+esc(e.t):''}</div>`;
 function modalCheck(){
-  const r=runChecks();let h='<h2>Auffälligkeiten prüfen</h2><div class="small muted">Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.</div>';
-  h+=`<h3>Mögliche Doppelbuchungen (${r.dups.length})</h3>`+(r.dups.map(x=>`<div class="card" style="padding:10px">${chkRow(x.a)}${chkRow(x.b)}<div class="btns"><button class="btn sm dng" data-act="chkDel" data-id="${esc(x.b.i)}">Zweite löschen</button><button class="btn sm" data-act="chkDel" data-id="${esc(x.a.i)}">Erste löschen</button><button class="btn sm" data-act="chkOk" data-k="${esc(x.key)}">Passt so</button></div></div>`).join('')||'<div class="small muted">Keine gefunden.</div>');
+  const r=runChecks();openModal('<h2>Auffälligkeiten prüfen</h2><div class="small muted">Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.</div>'+checkSections(r)+'<div class="btns" style="margin-top:12px"><button class="btn ghost" data-act="close">Schließen</button></div>');
+}
+/* ---------- Schnelle Einträge (Zwischenspeicher) ---------- */
+const QK=()=>{const c=CFG();return c.quick||(c.quick=[])};
+S.qf=S.qf||{v:'',n:''};
+function qKonten(){const names=konten().filter(k=>k.a!==false).map(k=>k.n);return rankBy(names,rankScore('v',''))}
+function qNames(){const sc=rankScore('n',S.qf.v),names=[...konten().filter(k=>k.a!==false).map(k=>k.n),...(S.names||[])].filter((v,i,a)=>a.indexOf(v)===i&&lc(v)!==lc(S.qf.v||''));return rankBy(names,sc).filter(n=>sc.get(n)>0).slice(0,8)}
+const qVc=()=>qKonten().map(n=>`<button type="button" class="chip ${lc(n)===lc(S.qf.v||'')?'on':''}" data-act="qv" data-v="${esc(n)}">${esc(n)}</button>`).join('')||'<span class="small muted">Lege zuerst ein Konto an.</span>';
+const qNc=()=>qNames().map(n=>`<button type="button" class="chip ${lc(n)===lc(S.qf.n||'')?'on':''}" data-act="qn" data-v="${esc(n)}">${esc(n)}</button>`).join('');
+function qKat(){const v=S.qf.v||'',n=(S.qf.n||'').trim();if(!v&&!n)return 'Konto antippen oder Empfänger eintragen. Kategorie und Zusatz kommen aus deiner letzten Buchung an denselben Empfänger.';const last=n||v?S.lastBy.get(lc(isKonto(n)?v:n)):null;return last?'Kategorie: <b>'+esc(last.k)+'</b> (aus deiner letzten Buchung)':'Die Kategorie wählst du später beim Buchen.'}
+function qSync(){const i=$('#q-nach');if(i&&document.activeElement===i&&S.qf.n!==i.value.trim()){S.qf.n=i.value.trim();const k=$('#q-kat'),c=$('#q-nc');if(k)k.innerHTML=qKat();if(c)c.innerHTML=qNc()}}
+function qMiss(d){const m=[];if(!d.v)m.push('Von');if(!d.n)m.push('Nach');if(!d.k)m.push('Kategorie');return m}
+function qListHtml(){const a=QK().slice().sort((x,y)=>x.d<y.d?1:x.d>y.d?-1:(y.c||0)-(x.c||0));
+  return `<div class="card flat" id="q-list"><div style="padding:12px 14px"><h3 style="margin:0">Zwischengespeichert (${a.length})</h3></div>`+(a.map(d=>{const m=qMiss(d);return `<div class="qd"><div class="qm"><b>${esc(d.n||'ohne Empfänger')}</b><small>${pd(d.d)} · von ${esc(d.v||'?')}${d.k?' · '+esc(d.k):''}${d.t?' · '+esc(d.t):''}</small>${m.length?`<span class="qmiss">fehlt noch: ${m.join(', ')}</span>`:''}</div><div class="qa">${eur(d.b)}</div><button class="btn sm pri" data-act="qEdit" data-id="${esc(d.i)}">Buchen</button><button class="btn sm ghost" data-act="qDel" data-id="${esc(d.i)}" aria-label="Entfernen" title="Entfernen">✕</button></div>`}).join('')||'<div class="empty">Noch nichts zwischengespeichert.</div>')+'</div>'}
+function quickForm(){
+  if(!S.qf.v)S.qf.v=defVon();
+  return `<div class="card" id="qf"><div class="small muted" style="margin-bottom:8px">Unterwegs schnell erfassen. Hier wird noch nichts gebucht. Die Einträge warten unten im Zwischenspeicher, bis du sie prüfst.</div>
+  ${dateField('q','Datum',DSEL())}
+  <div class="field"><label for="q-amt">Betrag in €</label><input id="q-amt" class="amt-in" inputmode="decimal" autocomplete="off" placeholder="0,00"></div>
+  <div class="field"><label>Von (Konto)</label><div class="qv" id="q-vc">${qVc()}</div></div>
+  <div class="field"><label for="q-nach">Nach</label><div class="qv" id="q-nc">${qNc()}</div><input id="q-nach" data-ac="1" autocomplete="off" placeholder="Empfänger eintragen oder oben wählen" style="margin-top:8px" value="${esc(S.qf.n||'')}"></div>
+  <div class="hint" id="q-kat">${qKat()}</div>
+  <div class="field"><label for="q-info">Info (optional)</label><input id="q-info" autocomplete="off"></div>
+  <div class="btns"><button type="button" class="btn pri" data-act="qSave" style="flex:1">Zwischenspeichern</button></div></div>${qListHtml()}`}
+function qRefresh(){const a=$('#q-vc'),b=$('#q-nc'),c=$('#q-kat'),l=$('#q-list');if(a)a.innerHTML=qVc();if(b)b.innerHTML=qNc();if(c)c.innerHTML=qKat();if(l)l.outerHTML=qListHtml();const t=document.querySelector('[data-act="emode"][data-v="q"]');if(t)t.textContent='⚡ Schnell'+(QK().length?' ('+QK().length+')':'')}
+function qSave(){
+  const b=parseNum($('#q-amt').value);if(isNaN(b)||b<=0){toast('Bitte einen Betrag eintragen');$('#q-amt').focus();return}
+  const d={i:uid('q'),d:getDate('q')||today(),b:Math.round(b*100)/100,v:S.qf.v||'',n:($('#q-nach').value||'').trim(),t:$('#q-info').value.trim(),c:Date.now()};
+  const last=(d.n||d.v)?S.lastBy.get(lc(isKonto(d.n)?d.v:d.n)):null;
+  if(last){d.k=last.k;if(last.z&&last.z.length)d.z=[...last.z];if(last.st)d.st=last.st}
+  QK().push(d);saveCfg();bellUpdate();
+  S.qf.n='';$('#q-amt').value='';$('#q-nach').value='';$('#q-info').value='';qRefresh();$('#q-amt').focus();
+  toast('Zwischengespeichert: '+eur(d.b)+(d.n?' → '+d.n:''),{label:'Rückgängig',fn:()=>{const a=QK(),i=a.findIndex(x=>x.i===d.i);if(i>=0){a.splice(i,1);saveCfg();bellUpdate();qRefresh()}}});
+}
+
+/* ---------- Glocke: Ungereimtheiten und wartende Einträge ---------- */
+const NTH=()=>{try{return JSON.parse(localStorage.getItem('hb-notif')||'{}')||{}}catch(e){return{}}};
+let bellT=null;
+function bellKeys(){const r=runChecks();return{r,keys:[...r.dups.map(x=>x.key),...r.sims.map(x=>x.key),...r.outs.map(x=>x.key),...QK().map(d=>'q:'+d.i)]}}
+function bellUpdate(){clearTimeout(bellT);bellT=setTimeout(()=>{if(!S.booted)return;let n=0;try{const seen=new Set(NTH().seen||[]);n=bellKeys().keys.filter(k=>!seen.has(k)).length}catch(e){}const el=$('#bdg');if(el){el.textContent=n>99?'99+':n;el.hidden=!n}},300)}
+function checkSections(r){
+  let h=`<h3>Mögliche Doppelbuchungen (${r.dups.length})</h3>`+(r.dups.map(x=>`<div class="card" style="padding:10px">${chkRow(x.a)}${chkRow(x.b)}<div class="btns"><button class="btn sm dng" data-act="chkDel" data-id="${esc(x.b.i)}">Zweite löschen</button><button class="btn sm" data-act="chkDel" data-id="${esc(x.a.i)}">Erste löschen</button><button class="btn sm" data-act="chkOk" data-k="${esc(x.key)}">Passt so</button></div></div>`).join('')||'<div class="small muted">Keine gefunden.</div>');
   h+=`<h3>Ähnlich geschriebene Namen (${r.sims.length})</h3>`+(r.sims.map(x=>`<div class="card" style="padding:10px"><div class="small"><b>${esc(x.from)}</b> (${x.nf}×) ≈ <b>${esc(x.to)}</b> (${x.nt}×)</div><div class="btns" style="margin-top:6px"><button class="btn sm pri" data-act="chkMerge" data-f="${esc(x.from)}" data-t="${esc(x.to)}">Alle zu „${esc(x.to)}“</button><button class="btn sm" data-act="chkMerge" data-f="${esc(x.to)}" data-t="${esc(x.from)}">Alle zu „${esc(x.from)}“</button><button class="btn sm" data-act="chkOk" data-k="${esc(x.key)}">Passt so</button></div></div>`).join('')||'<div class="small muted">Keine gefunden.</div>');
   h+=`<h3>Auffällige Buchungen (${r.outs.length})</h3>`+(r.outs.map(x=>`<div class="card" style="padding:10px">${chkRow(x.e)}<div class="small muted">${esc(x.why)}</div><div class="btns" style="margin-top:6px"><button class="btn sm" data-act="chkEdit" data-id="${esc(x.e.i)}">Bearbeiten</button><button class="btn sm" data-act="chkOk" data-k="${esc(x.key)}">Passt so</button></div></div>`).join('')||'<div class="small muted">Keine gefunden.</div>');
+  return h}
+function bellOpen(){
+  const b=bellKeys();try{localStorage.setItem('hb-notif',JSON.stringify({seen:b.keys.slice(-3000)}))}catch(e){}
+  const n=b.r.dups.length+b.r.sims.length+b.r.outs.length,q=QK().length;
+  let h='<h2>Benachrichtigungen</h2><div class="small muted">Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.</div>';
+  if(q)h+=`<div class="card" style="padding:10px;margin-top:10px"><div class="small"><b>⚡ ${q===1?'1 schneller Eintrag wartet':q+' schnelle Einträge warten'}</b> auf dein Okay.</div><div class="btns" style="margin-top:6px"><button class="btn sm pri" data-act="qGo">Ansehen</button></div></div>`;
+  if(!n&&!q)h+='<div class="empty" style="margin-top:10px">Alles in Ordnung. Keine Hinweise.</div>';
+  else h+=checkSections(b.r);
   h+='<div class="btns" style="margin-top:12px"><button class="btn ghost" data-act="close">Schließen</button></div>';
-  openModal(h);
+  openModal(h);bellUpdate();
 }
 function mergeNames(from,to){
   const o=lc(from),keys=new Set();let n=0;
@@ -1236,7 +1309,15 @@ const A={
   cz:t=>{const p=t.dataset.p,s=FC[p].z,v=t.dataset.v;s.has(v)?s.delete(v):s.add(v);FC[p].touched=true;$('#'+p+'-zc').innerHTML=chipsZ(p)},
   tpl:t=>{const e=S.tpls[+t.dataset.i];FC.f={k:e.k,z:new Set(e.z||[]),touched:true};$('#f-von').value=e.v;$('#f-nach').value=e.n;if(e.st)$('#f-st').value=e.st;$('#f-kc').innerHTML=chipsK('f');$('#f-zc').innerHTML=chipsZ('f');$('#f-amt').focus()},
   edit:t=>modalEntry(t.dataset.id),
-  emode:t=>{S.emode=t.dataset.v;render()},
+  emode:t=>{S.emode=t.dataset.v;S.qid=null;S.qFill=null;render()},
+  bell:()=>bellOpen(),
+  qv:t=>{S.qf.v=t.dataset.v;qRefresh()},
+  qn:t=>{S.qf.n=t.dataset.v;const i=$('#q-nach');if(i)i.value=S.qf.n;qRefresh()},
+  qSave:()=>qSave(),
+  qEdit:t=>{const d=QK().find(x=>x.i===t.dataset.id);if(!d)return;S.qFill=Object.assign({},d);S.qid=d.i;S.emode='b';render()},
+  qDel:t=>{const a=QK(),i=a.findIndex(x=>x.i===t.dataset.id);if(i<0)return;const d=a.splice(i,1)[0];saveCfg();bellUpdate();qRefresh();toast('Entfernt: '+eur(d.b),{label:'Rückgängig',fn:()=>{QK().push(d);saveCfg();bellUpdate();render()}})},
+  qBack:()=>{S.qid=null;S.qFill=null;S.emode='q';render()},
+  qGo:()=>{closeModal();S.emode='q';S.qid=null;if(S.view==='eintragen')render();else go('eintragen')},
   rmode:t=>{S.rmode=t.dataset.v;fillEintragen()},
   undo:t=>undoEntry(t.dataset.id),
   chk:()=>modalCheck(),
@@ -1304,6 +1385,7 @@ const FORMS={
     const e=readEntry('f');if(!e)return;
     try{localStorage.setItem('hb-von',e.v)}catch(x){}
     addEntry(e);
+    if(S.qid){const a=QK(),i=a.findIndex(x=>x.i===S.qid);let d=null;if(i>=0){d=a.splice(i,1)[0];saveCfg();bellUpdate()}S.qid=null;S.emode='q';render();toast('Gebucht: '+eur(e.b)+' → '+e.n,{label:'Rückgängig',fn:()=>{undoEntry(e.i);if(d){QK().push(d);saveCfg();bellUpdate()}}});return}
     $('#f-amt').value='';$('#f-info').value='';$('#f-nach').value='';$('#f-bl').value='';$('#f-st').value='';$('#f-fz').value='';$('#f-ak').value='';$('#f-km').value='';
     FC.f.touched=false;FC.f.z=new Set();$('#f-zc').innerHTML=chipsZ('f');acHide();updPrev('f');
     toast('Gebucht: '+eur(e.b)+' → '+e.n,{label:'Rückgängig',fn:()=>undoEntry(e.i)});$('#f-amt').focus();

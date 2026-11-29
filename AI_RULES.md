@@ -26,7 +26,7 @@ Gleiche Objekte und gleiche Aufgaben bekommen in beiden Apps gleiche Bedienung.
 
 - **Eintragen und Bearbeiten:** Formular, Feldreihenfolge, Validierung, Meldungen und „Rückgängig" sollen sich in beiden Apps gleich anfühlen.
 - **Listen:** Zeilenaufbau, Aufklappen, Stift zum Bearbeiten, Farben (Rot für Löschen und Verlust, Grün für Zugang und Gewinn) sind einheitlich.
-- **Kopfbereich:** Oben rechts stehen in beiden Apps „Wechsel zur anderen App", „Einstellungen" und der Synchronisationsstatus. Einstellungen sind in beiden Apps über denselben Knopf erreichbar.
+- **Kopfbereich:** Oben rechts stehen in beiden Apps Glocke, „Wechsel zur anderen App“, „Einstellungen“ (Zahnrad) und der Synchronisationsstatus mit der Version. Einstellungen sind in beiden Apps über denselben Knopf erreichbar.
 - **Hilfe:** Ein „i" öffnet eine kurze, verständliche Erklärung zum jeweiligen Tab.
 - **Auswahl in zwei Schritten, wenn viele Optionen da sind:** zuerst die Art wählen (zum Beispiel Ausgabe, Einnahme, Intern), dann nur die passenden Einträge zeigen. Gilt als Muster für andere lange Auswahlen.
 - **Ausklappbereiche für Seltenes:** Optionale Felder liegen in einem Ausklappbereich, der sich seinen letzten Zustand merkt.
@@ -78,7 +78,7 @@ Bei jeder Anforderung zuerst klären, ob sie betrifft:
 - Nutzerdaten, Einstellungen und Aufklappzustände müssen dauerhaft gespeichert werden, wo sie einen Neustart überleben sollen.
 - **Synchronisation:** Mehrere Geräte schreiben gleichzeitig. Änderungen werden zusammengeführt. Gelöschtes darf nicht wiederauferstehen, Neues nicht doppelt entstehen. Alles, was an `gh.js` oder `ghk.js` geändert wird, braucht einen Test mit simuliertem GitHub (Race-Fälle: Löschen auf Gerät A, Bearbeiten auf Gerät B, doppeltes Pushen).
 - Jede Buchung hat eine eindeutige ID. IDs nie ändern.
-- **Datensicherung (JSON) muss immer erhalten bleiben und alle Daten enthalten.** Bei neuen Datenfeldern prüfen, dass die Sicherung sie mitnimmt und wieder einliest.
+- **Datensicherung (JSON) muss immer erhalten bleiben und alle Daten enthalten.** Bei neuen Datenfeldern prüfen, dass die Sicherung sie mitnimmt und wieder einliest. Ausgenommen sind nur Geheimnisse, die das Gerät nie verlassen (GitHub-Token, Binance-Schlüssel).
 - Automatische Zuordnung, Heilung, Vorschläge und Importe dürfen **nie ohne Bestätigung buchen** (Ausnahme nur, wenn der Nutzer sie ausdrücklich für ein Wallet freigegeben hat und der Fall eindeutig ist).
 - Importe müssen idempotent sein: derselbe Import zweimal ergibt keine Doppelbuchungen.
 - Löschaktionen immer mit „Rückgängig" oder Bestätigung. Sammellöschungen (zum Beispiel „alle Korrekturen") zeigen vorher die Anzahl.
@@ -96,9 +96,9 @@ Bei jeder Anforderung zuerst klären, ob sie betrifft:
 ## 9. Netzwerk, Privatsphäre und Sicherheit
 
 - **Nie Seed-Phrase oder Private Key abfragen oder speichern.** Nur öffentliche Adressen.
-- Abfragen an fremde Dienste (Blockchain, Kurse) laufen **nur auf Knopfdruck** und nur für Adressen oder Wallets, bei denen der Nutzer es erlaubt hat. Kein Hintergrund-Polling, kein Tracking, keine Analytics.
+- Abfragen an fremde Dienste (Blockchain, Kurse, Börsen-API) laufen **nur auf Knopfdruck** und nur für Adressen oder Wallets, bei denen der Nutzer es erlaubt hat. Kein Hintergrund-Polling, kein Tracking, keine Analytics. **Einzige Ausnahme:** die Update-Prüfung beim Start der APK (liest nur das öffentliche GitHub-Release, ohne persönliche Daten, abschaltbar in den Einstellungen).
 - Die Oberfläche sagt klar, wann ein fremder Dienst Adresse oder IP sehen kann.
-- Zugangsdaten (GitHub-Token, Kopplungscode) bleiben nur auf dem Gerät und gehören nie in Logs, Fehlermeldungen oder Ausgaben.
+- Zugangsdaten (GitHub-Token, Kopplungscode, Binance-Schlüssel und -Secret) bleiben nur auf dem Gerät und gehören nie in Logs, Fehlermeldungen oder Ausgaben.
 - Fehler im Netz sind normal: Zeitüberschreitung, Rate-Limit, ausgefallener Dienst. Die App zeigt eine verständliche Meldung und läuft weiter. Ein Fehlschlag darf nie Daten verändern.
 - Externe Dienste mit Rückfalloption bauen (mehrere Endpunkte). Fest einkodierte Schlüssel gehören nicht in den Code. Optionale Schlüssel trägt der Nutzer selbst ein.
 
@@ -130,55 +130,66 @@ Bei jeder Anforderung zuerst klären, ob sie betrifft:
 
 ## 13. Bereits getroffene Nutzerentscheidungen (nicht ohne Rückfrage ändern)
 
+Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nicht ohne Rückfrage ändern.
+
+### Bedienung und Darstellung
+
+- **Das „i“ (Erklärung) sitzt überall ganz rechts**: in Karten-Überschriften, in der Zeile mit Liste/Karten (Verlauf), bei Gesamtwert, bei Wallets rechts neben „Synchronisieren“. Keine eigene Zeile „Hilfe zu diesem Tab“ mehr im Krypto-Buch.
+- **Kleine Bedienelemente:** Haken und Schalter in Listen bleiben unauffällig (klein, gedämpfte Farbe). Große, auffällige Elemente sind für Hauptaktionen reserviert.
+- **Betrag und Prozent** werden nur durch ein Leerzeichen getrennt, nie durch einen Punkt „·“ (wirkt wie ein Fehler). Gilt in beiden Apps.
+- **Kopfzeile in beiden Apps:** Einstellungen ist überall das **Zahnrad** (ganz rechts). Links davon sitzt der Wechsel-Knopf („‹ Haushalt“ / „Krypto ›“, Aussehen unverändert), links davon die Glocke. Im Krypto-Buch steht zusätzlich ⋯ ganz links.
+- **Eingeklappte Bereiche zeigen ihren Inhalt:** Ist in einem eingeklappten Bereich etwas gewählt (zum Beispiel Zusatz, Steuer-Kategorie, Beleg, Fahrzeug), steht es als kleine Chips unter der Überschrift. Man muss nicht aufklappen, um es zu sehen (`.dsum`, `.mini`, `updDsum`). Neue Ausklappbereiche bekommen dasselbe.
+- **Vorschläge nach Gewohnheit:** Konto- und Empfänger-Vorschläge (Von/Nach) sind nach der Nutzung der **letzten 120 Tage** sortiert (`rankScore`), nicht nach der gesamten Zeit. Ist ein Gegenstück gewählt, zählt gemeinsame Nutzung mehr. Schon der Klick in ein leeres Feld zeigt die besten Vorschläge, nach der Wahl öffnet sich das nächste Feld mit passenden Vorschlägen.
+- **Schnelle Einträge (Haushaltsbuch):** Reiter „⚡ Schnell“ unter Eintragen. Betrag, Konto antippen, Empfänger wählen, „Zwischenspeichern“. Gebucht wird dabei **nichts**. Die Einträge liegen in `CFG().quick` (wird mit der Konfiguration synchronisiert und gesichert) und werden in der Liste darunter geprüft und per „Buchen“ ins normale Formular übernommen, danach aus dem Zwischenspeicher entfernt. Wartende Einträge melden sich über die Glocke. Für das Krypto-Buch ist dasselbe Muster später vorgesehen.
+- **Benachrichtigungen (Glocke, beide Apps):** rote Zahl für Ungelesenes, beim Antippen verschwindet die Zahl, die Liste bleibt abrufbar. Einträge führen zur Sache. Krypto-Buch: neue Auffälligkeiten nach dem Synchronisieren, steuerfrei werdende Bestände. Haushaltsbuch: mögliche Doppelbuchungen, ähnliche Namen, auffällige Buchungen (mit Korrekturknöpfen direkt in der Liste) und wartende Schnell-Einträge. Nur sparsam benachrichtigen, nie pro Kleinigkeit. Die Liste liegt pro Gerät (`kb-notif`, `hb-notif`).
+- **Was die Glocke meldet, muss in der Ansicht auch stehen.** Zähler (Glocke, Menü) und Ansicht Auffälligkeiten nutzen dieselbe Filterung. Vorschläge werden pro Wallet gezeigt, auch wenn das Wallet archiviert ist oder keinen Abfragestand mehr hat.
+- **Vergleichen statt Fließtext:** Wo die App etwas zuordnen soll (ähnliche Buchung), zeigt sie beide Seiten als Gegenüberstellung mit Pfeil (Quelle ➜ Menge ➜ Ziel), Datum und Hash. Beim Verbinden werden alle Informationen beider Seiten übernommen (Hash, Gegenadresse, Gebühr).
+- **Wallet-Karten in Listen** (Auffälligkeiten) haben eine farbige Kopfzeile mit Initiale, großem Namen und Pfeil. Ein Tipp darauf öffnet das Wallet.
+- **Haushalt „Buchen“-Knopf:** grau, solange Pflichtfelder fehlen. Tippen zeigt „Es fehlt noch: …“. Der schwebende Knopf erscheint nur, wenn der feste Buchen-Knopf weiter unten liegt, nie darunter.
+- **Kategorien** werden in zwei Schritten gewählt: Ausgabe, Einnahme, Intern, dann die passenden Kategorien.
+- **Eine Buchung hat immer eine Kategorie.**
+- **Design:** Farben nur über die CSS-Variablen (`--bg`, `--surface`, `--ink`, `--accent` …), nie feste Farben in Bauteilen. Die Auswahl (System/Hell/Dunkel, Farbschema) liegt in `www/theme.js` und wird in beiden Apps gleich eingebunden (`<script src="theme.js">` ganz oben im `<head>`, Karte `THEME.html()` in den Einstellungen). Neue Farbschemata dort in der Liste `P` ergänzen, jeweils hell und dunkel.
+- **Wallet-Zeile:** Adressen mit Coin-Icon statt Text, lange Listen ausklappbar (`XA`, Act `adrx`). Sync nur als Symbol neben „Abfragen erlauben“, keine Textbeschriftung.
+- **Kursansicht:** Kurse in Beständen sind unterstrichen (`.klink`, Act `kurs`) und öffnen ein Bottom-Sheet mit Diagramm (`KURS`, `kursLoad`). Neue Orte, an denen ein Kurs steht, bekommen denselben Link.
+- **Zuletzt benutzte App:** `localStorage` `last-app` (`krypto`/`haushalt`). Der Wechselknopf hängt `?a=h` bzw. `?a=k` an, damit die Weiterleitung beim Start nicht zurückspringt.
+
+### Wallets, Börsen und Auffälligkeiten (Krypto-Buch)
+
 - **Kein stilles Buchen.** Vorschläge der App (Lücken, Synchronisation, Zuordnungen) werden gezeigt und bestätigt. Vorfüllen darf rechnen, aber nicht buchen.
 - **Lücken in Wallets** werden standardmäßig durch eine Zubuchung ausgeglichen („Fehlenden Bestand zubuchen"), nicht stillschweigend aus anderen Wallets gezogen. „Aus anderen Wallets holen" ist die ausdrücklich zuschaltbare Alternative.
 - **Stichtag und „Auf 0 setzen"** pro Wallet bleiben erhalten: Was davor liegt, gilt als gesetzt.
-- **Börse oder Wallet:** Börsen haben keine Adressen und kommen per CSV, Wallets haben Adressen und können abgefragt werden. Alte Wallets ohne Angabe werden aus ihren Daten abgeleitet.
+- **Börse oder Wallet:** Börsen haben keine Adressen. Ihre Buchungen kommen per CSV oder, wenn die Börse eine API hat (Binance), per API-Abruf. Wallets haben Adressen und können abgefragt werden. Alte Wallets ohne Angabe werden aus ihren Daten abgeleitet.
 - **Abfragen erlauben** ist eine Checkbox in der Wallet-Liste und im Editor. Beim Ausschalten wird gefragt, ob die Sync-Buchungen bleiben oder entfernt werden.
-- **Synchronisieren** sitzt in der Wallet-Ansicht oben rechts neben dem „i" und in jeder Wallet-Zeile. Er ist immer sichtbar, auch wenn noch nichts freigegeben ist, und erklärt dann, was zu tun ist.
+- **Synchronisieren** sitzt in der Wallet-Ansicht oben rechts neben dem „i“. In jeder Wallet-Zeile ist es nur ein Symbol (⟳, ✓ wenn synchron) direkt neben „Abfragen erlauben“ und nur sichtbar, wenn Abfragen für das Wallet erlaubt sind. Der Knopf oben erklärt, was zu tun ist, wenn noch nichts freigegeben ist.
 - **Auffälligkeiten** (Sync-Ergebnisse, Abweichungen, Lücken, ähnliche Buchungen) gehören in die zentrale Ansicht ⋯ → Auffälligkeiten, nicht in die Wallet-Liste. Dort steht nur eine Kurzinfo mit Link.
 - **Nie einen Transfer vorschlagen oder buchen, ohne vorher ähnliche vorhandene Buchungen zu prüfen** (gleicher Coin, ähnliche Menge, Datum ± einige Tage). Der Nutzer entscheidet: verbinden, ersetzen oder neu buchen. Nichts automatisch.
 - **Netzwerke:** Neue Netzwerke (zuletzt MultiversX/EGLD) immer mit Adressprüfung, Namens-Erkennung und Bestandsabfrage eintragen.
-- **Das „i“ (Erklärung) sitzt überall ganz rechts**: in Karten-Überschriften, in der Zeile mit Liste/Karten (Verlauf), bei Gesamtwert, bei Wallets rechts neben „Synchronisieren“. Keine eigene Zeile „Hilfe zu diesem Tab“ mehr im Krypto-Buch.
-- **Kurse:** „⟳ Kurse“ (schnell, aktuelle Kurse) steht bei Gesamtwert, „⟳ Verlauf“ (langsam, Kursverlauf für die Grafik) in der Zeile mit 1W/1M/6M/1J/Max.
-- **Betrag und Prozent** werden nur durch ein Leerzeichen getrennt, nie durch einen Punkt „·“ (wirkt wie ein Fehler). Gilt in beiden Apps.
-- **Kopfzeile in beiden Apps:** Einstellungen ist überall das **Zahnrad** (ganz rechts). Links davon sitzt der Wechsel-Knopf („‹ Haushalt“ / „Krypto ›“, Aussehen unverändert). Im Krypto-Buch stehen links davon noch ⋯ und die Glocke.
-- **Benachrichtigungen (Glocke, Krypto-Buch):** rote Zahl für Ungelesenes, beim Antippen verschwindet die Zahl, die Liste bleibt abrufbar. Einträge springen zur Sache (Auffälligkeiten, Buchung, Übersicht). Anlass: neue Auffälligkeiten nach dem Synchronisieren und Bestände, die steuerfrei werden. Nur sparsam benachrichtigen, nie pro Kleinigkeit (Spam vermeiden). Die Liste liegt pro Gerät.
-- **Was die Glocke meldet, muss in der Ansicht auch stehen.** Zähler (Glocke, Menü) und Ansicht Auffälligkeiten nutzen dieselbe Filterung. Vorschläge werden pro Wallet gezeigt, auch wenn das Wallet archiviert ist oder keinen Abfragestand mehr hat.
-- **Wallets lassen sich löschen** (Editor, mit Rückfrage, Anzahl der betroffenen Buchungen und Rückgängig). „Zusammenführen“ bleibt die Alternative, die Buchungen erhält.
-- **Vergleichen statt Fließtext:** Wo die App etwas zuordnen soll (ähnliche Buchung), zeigt sie beide Seiten als Gegenüberstellung mit Pfeil (Quelle ➜ Menge ➜ Ziel), Datum und Hash. Beim Verbinden werden alle Informationen beider Seiten übernommen (Hash, Gegenadresse, Gebühr).
-- **Wallet-Karten in Listen** (Auffälligkeiten) haben eine farbige Kopfzeile mit Initiale, großem Namen und Pfeil. Ein Tipp darauf öffnet das Wallet.
 - **Netzwerk-Auswahl** zeigt nur Netzwerke, die zur eingegebenen Adresse passen. BNB Beacon Chain (BEP2, `bnb1…`) ist nur noch ein Hinweis, die Chain wurde eingestellt.
-- **Haushalt „Buchen“-Knopf:** grau, solange Pflichtfelder fehlen. Tippen zeigt „Es fehlt noch: …“. Der schwebende Knopf erscheint nur, wenn der feste Buchen-Knopf weiter unten liegt, nie darunter.
-- **Version und Updates:** Die Version steht oben rechts (`v4.9` neben dem Sync-Status) und ausführlich unten in den Einstellungen („Version … Details und Updates“). Beide Apps nutzen dieselbe Datei `www/upd.js`. Bei jeder Änderung `APP_VER` in beiden Apps erhöhen und `CACHE` in `sw.js` mitziehen.
-- **APK-Updates:** Der Workflow `apk.yml` schreibt `www/app-info.json` (Repository, Build-Code, Build-Name) in die APK und nimmt den Build-Code (Minuten seit 1970) als `versionCode`, damit er nie sinkt. Der Release-Text enthält `Build-Code: …`, daran erkennt die App ein neueres Release. Der Signaturschlüssel (`KEYSTORE_B64`) darf **nie** geändert werden.
-- **Verbinden-Ansicht in beiden Apps gleich:** Karte „Mit dem Daten-Repository verbinden“ (Kopplungscode + „Mit Code verbinden“), darunter „Oder von Hand“ (Benutzername, Repository-Name, Token, „Verbinden“), im Krypto-Buch zusätzlich ganz unten „Gleicher Zugang wie das Haushaltsbuch“. Felder sind **leer**, Vorgaben stehen nur als graue Platzhalter (z. B. `haushaltsbuch-daten`, `krypto-daten`) und gelten, wenn das Feld leer bleibt. Beide Apps brauchen **getrennte Repositories**, weil sie dieselben Dokumentnamen (`config/main`) benutzen.
-- **Zwei getrennte Repositories, strikt.** Haushaltsbuch (`gh.js`, Schlüssel `hb-gh`) und Krypto-Buch (`ghk.js`, Schlüssel `kb-gh`) benutzen nie dasselbe Repository, denn beide schreiben nach `data/config/main`. Schutz: (1) Beim Verbinden wird der Repository-Name geprüft (`haushalt` bzw. `krypto` im Namen, gleiches Repository wie die andere App), (2) der Inhalt (Krypto: `data/orders/`, `wallets` in `config/main`; Haushalt: `data/monate|steuer|sprit/`, `config/main` ohne `wallets`), (3) vor **jedem** Synchronisieren, bevor etwas geschrieben wird. Bei Treffer: Fehlermeldung, nichts wird gespeichert, weitere Schreibversuche stoppen. Änderungen an `gh.js` und `ghk.js` immer in beiden Dateien gleich halten und `tguard.js` laufen lassen. Ein gemeinsames Repository wäre nur mit getrennten Unterordnern möglich (großer Umbau).
-- **Updater (Android):** `apk.yml` baut ein kleines Capacitor-Plugin `UpdaterPlugin` (Java) ein: lädt die APK in den Cache und startet den System-Installer über FileProvider. Schlägt der Build damit fehl, baut der Workflow automatisch ohne Plugin (Schutznetz), die App fällt dann auf den Browser-Download zurück. `upd.js` erkennt das Plugin über `Capacitor.Plugins.Updater`. Der Bestätigungsdialog von Android bleibt immer, das lässt sich nicht umgehen.
-- **Design:** Farben nur über die CSS-Variablen (`--bg`, `--surface`, `--ink`, `--accent` …), nie feste Farben in Bauteilen. Die Auswahl (System/Hell/Dunkel, Farbschema) liegt in `www/theme.js` und wird in beiden Apps gleich eingebunden (`<script src="theme.js">` ganz oben im `<head>`, Karte `THEME.html()` in den Einstellungen). Neue Farbschemata dort in der Liste `P` ergänzen, jeweils hell und dunkel.
-- **Kleine Bedienelemente:** Haken und Schalter in Listen bleiben unauffällig (klein, gedämpfte Farbe). Große, auffällige Elemente sind für Hauptaktionen reserviert.
-- **Kursansicht:** Kurse in Beständen sind unterstrichen (`.klink`, Act `kurs`) und öffnen ein Bottom-Sheet mit Diagramm (`KURS`, `kursLoad`). Neue Orte, an denen ein Kurs steht, bekommen denselben Link.
-- **Zuletzt benutzte App:** `localStorage` `last-app` (`krypto`/`haushalt`). Der Wechselknopf hängt `?a=h` bzw. `?a=k` an, damit die Weiterleitung beim Start nicht zurückspringt.
-- **API-Einstiege:** Jede Börse mit API bekommt „Anbindung per API“ im Bearbeiten-Dialog und einen Knopf im aufgeklappten Wallet (Act `bnOpen`).
-- **Wallet-Zeile:** Adressen mit Coin-Icon statt Text, lange Listen ausklappbar (`XA`, Act `adrx`). Sync nur als Symbol neben „Abfragen erlauben“, keine Textbeschriftung.
-- **Börsen-API (`bn.js`):** Nur lesende Endpunkte, nie Handel oder Auszahlung. Schlüssel und Secret ausschließlich in `localStorage` `kb-bn`, nie in `S`, nie in GitHub, nie in Logs oder Fehlermeldungen. Die Antworten werden in Buchungsentwürfe mit `src` (`bn:`, `bnd:`, `bnw:`, `bnf:`, `bnp:`, `bnc:`, `bnx:`, `bnr:`) umgewandelt und laufen durch die Import-Vorschau (`IM`, `applyImport`). Nichts wird ohne Bestätigung gebucht. Neue Börsen bekommen ein eigenes Modul nach demselben Muster und einen Test mit simulierten Antworten (`tbn.js`). Die Abfragegrenzen (Gewicht, 90-/30-Tage-Fenster) einhalten.
+- **Wallets lassen sich löschen** (Editor, mit Rückfrage, Anzahl der betroffenen Buchungen und Rückgängig). „Zusammenführen“ bleibt die Alternative, die Buchungen erhält.
 - **Spam** muss sich überall markieren und wieder freigeben lassen.
 - **NFTs und Sonstiges** zählen nicht in Gesamtwert und Anteile, bleiben aber für die Steuer erhalten.
-- **Kategorien** werden in zwei Schritten gewählt: Ausgabe, Einnahme, Intern, dann die passenden Kategorien.
-- **Eine Buchung hat immer eine Kategorie.**
-- **Einstellungen** sind in beiden Apps über einen Knopf im Kopf erreichbar, nicht versteckt.
+- **Kurse:** „⟳ Kurse“ (schnell, aktuelle Kurse) steht bei Gesamtwert, „⟳ Verlauf“ (langsam, Kursverlauf für die Grafik) in der Zeile mit 1W/1M/6M/1J/Max.
+- **API-Einstiege:** Jede Börse mit API bekommt „Anbindung per API“ im Bearbeiten-Dialog und einen Knopf im aufgeklappten Wallet (Act `bnOpen`).
 - **Regelmäßige Buchungen** im Krypto-Buch stehen unter Buchen (neben Eintragen und Importieren), nicht in den Einstellungen. Importieren ebenso.
 - **Export** (PDF, CSV) im Krypto-Buch liegt im Steuer-Tab neben der Berechnung, mit Symbolen zum Antippen. Der Steuerbericht beginnt mit einer großen Übersicht (steuerpflichtig, steuerfrei, Rewards).
-- **Datensicherung bleibt** und darf nie entfernt oder verkleinert werden.
+
+### Technik, Updates und Sicherheit
+
+- **Version und Updates:** Die Version steht oben rechts (zum Beispiel `v4.18` neben dem Sync-Status) und ausführlich unten in den Einstellungen („Version … Details und Updates“). Beide Apps nutzen dieselbe Datei `www/upd.js`. Bei jeder Änderung `APP_VER` in beiden Apps erhöhen und `CACHE` in `sw.js` mitziehen.
+- **APK-Updates:** Der Workflow `apk.yml` schreibt `www/app-info.json` (Repository, Build-Code, Build-Name) in die APK und nimmt den Build-Code (Minuten seit 1970) als `versionCode`, damit er nie sinkt. Der Release-Text enthält `Build-Code: …`, daran erkennt die App ein neueres Release. Der Signaturschlüssel (`KEYSTORE_B64`) darf **nie** geändert werden.
+- **Updater (Android):** `apk.yml` baut ein kleines Capacitor-Plugin `UpdaterPlugin` (Java) ein: lädt die APK in den Cache und startet den System-Installer über FileProvider. Schlägt der Build damit fehl, baut der Workflow automatisch ohne Plugin (Schutznetz), die App fällt dann auf den Browser-Download zurück. `upd.js` erkennt das Plugin über `Capacitor.Plugins.Updater`. Der Bestätigungsdialog von Android bleibt immer, das lässt sich nicht umgehen.
+- **Verbinden-Ansicht in beiden Apps gleich:** Karte „Mit dem Daten-Repository verbinden“ (Kopplungscode + „Mit Code verbinden“), darunter „Oder von Hand“ (Benutzername, Repository-Name, Token, „Verbinden“), im Krypto-Buch zusätzlich ganz unten „Gleicher Zugang wie das Haushaltsbuch“. Felder sind **leer**, Vorgaben stehen nur als graue Platzhalter (z. B. `haushaltsbuch-daten`, `krypto-daten`) und gelten, wenn das Feld leer bleibt. Beide Apps brauchen **getrennte Repositories**, weil sie dieselben Dokumentnamen (`config/main`) benutzen.
+- **Zwei getrennte Repositories, strikt.** Haushaltsbuch (`gh.js`, Schlüssel `hb-gh`) und Krypto-Buch (`ghk.js`, Schlüssel `kb-gh`) benutzen nie dasselbe Repository, denn beide schreiben nach `data/config/main`. Schutz: (1) Beim Verbinden wird der Repository-Name geprüft (`haushalt` bzw. `krypto` im Namen, gleiches Repository wie die andere App), (2) der Inhalt (Krypto: `data/orders/`, `wallets` in `config/main`; Haushalt: `data/monate|steuer|sprit/`, `config/main` ohne `wallets`), (3) vor **jedem** Synchronisieren, bevor etwas geschrieben wird. Bei Treffer: Fehlermeldung, nichts wird gespeichert, weitere Schreibversuche stoppen. Änderungen an `gh.js` und `ghk.js` immer in beiden Dateien gleich halten und `tguard.js` laufen lassen. Ein gemeinsames Repository wäre nur mit getrennten Unterordnern möglich (großer Umbau).
+- **Börsen-API (`bn.js`):** Nur lesende Endpunkte, nie Handel oder Auszahlung. Schlüssel und Secret ausschließlich in `localStorage` `kb-bn`, nie in `S`, nie in GitHub, nie in Logs oder Fehlermeldungen. Die Antworten werden in Buchungsentwürfe mit `src` (`bn:`, `bnd:`, `bnw:`, `bnf:`, `bnp:`, `bnc:`, `bnx:`, `bnr:`) umgewandelt und laufen durch die Import-Vorschau (`IM`, `applyImport`). Nichts wird ohne Bestätigung gebucht. Neue Börsen bekommen ein eigenes Modul nach demselben Muster und einen Test mit simulierten Antworten (`tbn.js`). Die Abfragegrenzen (Gewicht, 90-/30-Tage-Fenster) einhalten.
 
 ## 14. Versionierung und Lieferumfang
 
 - Jede Auslieferung erhöht die **Versionsnummer** sichtbar (unten in den Einstellungen).
 - Android-Dateien heißen `Haushaltsbuch_v1.N.apk`, Update-Pakete werden nummeriert (zum Beispiel `Krypto-App-Update_v4.3.zip`). Alte Pakete werden ersetzt, nicht gesammelt.
 - Der Service Worker erhält bei jeder Änderung einen neuen Cache-Namen, sonst sieht der Nutzer die alte Version.
-- Nur Dateien ausliefern, die sich geändert haben, mit korrekten Projektpfaden und ohne unnötige Dateien. Ein Paket muss auf dem **aktuellen** Stand basieren, keine überholten Patches wiederverwenden.
+- **Nur Dateien ausliefern, die sich geändert haben** (immer mit `www/sw.js` und der geänderten App-Datei), mit korrekten Projektpfaden und ohne unnötige Dateien. README.md und AI_RULES.md liegen bei, wenn es Neues gibt, ebenso ROADMAP.md, wenn sich Pläne ändern. Die Datei steht in der Nachricht, damit der Nutzer sie wiedererkennt. Ein Paket muss auf dem **aktuellen** Stand basieren, keine überholten Patches wiederverwenden.
 - Die APK wird immer mit demselben Schlüssel signiert (Secret `KEYSTORE_B64`). Diesen Schlüssel nie ändern, sonst lassen sich Updates nicht installieren.
-- Bei größeren Änderungen die betroffenen Bereiche kurz auflisten.
+- Bei größeren Änderungen die betroffenen Bereiche kurz auflisten. `ROADMAP.md` führt die offenen Punkte und Pläne und wird bei jeder Auslieferung aktuell gehalten.
 
 ## 15. Checkliste vor Abschluss
 
