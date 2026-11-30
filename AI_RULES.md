@@ -233,3 +233,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - **Fenster (Sheets) – Pflicht für jedes neue Fenster:** in die Kette in `render()` UND in `shOpen()`/`shCloseTop()` eintragen. Dann gilt automatisch: oben Einklapp-Balken (`shSync`), Zurück-Taste schließt nur das oberste Fenster (History-Marker `shx`), Antippen daneben schließt ohne Ansicht-Sprung. Keine eigenen `history.pushState`-Lösungen pro Fenster.
 - Glocke: erledigte Auffälligkeits-Meldungen verschwinden automatisch (`ks` an der Meldung), „Alle entfernen“ vorhanden.
 - „Kurs fehlt“ ist überall antippbar und öffnet die Coin-Zuordnung (`cgq`); Zuordnung liegt in `cfg.cn` (Repo-Sync), Kurse beim Start nachladen (`cgPrices`).
+
+- Coin-Zuordnung (`cfg.cn[SYM]={id,n,img}`) muss immer sichtbar und änderbar/entfernbar sein; bei Auswahl Icon und Prüf-Infos zeigen.

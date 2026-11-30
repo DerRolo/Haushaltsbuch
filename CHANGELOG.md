@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.50 (30.11.2026)
+
+**Neu**
+- Coin-Suche zeigt die Icons der Treffer; das gewählte Icon wird für den Coin gemerkt
+- Coin-Suche: „Infos zu diesem Coin prüfen“ zeigt Icon, Name, Rang, Kurs, 7-Tage-Verlauf und Vertragsadresse; bestehende Zuordnung sichtbar und änderbar/entfernbar
+
 ## 4.49 (30.11.2026)
 
 **Neu**

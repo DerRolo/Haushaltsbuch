@@ -310,3 +310,6 @@ Unter der Versionsanzeige erscheint „☕ Projekt unterstützen“, führt zu k
 
 ## 4.49
 Fenster mit Einklapp-Balken und sauberer Zurück-Taste, Glocke mit „Alle entfernen“, Wallets-Knopf „Kurse“, „Kurs fehlt“ führt zur Coin-Zuordnung.
+
+## 4.50
+Coin-Suche mit Icons, „Infos zu diesem Coin prüfen“ (Icon, Name, Rang, Kurs, 7-Tage-Verlauf, Vertragsadresse) und sichtbarer, änderbarer Zuordnung (Entfernen möglich).

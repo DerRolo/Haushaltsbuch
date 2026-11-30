@@ -1,5 +1,13 @@
 [
 {
+"v": "4.50",
+"d": "30.11.2026",
+"neu": [
+"Coin-Suche zeigt die Icons der Treffer; das gewählte Icon wird für den Coin gemerkt",
+"Coin-Suche: „Infos zu diesem Coin prüfen“ zeigt Icon, Name, Rang, Kurs, 7-Tage-Verlauf und Vertragsadresse; bestehende Zuordnung sichtbar und änderbar/entfernbar"
+]
+},
+{
 "v": "4.49",
 "d": "30.11.2026",
 "neu": [
