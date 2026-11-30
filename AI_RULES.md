@@ -258,3 +258,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Beim Bestandsvergleich einer Börse immer das Lager der Börse mitzählen (`holdEx`/`lgHold`), sonst stimmen Earn-/Staking-Coins nie.
 - Keine Ausrufezeichen-Balken in Zeilen: Abweichungen als kleine farbige Textzeile (`Börse …`), Aktionen mit einem Tippen und Rückgängig.
 - Sync: so viele Infos wie möglich mitnehmen (Quelle, Art, Adresse, Order). Was die Börse nicht liefert, als „unbekannt“ kennzeichnen, nie raten.
+
+- Börsen-Erkennung über den Namen (`EXN`) darf nie Lager treffen. Neue Wallet-Arten brauchen einen Reiter in der Wallet-Liste und die gleiche Aktiv/Archiviert-Logik.

@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.62",
+  "d": "01.12.2026",
+  "neu": [
+   "Wallets: Reiter Alle · Börsen · Wallets · Lager (mit Anzahl) und „Lager ausblenden“. Aktiv und Archiviert bleiben wie bisher darunter. Lager zählen weiter zum Gesamtwert"
+  ],
+  "fix": [
+   "Lager (z. B. „Binance Stake“) bekommen kein API-Zeichen mehr und werden nicht mehr als Börse mit Abruf behandelt, nur weil der Name „Binance“ enthält"
+  ]
+ },
+ {
   "v": "4.61",
   "d": "01.12.2026",
   "neu": [

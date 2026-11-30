@@ -352,3 +352,6 @@ Schlüssel-Sicherung je Börse: `db.bk.keyGet(id)`/`keyPut(id,o)` → `backup/k-
 **Binance Earn:** `R.earnMoves` aus `simple-earn/{flexible,locked}/history/{subscriptionRecord,redemptionRecord}` → Transfer Wallet↔Lager, Tags Staking/Stop Staking, Quelle `bne:`. Antwortfelder aus der Binance-Doku übernommen, **nicht gegen echtes Konto geprüft**.
 **Mehr Infos:** Adresse (`cp`) bei Ein-/Auszahlungen, Reward mit Tag „Bonus Reward“ und Notiz „Quelle: …“. Vorschau-Summe nennt Abrufzeitraum und neueste Buchung. Tests: `tearn.js`.
 **Assistent:** Fortschrittsbalken, Karten je Schritt, letzter Schritt mit Abgleichsliste (`bnDifList`).
+
+## 4.62
+`EXN(w)` liefert für Lager (`k:'lager'`) nie eine Börse, damit „Binance Stake“ kein API-Tag/Abruf bekommt. Wallet-Reiter: `WT` (alle/boerse/wallet/lager, `kb-wt`), `WLH` Lager ausblenden (`kb-wlh`), Filter `fk` in `V.wallets`.

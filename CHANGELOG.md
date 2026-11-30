@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.62 (01.12.2026)
+
+**Neu**
+- Wallets: Reiter Alle · Börsen · Wallets · Lager (mit Anzahl) und „Lager ausblenden“. Aktiv und Archiviert bleiben wie bisher darunter. Lager zählen weiter zum Gesamtwert
+
+**Behoben**
+- Lager (z. B. „Binance Stake“) bekommen kein API-Zeichen mehr und werden nicht mehr als Börse mit Abruf behandelt, nur weil der Name „Binance“ enthält
+
 ## 4.61 (01.12.2026)
 
 **Neu**

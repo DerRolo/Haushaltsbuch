@@ -69,3 +69,5 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 
 - ✅ 4.61: Bestandscheck mit einem Tippen, Binance Earn mit Lager, mehr Infos beim Sync, Assistent visuell.
 - Offen: KuCoin/Gate.io gleiche Zusatzinfos und Earn, Binance-Abruf mit echtem Konto prüfen (Zeitraum, neueste Daten), Stichtag „Bestand festschreiben“.
+
+- ✅ 4.62: Reiter Börsen/Wallets/Lager, Lager ohne API.
