@@ -273,3 +273,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.36 API-Tag am Binance-Wallet
 - Am Binance-Wallet sitzt ein antippbarer „API“-Tag (grün = verbunden, grau = nicht eingerichtet). Er öffnet Einrichten/Wiederherstellen/Abrufen. Die API-Karte oben in Wallets entfällt.
+
+## 4.37 Binance im Web
+- Binance blockiert Abrufe aus dem Browser (CORS). Im Web erscheint dazu eine klare Meldung, der Web-Sync überspringt Binance. Abrufen nur in der Android-App; Schlüssel wiederherstellen geht auch im Web.

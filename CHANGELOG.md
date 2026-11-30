@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.37 (30.11.2026)
+
+**Verbessert**
+- Web: klare Meldung, dass Binance den Abruf aus dem Browser blockt (nur in der Android-App); Web-Sync überspringt Binance
+
 ## 4.36 (30.11.2026)
 
 **Neu**

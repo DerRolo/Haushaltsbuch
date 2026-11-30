@@ -1,5 +1,12 @@
 [
 {
+"v": "4.37",
+"d": "30.11.2026",
+"besser": [
+"Web: klare Meldung, dass Binance den Abruf aus dem Browser blockt (nur in der Android-App); Web-Sync überspringt Binance"
+]
+},
+{
 "v": "4.36",
 "d": "30.11.2026",
 "neu": [
