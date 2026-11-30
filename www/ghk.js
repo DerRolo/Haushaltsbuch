@@ -152,7 +152,8 @@ function ghMake(cfg,onStatus){
       return{list,
         async put(snap,count){const idx=await list();let n;if(idx.slots.length<5)n=idx.slots.length+1;else n=idx.slots.slice().sort((a,b)=>a.t<b.t?-1:1)[0].n;
           await wr(n,snap);const t=new Date().toISOString();idx.slots=idx.slots.filter(x=>x.n!==n).concat([{n,t,c:count||0}]);await wr('index',idx);return idx},
-        get:n=>rd(n)}})(),
+        get:n=>rd(n),
+        keyGet:()=>rd('key'),keyPut:o=>wr('key',o)}})(),
     sync,pending,
     startSync(){sync();setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('online',sync)}
   };

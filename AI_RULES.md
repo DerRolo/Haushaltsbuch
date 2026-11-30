@@ -219,3 +219,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Lange Abrufe (API, Sync) müssen Status in Wallet-Ansicht, Glocke und Importleiste zeigen und Ansichtswechsel überstehen (Vorschau persistieren, Verlassen warnen).
 - Doppelte-Buchungen-Ignorierliste liegt in cfg.dupIgn.
 - Synchronisieren ist EIN Knopf und EIN Symbol (SVG, identisch mit dem Lade-Symbol); neue Quellen (Börsen/APIs) hängen sich dort ein, keine eigenen „Abrufen“-Knöpfe.
+- Börsen-Schlüssel gehen nie unverschlüsselt nach GitHub, nur als Passwort-verschlüsselte Datei backup/k-key.json (Krypto) – nie ins Haushalts-Repo, nie in data/.

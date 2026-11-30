@@ -30,4 +30,4 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Alte Testskripte (t5 bis t9) an die aktuelle Menüstruktur anpassen
 - Feedback-Reiter (Fehler/Vorschlag als GitHub-Issue mit Version und Zeit): zurückgestellt. Kein Schreibschlüssel in der App, daher entweder vorausgefülltes Issue oder kleiner Zwischendienst.
 
-- Offen: Binance-Secret verschlüsselt sichern (braucht natives Biometrie-Plugin oder Passphrase – Regel „Schlüssel nur am Gerät“ klären); echter Hintergrund-Sync (natives Plugin); Stichtag bei API-Import lockern.
+- Offen: Fingerabdruck zum Entsperren (braucht natives Biometrie-Plugin im APK); echter Hintergrund-Sync; Stichtag-Helfer.

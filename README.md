@@ -264,3 +264,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.33 Ein Synchronisieren-Knopf
 - Binance (API) läuft unter dem normalen „Synchronisieren“ (gesamt und pro Wallet, gleiches Symbol). Ergebnis wird als Vorschau zur Prüfung bereitgestellt, nichts wird ohne Bestätigung gebucht.
+
+## 4.34 Schlüssel verschlüsselt sichern
+- Binance-Formular: Karte „Schlüssel sichern“. Schlüssel+Secret werden mit Passwort (PBKDF2 250k, AES-256-GCM) auf dem Gerät verschlüsselt und als `backup/k-key.json` ins Krypto-Daten-Repo gelegt; „Wiederherstellen“ auf neuem Gerät.

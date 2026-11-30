@@ -1,5 +1,12 @@
 [
 {
+"v": "4.34",
+"d": "30.11.2026",
+"neu": [
+"Binance-Schlüssel mit Passwort verschlüsselt sichern (AES-256, im Krypto-Daten-Repo) und auf neuem Gerät wiederherstellen"
+]
+},
+{
 "v": "4.33",
 "d": "30.11.2026",
 "neu": [

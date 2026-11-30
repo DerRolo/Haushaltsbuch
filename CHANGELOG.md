@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.34 (30.11.2026)
+
+**Neu**
+- Binance-Schlüssel mit Passwort verschlüsselt sichern (AES-256, im Krypto-Daten-Repo) und auf neuem Gerät wiederherstellen
+
 ## 4.33 (30.11.2026)
 
 **Neu**
