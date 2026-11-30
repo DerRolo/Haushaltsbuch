@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.58 (01.12.2026)
+
+**Verbessert**
+- Die Sync-Animation läuft nur noch bei der Börse, die wirklich gerade abruft (nicht bei allen)
+- API-Zeichen je Börse: grün = Schlüssel gespeichert und letzter Abruf ok, orange = Abruf fehlgeschlagen, grau = nicht eingerichtet; das „!“ ist weg
+- Beim Gesamt-Sync laufen Blockchain-Wallets parallel zu den Börsen; Börsen werden nacheinander abgerufen (eine Vorschau gleichzeitig)
+- Der Vergleich in der Vorschau nennt die echte Börse (nicht mehr immer „Binance“)
+- KuCoin: verständliche Meldung bei der US-Sperre
+
+**Behoben**
+- „Bestand ≠ Börse“ verschwand, sobald die Vorschau einer anderen Börse offen war
+
 ## 4.57 (01.12.2026)
 
 **Neu**

@@ -58,3 +58,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 
 - ✅ 4.57: KuCoin/Gate.io-Adapter (ungeprüft gegen echte Server), Gegenseiten-Paarung über Wallets, Tiefenprüfung in Auffälligkeiten.
 - Offen: Prüfung der KuCoin/Gate-Annahmen mit echten Konten, Earn/Staking dieser Börsen, Fingerabdruck-Entsperrung, echter Hintergrund-Sync, Stichtag-Hilfe, CSV-Import für KuCoin/Gate.
+
+- ✅ 4.58: Sync-Anzeige und API-Tag je Börse, Bestand-≠-Börse bleibt sichtbar.
+- Offen (Nutzerwunsch): Abgleich-Assistent je Wallet in festen Schritten (Sync → Gegenbuchungen/Doppelte → Tiefenprüfung → erst zuletzt Bestand angleichen); API-Abruf aus dem Import-Bereich ins Wallet verlegen; mehrere Börsen-Vorschauen gleichzeitig.

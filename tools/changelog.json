@@ -1,5 +1,19 @@
 [
  {
+  "v": "4.58",
+  "d": "01.12.2026",
+  "besser": [
+   "Die Sync-Animation läuft nur noch bei der Börse, die wirklich gerade abruft (nicht bei allen)",
+   "API-Zeichen je Börse: grün = Schlüssel gespeichert und letzter Abruf ok, orange = Abruf fehlgeschlagen, grau = nicht eingerichtet; das „!“ ist weg",
+   "Beim Gesamt-Sync laufen Blockchain-Wallets parallel zu den Börsen; Börsen werden nacheinander abgerufen (eine Vorschau gleichzeitig)",
+   "Der Vergleich in der Vorschau nennt die echte Börse (nicht mehr immer „Binance“)",
+   "KuCoin: verständliche Meldung bei der US-Sperre"
+  ],
+  "fix": [
+   "„Bestand ≠ Börse“ verschwand, sobald die Vorschau einer anderen Börse offen war"
+  ]
+ },
+ {
   "v": "4.57",
   "d": "01.12.2026",
   "neu": [

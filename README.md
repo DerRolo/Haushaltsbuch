@@ -335,3 +335,6 @@ Automatisches Verbinden läuft jetzt auch beim Start und nach jeder Änderung (`
 **Gegenbuchungen über Wallets (`pairCross`)**: `verlust` bei A + `bestand` bei B → ein `transfer`. Bedingungen: ein Wallet verschieden, gleicher Coin, Menge B ≤ A und ≤ 2 % weniger (Rest = Gebühr), gleicher Hash oder höchstens 24 h Abstand, mindestens eine Seite aus Sync (`hx`, API-Quelle oder Tag Sync), Zugang ohne Anschaffungskosten, und auf beiden Seiten genau ein Partner. Läuft in `autoLinkRun` (nach jedem `save()`), also auch rückwirkend. Rückgängig über den Toast.
 
 **Tiefenprüfung** (Transfer im selben Wallet) zählt in `NAUFF()` mit.
+
+## 4.58
+`BNST.ex` merkt sich die Börse des laufenden Abrufs; Anzeigen (`synSt`, API-Tag, `bnDif`) prüfen `IM.ex`/`BNST.ex` gegen `EXN(w)`. Je Börse speichert `BNSx` ein Feld `fail` (letzter Fehler) für die Tag-Farbe. Es gibt weiterhin genau eine Vorschau (`IM`) und einen Abruf (`BNST`) zugleich.

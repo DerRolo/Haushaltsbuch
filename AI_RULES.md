@@ -249,3 +249,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 - Mehrere Börsen per API: immer über `EXI`/`EXC`/`exSet` gehen, nie „Binance“ fest schreiben. Quellen-Präfix (`bn`,`kc`,`gt`) steht in `src`; Prüfungen mit `apiSrc(src)` und `apiN(name)`. Neue Börse = Eintrag in `EXI`, Adapter mit derselben Rohstruktur, Worker-Pfad.
 - Automatisches Paaren (`pairCross`) nur bei eindeutigem Partner und mindestens einer Sync-Seite; manuell+manuell oder Zugang mit Anschaffungskosten nie automatisch. Alles Mehrdeutige bleibt in den Auffälligkeiten.
+
+- Anzeigen zum laufenden Abruf nie global (`BNST.busy`) verwenden, immer zusätzlich `BNST.ex===EXN(w)` prüfen.
