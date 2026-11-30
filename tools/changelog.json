@@ -1,5 +1,16 @@
 [
 {
+"v": "4.41",
+"d": "30.11.2026",
+"neu": [
+"„API“ am Binance-Wallet öffnet ein Schiebemenü von unten (Einrichten, Sichern, Abrufen) statt den Umweg über Buchen → Import"
+],
+"besser": [
+"Solana-Abfrage: einzelne Aufrufe statt Sammelanfrage, mehr Server, Fehlermeldung nennt jeden Server",
+"Eingestellte BNB Beacon Chain (BEP2) ist ein Hinweis, kein Fehler mehr"
+]
+},
+{
 "v": "4.40",
 "d": "30.11.2026",
 "besser": [

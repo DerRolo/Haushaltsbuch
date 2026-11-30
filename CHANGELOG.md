@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.41 (30.11.2026)
+
+**Neu**
+- „API“ am Binance-Wallet öffnet ein Schiebemenü von unten (Einrichten, Sichern, Abrufen) statt den Umweg über Buchen → Import
+
+**Verbessert**
+- Solana-Abfrage: einzelne Aufrufe statt Sammelanfrage, mehr Server, Fehlermeldung nennt jeden Server
+- Eingestellte BNB Beacon Chain (BEP2) ist ein Hinweis, kein Fehler mehr
+
 ## 4.40 (30.11.2026)
 
 **Verbessert**

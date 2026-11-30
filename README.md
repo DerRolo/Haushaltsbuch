@@ -279,3 +279,8 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.38 Binance im Web/iOS über eigenen Proxy
 - Im Binance-Formular „Proxy für Web/iOS (optional)“. Einrichtung: bei Cloudflare (kostenlos) einen Worker anlegen, Inhalt von `tools/binance-proxy.js` einfügen, deployen, die Adresse (https://….workers.dev) eintragen. Das Secret verlässt das Gerät nie (Signatur lokal). Der Proxy leitet nur GET auf /api/ und /sapi/ weiter. Grenzen: Binance kann Cloudflare-IPs je nach Region ablehnen; ist der API-Schlüssel auf feste IPs beschränkt, passt der Proxy nicht.
+
+## 4.41 API-Schiebemenü, Solana, BEP2
+- „API“-Tag am Binance-Wallet öffnet ein Menü von unten (Formular, Sichern, Abrufen). Danach „Vorschau prüfen ›“.
+- Solana: getBalance/Token einzeln statt Batch, Hosts publicnode, mainnet-beta, drpc, omniatech; Fehlermeldung listet jeden Host.
+- BNB Beacon Chain (BEP2) eingestellt: erscheint als Hinweis, nicht als Fehler.
