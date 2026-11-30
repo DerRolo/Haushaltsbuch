@@ -2,6 +2,23 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.56 (01.12.2026)
+
+**Neu**
+- Sync-Vorschläge mit gleichem Transaktions-Hash werden automatisch verbunden, auch beim Start und nach jeder Änderung/Buchung (nicht nur direkt nach dem Sync)
+- Tausch mit mehreren Teilen (z. B. ETH raus, Token rein) im selben Hash: alle Teile gelten als verbunden
+
+## 4.56 (01.12.2026)
+
+**Neu**
+- Automatisch verbinden: gleicher Transaktions-Hash oder eindeutig dieselbe Buchung (gleicher Coin, gleiche Menge, gleicher Tag, genau ein Treffer) wird nach jedem Sync, Import und beim Start sofort mit den Sync-Daten (Hash, Adresse, Gebühr, genaue Uhrzeit) zusammengelegt; Zuordnung bleibt, alles mit Rückgängig
+- Tiefenprüfung (unter Auffälligkeiten): Transfers im selben Wallet mit Coin-Verlauf, Einschätzung (Staking rein/raus) und Vorschlag „Abgang ins Lager“ / „Zubuchung aus Lager“
+
+## 4.55 (01.12.2026)
+
+**Verbessert**
+- „Ähnliche Buchung gefunden“ sagt klar: Ziel bzw. Quelle deiner Buchung bleibt, nur Hash, Adresse (als Info) und Gebühr kommen dazu
+
 ## 4.54 (30.11.2026)
 
 **Neu**

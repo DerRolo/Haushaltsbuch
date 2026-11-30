@@ -325,3 +325,6 @@ Binance-Vorschau listet die einzelnen neuen Buchungen. Die Glocke zählt nur wir
 
 ## 4.54
 Coin-Aktionen überall: „Als Spam markieren“ und im Wallet der Knopf „⋯ Coin“ mit allen Aktionen. Icon nach Zuordnung sofort richtig.
+
+## 4.56
+Automatisches Verbinden läuft jetzt auch beim Start und nach jeder Änderung (`alkSoon` in `save()`). Gleicher Hash = dieselbe Transaktion, mehrere Teile (Tausch) werden über `hxs` verbunden.

@@ -50,3 +50,8 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - ✅ 4.53: Einzel-Vorschau der Binance-Buchungen. Offen: Filter/Suche in dieser Liste, einzelne Buchungen abwählen.
 
 - ✅ 4.54: Spam-Markierung, Coin-Sheet im Wallet, Icon-Fix.
+
+- ✅ 4.55: Klartext im Dialog „Ähnliche Buchung gefunden“.
+
+- ✅ 4.56: Auto-Verbinden nach jeder Änderung.
+- Offen (vom Nutzer gewünscht): rückwirkende Gegenseiten-Paarung zwischen verschiedenen Wallets/Börsen nach neuem Sync; Tiefenprüfung mit Verlauf-Nachverfolgung und Lager-Einschätzung (gleiche Börse → gleiche Börse); API-Adapter KuCoin und Gate.io (nur Lesen, HMAC-Signatur, Proxy-Hostliste erweitern).

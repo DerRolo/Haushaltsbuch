@@ -244,3 +244,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 - Coin-Aktionen (Kurs, zuordnen, ausblenden, Spam, NFT, abschreiben) müssen überall verfügbar sein, wo ein Coin mit Betrag steht (Übersicht UND Wallet). Neue Coin-Aktionen in `cmHtml()` UND in der Übersicht ergänzen.
 - In `'use strict'`-Code keine nicht deklarierten Variablen zuweisen (war Fehler bei „ausblenden“).
+
+- Eindeutiges (gleicher Hash, exakt gleiche Menge/Tag/Gegenseite) wird automatisch verbunden; nur Mehrdeutiges kommt in die Auffälligkeiten. Verbinden läuft nach jedem `save()` (entprellt). Sync-Daten gewinnen, Zuordnung der Buchung bleibt.
