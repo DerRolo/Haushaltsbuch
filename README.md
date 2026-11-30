@@ -304,3 +304,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## Binance-Vorschau im Repository (4.46)
 Die Ergebnisse eines Binance-API-Abrufs (Vorschau vor dem Buchen) liegen zusätzlich in deinem privaten Krypto-Repo (`backup/k-preview.json`, außerhalb von `data/`). Auf anderen Geräten wird sie beim Start, beim Öffnen von „API" und über die Glocke geholt. Nach dem Buchen/Verwerfen wird sie als leer markiert.
+
+## Spenden (4.48)
+Unter der Versionsanzeige erscheint „☕ Projekt unterstützen“, führt zu ko-fi.com/derrolo. Der Link steht in `upd.js` bei `U.DON`; leer = Hinweis aus.

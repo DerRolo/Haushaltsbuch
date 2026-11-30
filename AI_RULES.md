@@ -227,3 +227,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Binance-Vorschau (IM, name 'Binance API') wird über `imPersist` → `db.bk.prevPut` (debounced) ins Repo gesichert, `pvRestore()` holt sie. Enthält Transaktionshistorie – nur im privaten Krypto-Repo.
 
 - retList: Reward darf nicht größer sein als die gesendete Menge. dupPairs: Staking-/unterschiedliche Kategorien nie doppelt. dupDel übernimmt leere Felder (Hash/Notiz/Kategorie/Gebühr) in die behaltene Buchung.
+
+- Spendenlink nur in `upd.js` (`U.DON`), dezent, nie als Pflicht oder Popup. Private Kontaktdaten stehen nicht im Code; der Nutzer trägt den Link selbst ein.

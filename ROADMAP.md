@@ -36,3 +36,5 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - ✅ 4.46: Binance-Vorschau wird als `backup/k-preview.json` im Krypto-Repo gesichert (Gerätewechsel PC → Handy).
 
 - ✅ 4.47: Rückkehr-Vorschlag nur bei plausiblem Reward; Doppelte-Prüfung ignoriert Staking-Paare; Merge beim Löschen.
+
+- 4.48: Spendenhinweis eingebaut, Link vom Nutzer einzutragen (`U.DON`). Verhalten in der APK auf dem Gerät prüfen.

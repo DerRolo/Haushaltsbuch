@@ -8,7 +8,7 @@ U.plat=()=>U.isApk()?'Android-App (APK)':(window.matchMedia&&matchMedia('(displa
 U.repo=()=>{const r=(U.info&&U.info.repo)||LS('upd-repo')||'';if(r)return r;const m=location.hostname.match(/^([^.]+)\.github\.io$/),p=location.pathname.split('/')[1];return m&&p?m[1]+'/'+p:''};
 U.load=()=>fetch('app-info.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>{U.info=j;U.patch()}).catch(()=>{});
 U.setVer=(name,ver)=>{U.ver={name,ver};const add=()=>{const s=document.getElementById('sync');if(s&&!s.querySelector('.vtag')){const e=document.createElement('em');e.className='vtag';e.style.cssText='font-style:normal;margin-left:8px;opacity:.7';e.textContent='v'+ver;s.appendChild(e)}};if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',add);else add();setTimeout(add,500)};
-U.DON='https://www.paypal.com/donate/?business=michael.roloff%40hotmail.de&no_recurring=0&currency_code=EUR&item_name=Haushaltsbuch+Krypto-Buch';
+U.DON='https://ko-fi.com/derrolo';
 U.donHtml=()=>U.DON?`<a class="btn sm" href="${U.DON}" target="_blank" rel="noopener" style="text-decoration:none;display:inline-block">☕ Projekt unterstützen</a>`:'';
 U.html=(name,ver,date)=>{U.ver={name,ver,date};const i=U.info||{},apk=U.isApk(),auto=LS('upd-auto')!=='0';
   return`<details class="card" id="upd-det" ${LS('upd-open')==='1'?'open':''}><summary style="cursor:pointer;list-style:none"><b>Version ${esc(ver)}</b> <span class="muted small">· ${esc(name)} · Details und Updates ▾</span></summary>

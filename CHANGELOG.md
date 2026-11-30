@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.48 (30.11.2026)
+
+**Neu**
+- Spendenlink „☕ Projekt unterstützen“ (PayPal) unter der Versionsanzeige in beiden Apps – freiwillig, ändert nichts an der App
+
 ## 4.47 (30.11.2026)
 
 **Verbessert**
