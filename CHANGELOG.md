@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.46 (30.11.2026)
+
+**Neu**
+- Binance-Vorschau wird im Daten-Repository mitgesichert und auf anderen Geräten automatisch geholt (PC abrufen, am Handy prüfen)
+
 ## 4.45 (30.11.2026)
 
 **Neu**

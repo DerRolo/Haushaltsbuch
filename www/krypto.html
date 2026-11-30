@@ -429,7 +429,7 @@ function apply(){if(!got.c||!got.o)return;
   const c=CFGD.exists?CFGD.data():{};S.wallets=c.wallets||[];S.rec=c.rec||[];S.cfg=Object.assign({meth:'FIFO',scope:'wallet',heal:false,hv:2,price:{}},c.cfg||{});if(!S.cfg.price)S.cfg.price={};migCfg();
   S.tx=[];ORD.docs.forEach(d=>{const x=d.data();if(x&&x.e)S.tx.push(...x.e)});
   LAST={};const D=docsOf();for(const p in D)LAST[p]=JSON.stringify(D[p]);ORD.docs.forEach(d=>{if(!(('orders/'+d.id) in D))LAST['orders/'+d.id]=JSON.stringify({e:[]})});
-  ready=true;if(!E&&!W)render();setTimeout(()=>runRec(),500);if(!bkAuto.t){bkAuto.t=1;setTimeout(bkAuto,20000)}}
+  ready=true;if(!E&&!W)render();setTimeout(()=>runRec(),500);setTimeout(()=>pvRestore(),2500);if(!bkAuto.t){bkAuto.t=1;setTimeout(bkAuto,20000)}}
 function onStatus(x){const ok=x.state==='ok'||x.state==='busy',e=$('#sync');if(e){e.className='sync'+(ok?'':' wait');e.querySelector('span').textContent=x.msg||''}GS=x;const g=$('#ghstate');if(g)g.textContent=x.msg||''}
 function start(){loadLocal();syncLoad();qLoadLocal();imRestore();const c=KB&&KB.ghLoad();
   if(c){ready=false;db=KB.ghMake(c,onStatus);
@@ -876,7 +876,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.45',APP_DATE='30.11.2026';
+const APP_VER='4.46',APP_DATE='30.11.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -990,7 +990,13 @@ const isBnW=w=>{const c=BNK();return!!(c.k&&c.s&&/binance/i.test(w.n)&&((window.
 const bnStat=()=>{const c=BNK();if(!(c.k&&c.s))return'';const bw=S.wallets.find(w=>/binance/i.test(w.n));return`<div class="card bnst"><div class="kv" ${BNST.busy?'data-act="impOpen" role="button" tabindex="0"':''}><span><b>Binance-API verbunden</b><br><span class="muted small">••••${esc(c.k.slice(-4))}${c.last?' · zuletzt '+bnTs(c.last):''}</span>${BNST.busy?`<br><span class="small" id="bnst-p">${esc(BNST.prog)}</span>`:''}</span>${BNST.busy?'<span class="spin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></span>':(IM&&IM.name==='Binance API'?`<button class="btn sm pri" data-act="impOpen">Prüfen ›</button>`:'')}</div></div>`};
 /* Vorschau (Binance) übersteht Neustart und App-Wechsel */
 const IDB=(m,k,v)=>new Promise(res=>{try{const r=indexedDB.open('kb-store',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onerror=()=>res(null);r.onsuccess=()=>{try{const d=r.result,t=d.transaction('s',m==='get'?'readonly':'readwrite'),st=t.objectStore('s'),q=m==='get'?st.get(k):m==='put'?st.put(v,k):st.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>res(null)}catch(e){res(null)}}}catch(e){res(null)}});
-let IMS=null;function imPersist(){if(IM===IMS)return;IMS=IM;try{localStorage.removeItem('kb-im')}catch(e){}if(IM&&IM.name==='Binance API')IDB('put','im',IM);else IDB('del','im')}
+let IMS=null,PVT=null,PVHAD=false,PVQ=Promise.resolve(),PVL=0;
+const pvSet=o=>{PVQ=PVQ.then(()=>db.bk.prevPut(o)).catch(()=>{})};
+function imPersist(){if(IM===IMS)return;IMS=IM;try{localStorage.removeItem('kb-im')}catch(e){}if(IM&&IM.name==='Binance API')IDB('put','im',IM);else IDB('del','im');
+  if(bkOk()){clearTimeout(PVT);PVT=setTimeout(()=>{const c=IM&&IM.name==='Binance API'?IM:null;if(c){PVHAD=true;pvSet(Object.assign({},c,{pvT:new Date().toISOString()}))}else if(PVHAD){PVHAD=false;pvSet({empty:true,pvT:new Date().toISOString()})}},2500)}}
+/* Vorschau aus dem Repository holen (z. B. am Handy, wenn sie am PC geholt wurde) */
+async function pvRestore(force){if(!bkOk()||!navigator.onLine||(IM&&!force))return false;if(Date.now()-PVL<15000&&!force)return false;PVL=Date.now();
+  try{const o=await db.bk.prevGet();if(o&&!o.empty&&o.tx&&o.name==='Binance API'&&!IM){IM=o;IMS=o;PVHAD=true;IMPV='bnapi';render();return true}}catch(e){}return false}
 function imRestore(){const ok=o=>{if(o&&o.tx&&o.name==='Binance API'&&!IM){IM=o;IMS=o;IMPV='bnapi';try{render()}catch(e){}}};try{ok(JSON.parse(localStorage.getItem('kb-im')||'null'))}catch(e){}IDB('get','im').then(ok)}
 /* Wechsel-Schutz */
 let BNSH=false,BNSHP=false;
@@ -1426,7 +1432,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='info'){INFOK=b.dataset.k;MENU=false;WARNW=null;render()}
   else if(a==='bell'){NT.list.forEach(n=>{n.u=n.t>NT.seen});NT.seen=new Date().toISOString();ntSave();NOTI=true;MENU=false;render()}
   else if(a==='ntX'){NOTI=false;render()}
-  else if(a==='nt'){const n=NT.list[+b.dataset.n];NOTI=false;if(n&&n.k==='bn'&&!(IM&&IM.name==='Binance API')){NT.list.splice(+b.dataset.n,1);try{ntSave()}catch(e){}toast('Die Vorschau ist nicht mehr da. Bitte Binance neu abrufen.');BNSH=false;return render()}if(n){if(n.bm){E=null;BM=n.bm}if(n.tx){const t=S.tx.find(x=>x.i===n.tx);if(t){XT.add(n.tx);UI.mo=UI.mo||{};UI.mo[t.d.slice(0,7)]=true}}go(n.v||'uebersicht');if(n.tx)setTimeout(()=>{const e=document.querySelector('[data-id="'+n.tx+'"]');if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'})},50)}else render()}
+  else if(a==='nt'){const n=NT.list[+b.dataset.n];NOTI=false;if(n&&n.k==='bn'&&!(IM&&IM.name==='Binance API')){const ix=+b.dataset.n;pvRestore(true).then(ok=>{if(!ok){NT.list.splice(ix,1);try{ntSave()}catch(e){}toast('Die Vorschau ist nicht mehr da. Bitte Binance neu abrufen.');render()}else{BM='import';IMPV='bnapi';view='buchen';push();render()}});NOTI=false;return}if(n){if(n.bm){E=null;BM=n.bm}if(n.tx){const t=S.tx.find(x=>x.i===n.tx);if(t){XT.add(n.tx);UI.mo=UI.mo||{};UI.mo[t.d.slice(0,7)]=true}}go(n.v||'uebersicht');if(n.tx)setTimeout(()=>{const e=document.querySelector('[data-id="'+n.tx+'"]');if(e&&e.scrollIntoView)e.scrollIntoView({block:'center'})},50)}else render()}
   else if(a==='infoX'){INFOK=null;render()}
   else if(a==='undo'){if(UN){UN();UN=null;$('#toast').classList.remove('on')}}
     else if(a==='incEur'){S.cfg.incEur=!S.cfg.incEur;save();render()}
@@ -1501,7 +1507,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='dupDel'){const t=S.tx.find(x=>x.i===b.dataset.i);if(!t)return;S.tx=S.tx.filter(x=>x.i!==t.i);save();render();toast('Doppelte gelöscht',()=>{S.tx.push(t);save();render()})}
   else if(a==='dupIgn'){(S.cfg.dupIgn=S.cfg.dupIgn||[]).push(b.dataset.i+'|'+b.dataset.j);save();render()}
   else if(a==='chkRm'){const t=S.tx.find(x=>x.i===b.dataset.i);if(!t)return;S.tx=S.tx.filter(x=>x.i!==t.i);save();render();toast('Buchung entfernt',()=>{S.tx.push(t);save();render()})}
-  else if(a==='bnSh'){IMW=id||IMW;if(!BNSHP){push();BNSHP=true}BNSH=true;render()}
+  else if(a==='bnSh'){pvRestore();IMW=id||IMW;if(!BNSHP){push();BNSHP=true}BNSH=true;render()}
   else if(a==='bnshX'){if(BNSHP){BNSHP=false;BNSH=false;try{history.back()}catch(e){render()}}else{BNSH=false;render()}}
   else if(a==='bnshGo'){BNSH=false;BNSHP=false;IMW=IMW||'';BM='import';IMPV='bnapi';view='buchen';push();render()}
   else if(a==='lvX'){LVH=null;render()}
@@ -1557,7 +1563,7 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='f-w2'&&e.targ
 window.addEventListener('popstate',e=>{if(BNSH||BNSHP){BNSH=false;BNSHP=false;render()}const q=e.state;if(!q)return;view=q.view||'uebersicht';MENU=false;WARNW=null;BM=q.imp?'import':'form';IMPV=(q.imp&&q.imp!=='q')?q.imp:null;
   E=q.e?(q.e==='new'?newE():(S.tx.find(t=>t.i===q.e)?toE(S.tx.find(t=>t.i===q.e)):null)):null;
   W=q.w?(q.w==='new'?wnorm({id:'',n:'',st:'aktiv'}):wnorm(JSON.parse(JSON.stringify(S.wallets.find(x=>x.id===q.w)||{})))):null;render()});
-document.addEventListener('pointermove',chMove);document.addEventListener('pointerdown',chMove);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)pvRestore()});document.addEventListener('pointermove',chMove);document.addEventListener('pointerdown',chMove);
 const _mehr0=V.mehr;V.mehr=()=>{if(bkOk()&&!BK)setTimeout(bkLoad,0);return _mehr0()+bkCard()+(window.UPD||{html:()=>'',setVer(){}}).html('Krypto-Buch',APP_VER,APP_DATE)};(window.UPD||{setVer(){}}).setVer('Krypto-Buch',APP_VER);
 start();
 if('serviceWorker' in navigator&&KB&&!KB.isNative()&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});

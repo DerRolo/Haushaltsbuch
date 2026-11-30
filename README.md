@@ -301,3 +301,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 - Staking-Rückkehr: Karte zeigt „Wird entfernt“ (alter Zugang) und „Wird gebucht“ (Transfer + Reward).
 - Binance-Vorschau liegt in IndexedDB (kein 5-MB-Limit wie localStorage) und überlebt App-Neustarts.
 - Großer Knopf heißt „Sync“.
+
+## Binance-Vorschau im Repository (4.46)
+Die Ergebnisse eines Binance-API-Abrufs (Vorschau vor dem Buchen) liegen zusätzlich in deinem privaten Krypto-Repo (`backup/k-preview.json`, außerhalb von `data/`). Auf anderen Geräten wird sie beim Start, beim Öffnen von „API" und über die Glocke geholt. Nach dem Buchen/Verwerfen wird sie als leer markiert.
