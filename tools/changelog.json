@@ -1,5 +1,12 @@
 [
 {
+"v": "4.40",
+"d": "30.11.2026",
+"besser": [
+"Klare Meldung, wenn der eigene Proxy nicht erreichbar ist"
+]
+},
+{
 "v": "4.39",
 "d": "30.11.2026",
 "fix": [

@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.40 (30.11.2026)
+
+**Verbessert**
+- Klare Meldung, wenn der eigene Proxy nicht erreichbar ist
+
 ## 4.39 (30.11.2026)
 
 **Behoben**

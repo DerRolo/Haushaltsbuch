@@ -26,7 +26,7 @@ function create(o){
     const hd=key?{'X-MBX-APIKEY':key}:{};let r,last;
     const HS=o.proxy?[(/^https?:\/\//i.test(String(o.proxy).trim())?'':'https://')+String(o.proxy).trim().replace(/\/+$/,'')]:HOSTS;for(let h=0;h<HS.length;h++){const host=HS[(hostI+h)%HS.length];
       try{r=await transport(host+path+'?'+q,method,hd);hostI=(hostI+h)%HS.length;break}catch(e){last=e}}
-    if(!r){const web=!(root.Capacitor&&root.Capacitor.isNativePlatform&&root.Capacitor.isNativePlatform());throw new Error(web?'Binance erlaubt den Abruf aus dem Browser nicht. Nutze die Android-App oder trage unter „Proxy“ einen eigenen Proxy ein.':'Keine Verbindung zu Binance ('+(last&&last.message||last)+')')}
+    if(!r){const web=!(root.Capacitor&&root.Capacitor.isNativePlatform&&root.Capacitor.isNativePlatform());throw new Error(o.proxy?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem Proxy-Code deployt ist (Test: Adresse + /api/v3/time im Browser).':web?'Binance erlaubt den Abruf aus dem Browser nicht. Nutze die Android-App oder trage unter „Proxy“ einen eigenen Proxy ein.':'Keine Verbindung zu Binance ('+(last&&last.message||last)+')')}
     const w=parseInt(r.h['x-mbx-used-weight-1m']||'0',10);if(w)used=w;
     const j=r.j;
     if(r.status===429||r.status===418){if(tries>=3)throw new Error(MSG['-1003']);const ra=parseInt(r.h['retry-after']||'0',10);await sleep(Math.min(Math.max(ra*1000,5000),60000));return call(path,p,signed,method,tries+1)}
