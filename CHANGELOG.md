@@ -2,6 +2,23 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.35 (30.11.2026)
+
+**Neu**
+- Update-Knopf (grüner Pfeil) neben der Glocke, nur wenn ein Update bereitsteht; Web lädt neu, APK installiert
+
+**Behoben**
+- Haushalt und Krypto haben wieder dieselbe Versionsnummer
+
+## 4.35 (30.11.2026)
+
+**Neu**
+- Web-Version prüft beim Start selbst auf neue Version und lädt per „Neu laden“ den frischen Stand
+
+**Behoben**
+- Update-Knopf im Web lädt keine APK mehr herunter
+- Haushalt und Krypto haben wieder dieselbe Version
+
 ## 4.34 (30.11.2026)
 
 **Neu**

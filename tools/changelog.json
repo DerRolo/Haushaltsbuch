@@ -1,5 +1,26 @@
 [
 {
+"v": "4.35",
+"d": "30.11.2026",
+"neu": [
+"Update-Knopf (grüner Pfeil) neben der Glocke, nur wenn ein Update bereitsteht; Web lädt neu, APK installiert"
+],
+"fix": [
+"Haushalt und Krypto haben wieder dieselbe Versionsnummer"
+]
+},
+{
+"v": "4.35",
+"d": "30.11.2026",
+"neu": [
+"Web-Version prüft beim Start selbst auf neue Version und lädt per „Neu laden“ den frischen Stand"
+],
+"fix": [
+"Update-Knopf im Web lädt keine APK mehr herunter",
+"Haushalt und Krypto haben wieder dieselbe Version"
+]
+},
+{
 "v": "4.34",
 "d": "30.11.2026",
 "neu": [

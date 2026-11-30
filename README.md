@@ -267,3 +267,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.34 Schlüssel verschlüsselt sichern
 - Binance-Formular: Karte „Schlüssel sichern“. Schlüssel+Secret werden mit Passwort (PBKDF2 250k, AES-256-GCM) auf dem Gerät verschlüsselt und als `backup/k-key.json` ins Krypto-Daten-Repo gelegt; „Wiederherstellen“ auf neuem Gerät.
+
+## 4.35 Update-Knopf
+- Grüner Pfeil neben der Glocke, nur sichtbar wenn ein Update bereitsteht (Web: lädt neu; APK: lädt und installiert). Beide Apps tragen immer dieselbe Versionsnummer.

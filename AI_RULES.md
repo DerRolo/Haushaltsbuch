@@ -220,3 +220,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Doppelte-Buchungen-Ignorierliste liegt in cfg.dupIgn.
 - Synchronisieren ist EIN Knopf und EIN Symbol (SVG, identisch mit dem Lade-Symbol); neue Quellen (Börsen/APIs) hängen sich dort ein, keine eigenen „Abrufen“-Knöpfe.
 - Börsen-Schlüssel gehen nie unverschlüsselt nach GitHub, nur als Passwort-verschlüsselte Datei backup/k-key.json (Krypto) – nie ins Haushalts-Repo, nie in data/.
+- Versionsnummer: Bei jedem Update werden index.html UND krypto.html neu ausgeliefert (gleiche APP_VER), auch wenn sich nur eine Datei inhaltlich ändert.
