@@ -1,5 +1,15 @@
 [
 {
+"v": "4.53",
+"d": "30.11.2026",
+"neu": [
+"Binance-Vorschau zeigt jetzt die einzelnen neuen Buchungen (neueste zuerst, mit Quelle, Betrag, Gebühr, Wert-Hinweis und „vor Stichtag“)"
+],
+"fix": [
+"Glocke zählt nur wirklich neue Buchungen (nicht mehr alle abgerufenen); gibt es nichts Neues, kommt keine Meldung"
+]
+},
+{
 "v": "4.52",
 "d": "30.11.2026",
 "neu": [

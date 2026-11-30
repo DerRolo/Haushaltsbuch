@@ -46,3 +46,5 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - ✅ 4.51: dynamische API-Beschriftung. Offen: Adapter für weitere Börsen; Wallets als Gruppe/Collection zusammenfassen (Idee: nur Anzeige-Gruppe, rückgängig machbar).
 
 - ✅ 4.52: Leer-Bereich in Wallet-Liste, Bestandscheck Binance. Offen: Bestandscheck im Hintergrund nach jedem Abruf melden (Glocke), Adapter weitere Börsen.
+
+- ✅ 4.53: Einzel-Vorschau der Binance-Buchungen. Offen: Filter/Suche in dieser Liste, einzelne Buchungen abwählen.

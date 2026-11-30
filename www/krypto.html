@@ -878,7 +878,12 @@ V.import=()=>{if(!IMPV)return`<div class="card"><h3>Buchungen importieren</h3><d
   const t=IM.st,neu=IM.tx.filter(x=>!S.tx.some(y=>sameTx(y,x))).length,ws=S.wallets.slice().sort((a,b)=>(a.st==='archiv')-(b.st==='archiv'));
   return h+`<div class="kv" style="padding:0;border:0"><span>${esc(IM.name)}</span><span class="num">${t.lbl||t.orders+' Orders · '+t.fills+' Fills'}</span></div><div class="small">Neu: <b>${neu}</b> · schon vorhanden: ${t.orders-neu}<br>EUR-Wert exakt: ${t.exact} · geschätzt: ${t.est} · fehlt: ${t.miss}<br>Gebühren: ${Object.entries(t.fees).map(([c,n])=>qty(n)+' '+esc(c)).join(', ')||'–'}${t.feeEst?' · Gebührenwert geschätzt: '+t.feeEst:''}${t.feeMiss?' · Gebührenwert fehlt: '+t.feeMiss:''}</div>
     ${IM.sum?`<div class="small">${esc(IM.sum)}</div>`:''}${(()=>{const w0=IMW||(ws.find(w=>w.n===(q.wn||q.n))||{}).id;return imCmpHtml(w0)})()}${(IM.warn||[]).length?`<div class="small neg">${IM.warn.map(esc).join('<br>')}</div>`:''}<div class="field"><label for="im-w">Ziel-Wallet</label><select id="im-w">${ws.map(w=>`<option value="${w.id}" ${IMW?(w.id===IMW?'selected':''):(w.n===(q.wn||q.n)?'selected':'')}>${esc(w.n)}${w.st==='archiv'?' (archiviert)':''}</option>`).join('')}<option value="">+ neues Wallet „${q.wn||q.n}“</option></select></div>
-    ${(()=>{const w0=ws.find(w=>w.n===(q.wn||q.n)),c=w0&&w0.cut;if(!c)return'';const sk=IM.tx.filter(x=>x.d<=c&&!S.tx.some(y=>sameTx(y,x))).length;return`<div class="banner"><b>Stichtag ${dmy(c.slice(0,10))} bei „${esc(w0.n)}“</b><span class="small">${sk} neue Buchungen liegen davor und werden ${IM.all?'trotzdem importiert (Erstabruf)':'übersprungen'}.</span><button class="btn sm" data-act="imAll">${IM.all?'Doch überspringen':'Trotzdem importieren'}</button></div>`})()}<div class="hint">Zeiten bleiben UTC. „Geschätzt“ = Wert aus nahen Kursen derselben Datei, später per Kurs-Abfrage ersetzbar (Mehr).</div><div class="btns"><button class="btn pri" data-act="imGo">${neu} Buchungen importieren</button><button class="btn ghost" data-act="imNo">Abbrechen</button></div></div>`};
+    ${(()=>{const w0=ws.find(w=>w.n===(q.wn||q.n)),c=w0&&w0.cut;if(!c)return'';const sk=IM.tx.filter(x=>x.d<=c&&!S.tx.some(y=>sameTx(y,x))).length;return`<div class="banner"><b>Stichtag ${dmy(c.slice(0,10))} bei „${esc(w0.n)}“</b><span class="small">${sk} neue Buchungen liegen davor und werden ${IM.all?'trotzdem importiert (Erstabruf)':'übersprungen'}.</span><button class="btn sm" data-act="imAll">${IM.all?'Doch überspringen':'Trotzdem importieren'}</button></div>`})()}${imListHtml(ws,q)}<div class="hint">Zeiten bleiben UTC. „Geschätzt“ = Wert aus nahen Kursen derselben Datei, später per Kurs-Abfrage ersetzbar (Mehr).</div><div class="btns"><button class="btn pri" data-act="imGo">${neu} Buchungen importieren</button><button class="btn ghost" data-act="imNo">Abbrechen</button></div></div>`};
+let IML=30;
+function imListHtml(ws,q){const w0=IMW||(ws.find(w=>w.n===(q.wn||q.n))||{}).id,m=v=>v==='$W'?w0:v,L=IM.tx.filter(x=>!S.tx.some(y=>sameTx(y,x))).slice().sort((a,b)=>a.d<b.d?1:-1);if(!L.length)return'';
+  const rows=L.slice(0,IML).map(t=>{const tt=Object.assign({},t,{w:m(t.w===undefined?'$W':t.w)});if(t.w2!==undefined)tt.w2=m(t.w2);let ln='',f=null;try{ln=txLine(tt);f=flowOf(tt)}catch(e){ln=(TYPES[t.t]||t.t)}const sk=!IM.all&&w0&&!afterCut(w0,t.d);
+    return`<div class="dpc"><div class="dph"><b>${esc(TYPES[t.t]||t.t)}</b> <span class="tag ok">${esc(srcOf(t))}</span>${sk?' <span class="tag">vor Stichtag, wird übersprungen</span>':''}${t.est===1?' <span class="tag">Wert geschätzt</span>':t.est===2?' <span class="tag">Wert fehlt</span>':''}</div><div>${esc(ln)}</div><div class="small muted">${dmy(String(t.d).slice(0,10))} ${String(t.d).slice(11,16)||''}${f?' · '+esc(f[0])+' → '+esc(f[1]):''}${t.fe?' · Gebühr '+eur(t.fe):''}${t.note?' · '+esc(String(t.note).slice(0,50)):''}</div></div>`}).join('');
+  return`<div class="grp">Die ${L.length} neuen Buchungen ${inf('iml','<p>Das sind alle Buchungen, die die Börse geliefert hat und die bei dir noch fehlen, neueste zuerst. Mit „Buchungen importieren“ übernimmst du alle. Gebucht wird erst nach deinem Tippen.</p>')}</div>${rows}${L.length>IML?`<div class="btns"><button class="btn sm" data-act="imMore">Mehr anzeigen (${L.length-IML} weitere)</button></div>`:''}`}
 const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||UI.introX||(db&&!ready))return'';
   const ck=d=>d?'✓':'•';
   return`<div class="card"><h3>Willkommen im Krypto-Buch</h3><div class="small muted">So kommst du in drei Schritten zu deinem Portfolio.</div>
@@ -888,7 +893,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.52',APP_DATE='30.11.2026';
+const APP_VER='4.53',APP_DATE='30.11.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1042,7 +1047,7 @@ async function bnRun(){if(!window.BNAPI)return toast('Binance-Modul nicht gelade
     if(IM&&!c.ok)IM.all=true;
     if(!tx.length)BNST.err='Nichts gefunden. Prüfe das Startdatum und ob der Schlüssel Leserechte hat.'}
   catch(e){BNST.err=e&&e.stopped?'Abgebrochen.':String(e&&e.message||e)}
-  try{BNST.wl&&BNST.wl.release()}catch(e){}BNST.busy=false;if(BNST.err)IM=null;else try{BNS(Object.assign(BNK(),{last:Date.now()}));ntAdd({id:'bn'+Date.now(),k:'bn',bm:'import',text:'Binance: '+IM.tx.length+' Buchungen warten auf deine Prüfung',v:'buchen'});ntSave()}catch(e){}render()}
+  try{BNST.wl&&BNST.wl.release()}catch(e){}BNST.busy=false;if(BNST.err)IM=null;else try{BNS(Object.assign(BNK(),{last:Date.now()}));{const nn=IM.tx.filter(x=>!S.tx.some(y=>sameTx(y,x))).length;if(nn>0){ntAdd({id:'bn'+Date.now(),k:'bn',bm:'import',text:'Binance: '+nn+' neue Buchungen warten auf deine Prüfung',v:'buchen'});ntSave()}else{IM=null;toast('Binance: nichts Neues, alles ist schon gebucht. Bestandscheck ist aktuell.')}}}catch(e){}render()}
 /* ---------- Regelmäßige Buchungen ---------- */
 const IVS={d:'täglich',w:'wöchentlich',w2:'alle 2 Wochen',m:'monatlich',q:'vierteljährlich',y:'jährlich'};
 function addIv(iso,iv,d0){const D=new Date(iso+'Z');
@@ -1523,6 +1528,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='ekSave'){S.cfg.ek=($('#ek')||{}).value||'';save();toast('Gespeichert')}
   else if(a==='cgq')cgFind(b.dataset.c)
   else if(a==='kcg'){KURS=null;cgFind(b.dataset.c)}
+  else if(a==='imMore'){IML+=60;render()}
   else if(a==='cgDet')cgDet(b.dataset.id)
   else if(a==='cgDel'){const c=CGP.c;if(S.cfg.cn){delete S.cfg.cn[c]}save();render();toast('Zuordnung entfernt')}
   else if(a==='cgSet')cgPick(CGP.c,b.dataset.id,b.dataset.n,b.dataset.t)

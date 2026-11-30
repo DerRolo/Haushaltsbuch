@@ -319,3 +319,6 @@ API-Beschriftungen nennen die jeweilige Börse. Die Abfrage selbst ist bisher nu
 
 ## 4.52
 Wallets ohne Bestand (unter 1 €, mit Buchungen, ohne offene Auffälligkeiten) stehen unter Aktiv und Archiviert in einem aufklappbaren Bereich. Bestandscheck: nach einem Binance-API-Abruf wird der Börsen-Stand gemerkt (`cfg.bnStand`) und im aufgeklappten Wallet pro Coin und für Euro mit ! gegen den App-Bestand geprüft.
+
+## 4.53
+Binance-Vorschau listet die einzelnen neuen Buchungen. Die Glocke zählt nur wirklich neue Buchungen; ohne Neues keine Meldung.

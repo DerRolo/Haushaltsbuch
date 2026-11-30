@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.53 (30.11.2026)
+
+**Neu**
+- Binance-Vorschau zeigt jetzt die einzelnen neuen Buchungen (neueste zuerst, mit Quelle, Betrag, Gebühr, Wert-Hinweis und „vor Stichtag“)
+
+**Behoben**
+- Glocke zählt nur wirklich neue Buchungen (nicht mehr alle abgerufenen); gibt es nichts Neues, kommt keine Meldung
+
 ## 4.52 (30.11.2026)
 
 **Neu**

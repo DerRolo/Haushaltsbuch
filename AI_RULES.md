@@ -239,3 +239,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Texte zur API-Anbindung nie fest auf „Binance“ schreiben, sondern den Namen des Wallets/der Börse verwenden. Ist die Anbindung für eine Börse nicht eingebaut, ehrlich darauf hinweisen.
 
 - Bestandscheck: `cfg.bnStand[walletId]={t,real}` wird bei jedem API-Abruf gesetzt; Abweichungen immer mit beiden Zahlen (Börse/App) zeigen, nie automatisch korrigieren.
+
+- Jede Meldung „X warten auf Prüfung“ muss zu einer sichtbaren Liste dieser X Einträge führen. Zähler nur über wirklich neue/offene Einträge bilden.
