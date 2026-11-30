@@ -211,13 +211,32 @@ jobs:
           XML
           grep -n "fileprovider\|REQUEST_INSTALL" "$MF" || true
 
+      - name: Maven-Spiegel einrichten (gegen Fehler 429 "Too Many Requests" bei Maven Central)
+        run: |
+          mkdir -p ~/.gradle/init.d
+          cat > ~/.gradle/init.d/mirror.gradle <<'GRADLE'
+          def mirror = 'https://maven-central.storage-download.googleapis.com/maven2/'
+          settingsEvaluated { settings ->
+            settings.pluginManagement.repositories { maven { url mirror } }
+          }
+          allprojects {
+            buildscript { repositories { maven { url mirror } } }
+            repositories { maven { url mirror } }
+          }
+          GRADLE
+          cat ~/.gradle/init.d/mirror.gradle
+
       - name: APK bauen (mit Updater)
         id: build1
         continue-on-error: true
         working-directory: android
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --no-daemon
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon && exit 0
+            echo "Versuch $i fehlgeschlagen, neuer Versuch in 45 s"; sleep 45
+          done
+          exit 1
 
       - name: Falls der Updater nicht baut, ohne ihn bauen (Schutznetz)
         if: steps.build1.outcome == 'failure'
@@ -227,7 +246,11 @@ jobs:
           MAIN=$(find app/src/main/java -name MainActivity.java | head -1)
           mv "$MAIN.orig" "$MAIN"
           rm -f "$(dirname "$MAIN")/UpdaterPlugin.java"
-          ./gradlew assembleDebug --no-daemon
+          for i in 1 2 3; do
+            ./gradlew assembleDebug --no-daemon && exit 0
+            echo "Versuch $i fehlgeschlagen, neuer Versuch in 45 s"; sleep 45
+          done
+          exit 1
 
       - name: APK mit dem festen Schlüssel signieren
         run: |
