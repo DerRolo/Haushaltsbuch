@@ -61,3 +61,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 
 - ✅ 4.58: Sync-Anzeige und API-Tag je Börse, Bestand-≠-Börse bleibt sichtbar.
 - Offen (Nutzerwunsch): Abgleich-Assistent je Wallet in festen Schritten (Sync → Gegenbuchungen/Doppelte → Tiefenprüfung → erst zuletzt Bestand angleichen); API-Abruf aus dem Import-Bereich ins Wallet verlegen; mehrere Börsen-Vorschauen gleichzeitig.
+
+- ✅ 4.59: Abgleich-Assistent, Stichtag über allem.
+- Offen: Alte Datenbank/Excel neu einlesen (Lager wie Binance Stake, Atomic Stake, Travala Stake), Stichtag mit „Bestand festschreiben“, Assistent: Bestand direkt im Assistenten angleichen.

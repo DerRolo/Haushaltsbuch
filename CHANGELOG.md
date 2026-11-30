@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.59 (01.12.2026)
+
+**Neu**
+- Abgleich-Assistent (Wallets → „Assistent“): geht ein Wallet in fester Reihenfolge durch: Stichtag, neue Daten holen, Neues prüfen, Doppelte, Staking/Lager, Lücken. Der Bestandsabgleich ist gesperrt, bis davor nichts mehr offen ist. Gebucht wird nur nach deinem Tippen
+
+**Verbessert**
+- Der Stichtag steht jetzt über allem: Alles davor wird bei Auffälligkeiten, Doppelten, Rückkehr-Vorschlägen, Tiefenprüfung, automatischer Paarung, Sync-Vorschlägen und Lücken ignoriert (Buchungen bleiben für die Steuer erhalten)
+- Beim Stichtag-Feld erklärt ein ⓘ die Wirkung
+
 ## 4.58 (01.12.2026)
 
 **Verbessert**

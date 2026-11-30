@@ -251,3 +251,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Automatisches Paaren (`pairCross`) nur bei eindeutigem Partner und mindestens einer Sync-Seite; manuell+manuell oder Zugang mit Anschaffungskosten nie automatisch. Alles Mehrdeutige bleibt in den Auffälligkeiten.
 
 - Anzeigen zum laufenden Abruf nie global (`BNST.busy`) verwenden, immer zusätzlich `BNST.ex===EXN(w)` prüfen.
+
+- **Stichtag steht über allem:** Jede neue Prüfung, Meldung, Vorschlag oder automatische Änderung muss `afterCut(wallet, datum)` beachten. Buchungen vor dem Stichtag bleiben für die Steuer, werden aber nie mehr angefasst.
+- Neue Sheets: Zustand darf nie ein leerer String sein (zählt nicht in `shOpen`), Liste = `'*'`.

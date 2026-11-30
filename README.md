@@ -338,3 +338,7 @@ Automatisches Verbinden läuft jetzt auch beim Start und nach jeder Änderung (`
 
 ## 4.58
 `BNST.ex` merkt sich die Börse des laufenden Abrufs; Anzeigen (`synSt`, API-Tag, `bnDif`) prüfen `IM.ex`/`BNST.ex` gegen `EXN(w)`. Je Börse speichert `BNSx` ein Feld `fail` (letzter Fehler) für die Tag-Farbe. Es gibt weiterhin genau eine Vorschau (`IM`) und einen Abruf (`BNST`) zugleich.
+
+## 4.59
+**Abgleich-Assistent** (`ASH`, `asAll`, `asHtml`): Sheet mit Wallet-Liste und je Wallet sechs Schritte; Zähler aus `PR`, Vorschau `IM`, `dupPairs`, `retList`, `deepList`, `gapScan`, `bnStand`. Schritt „Bestand“ gesperrt, solange Schritte davor offen sind. Sheet-System: `ASH='*'` Liste, sonst Wallet-ID (in `shOpen`/`shCloseTop`).
+**Stichtag (`w.cut`)** gilt in `prClean`, `dupPairs`, `retList`, `deepList`, `pairCross`, Lücken und Import. Test: `tcut.js`.
