@@ -86,29 +86,29 @@ function create(o){
     return R}
   return{run,call,sync}}
 /* Rohdaten → Buchungsentwürfe (ohne EUR-Werte, est:2 = noch zu bewerten) */
-function toDrafts(R,agg){
+function toDrafts(R,agg,opt){opt=opt||{};const P=opt.p||'bn',N=opt.n||'Binance';
   const tx=[],st={skipped:0,fiatSkip:0};
   const hxOk=h=>h&&!/^off-?chain/i.test(h)&&!/internal/i.test(h);
-  for(const x of R.deposits){const h=hxOk(x.txId)?String(x.txId):'';tx.push({t:'transfer',d:iso(x.insertTime||x.completeTime),a:x.coin,as:+x.amount,b:x.coin,bs:+x.amount,eur:0,w:'',w2:'$W',url:h,src:'bnd:'+(x.id||x.txId),note:'Binance Einzahlung'+(x.network?' ('+x.network+')':'')})}
+  for(const x of R.deposits){const h=hxOk(x.txId)?String(x.txId):'';tx.push({t:'transfer',d:iso(x.insertTime||x.completeTime),a:x.coin,as:+x.amount,b:x.coin,bs:+x.amount,eur:0,w:'',w2:'$W',url:h,src:P+'d:'+(x.id||x.txId),note:N+' Einzahlung'+(x.network?' ('+x.network+')':'')})}
   for(const x of R.withdrawals){const fee=+x.transactionFee||0,net=Math.max(0,+x.amount-fee),h=hxOk(x.txId)?String(x.txId):'';
-    const t={t:'transfer',d:String(x.completeTime||x.applyTime).replace(' ','T').slice(0,19),a:x.coin,as:net,b:x.coin,bs:net,eur:0,w:'$W',w2:'',url:h,src:'bnw:'+(x.id||x.txId),note:'Binance Auszahlung'+(x.network?' ('+x.network+')':'')};
+    const t={t:'transfer',d:String(x.completeTime||x.applyTime).replace(' ','T').slice(0,19),a:x.coin,as:net,b:x.coin,bs:net,eur:0,w:'$W',w2:'',url:h,src:P+'w:'+(x.id||x.txId),note:N+' Auszahlung'+(x.network?' ('+x.network+')':'')};
     if(fee>0){t.fc=x.coin;t.fs=fee;t.fe=0;t.fest=2}tx.push(t)}
   for(const x of R.fiat){if(String(x.fiatCurrency||x.currency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}if(!/success|complet/i.test(x.status||''))continue;
-    const am=+(x.amount||x.indicatedAmount);if(!(am>0))continue;tx.push({t:x.ty?'aus':'ein',d:iso(x.updateTime||x.createTime),a:'€',as:am,eur:am,src:'bnf:'+x.orderNo,note:'Binance Euro '+(x.ty?'Auszahlung':'Einzahlung')+(x.method?' ('+x.method+')':'')})}
+    const am=+(x.amount||x.indicatedAmount);if(!(am>0))continue;tx.push({t:x.ty?'aus':'ein',d:iso(x.updateTime||x.createTime),a:'€',as:am,eur:am,src:P+'f:'+x.orderNo,note:N+' Euro '+(x.ty?'Auszahlung':'Einzahlung')+(x.method?' ('+x.method+')':'')})}
   for(const x of R.pay){if(!/success|complet/i.test(x.status||''))continue;if(String(x.fiatCurrency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}
     const src=+x.sourceAmount,fee=+x.totalFee||0,ob=+x.obtainAmount;if(!(src>0&&ob>0))continue;
-    const t={d:iso(x.updateTime||x.createTime),src:'bnp:'+x.orderNo,note:'Binance '+(x.ty?'Verkauf':'Kauf')+' per Karte/Bank'};
+    const t={d:iso(x.updateTime||x.createTime),src:P+'p:'+x.orderNo,note:N+' '+(x.ty?'Verkauf':'Kauf')+' per Karte/Bank'};
     if(!x.ty)Object.assign(t,{t:'kauf',a:'€',as:Math.max(0,src-fee),b:x.cryptoCurrency,bs:ob,eur:Math.max(0,src-fee)});
     else Object.assign(t,{t:'verkauf',a:x.cryptoCurrency,as:src,b:'€',bs:ob,eur:ob});
     if(fee>0){t.fc='EUR';t.fs=fee;t.fe=fee}tx.push(t)}
   for(const x of R.convert){if(!/success/i.test(x.orderStatus||''))continue;const a=x.fromAsset,b=x.toAsset,as=+x.fromAmount,bs=+x.toAmount;if(!(as>0&&bs>0))continue;
-    const t={t:'tausch',d:iso(x.createTime),a,as,b,bs,eur:0,est:2,src:'bnc:'+x.orderId,note:'Binance Convert'};
+    const t={t:'tausch',d:iso(x.createTime),a,as,b,bs,eur:0,est:2,src:P+'c:'+x.orderId,note:N+' Convert'};
     if(a==='EUR'){t.t='kauf';t.a='€';t.eur=as;t.est=0}else if(b==='EUR'){t.t='verkauf';t.b='€';t.eur=bs;t.est=0}tx.push(t)}
-  for(const x of R.dust){const as=+x.amount,bs=+x.transferedAmount;if(!(as>0&&bs>0))continue;tx.push({t:'tausch',d:iso(x.operateTime||x.op),a:x.fromAsset,as,b:'BNB',bs,eur:0,est:2,src:'bnx:'+x.transId+':'+x.fromAsset,note:'Binance Kleinstbeträge → BNB'})}
+  for(const x of R.dust){const as=+x.amount,bs=+x.transferedAmount;if(!(as>0&&bs>0))continue;tx.push({t:'tausch',d:iso(x.operateTime||x.op),a:x.fromAsset,as,b:'BNB',bs,eur:0,est:2,src:P+'x:'+x.transId+':'+x.fromAsset,note:N+' Kleinstbeträge → BNB'})}
   /* Rewards: gleiche Zahlung aus zwei Quellen nur einmal */
   const seen=new Set();for(const x of R.rewards.slice().sort((a,b)=>a.k==='dv'?-1:1)){if(!(x.q>0))continue;const sg=x.c+'|'+x.q+'|'+iso(x.t).slice(0,10);if(seen.has(sg)){st.skipped++;continue}seen.add(sg);
-    tx.push({t:'reward',d:iso(x.t),b:x.c,bs:x.q,eur:0,est:2,src:'bnr:'+x.k+':'+x.id,note:'Binance '+(x.info||'Reward')})}
-  const g=agg(R.fills);g.tx.forEach(t=>tx.push(t));
+    tx.push({t:'reward',d:iso(x.t),b:x.c,bs:x.q,eur:0,est:2,src:P+'r:'+x.k+':'+x.id,note:N+' '+(x.info||'Reward')})}
+  const g=agg(R.fills,P,N);g.tx.forEach(t=>tx.push(t));
   tx.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
   return{tx,st,agg:g.st}}
 const API={create,toDrafts,hosts:HOSTS};

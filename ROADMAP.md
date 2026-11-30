@@ -55,3 +55,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 
 - ✅ 4.56: Auto-Verbinden nach jeder Änderung.
 - Offen (vom Nutzer gewünscht): rückwirkende Gegenseiten-Paarung zwischen verschiedenen Wallets/Börsen nach neuem Sync; Tiefenprüfung mit Verlauf-Nachverfolgung und Lager-Einschätzung (gleiche Börse → gleiche Börse); API-Adapter KuCoin und Gate.io (nur Lesen, HMAC-Signatur, Proxy-Hostliste erweitern).
+
+- ✅ 4.57: KuCoin/Gate.io-Adapter (ungeprüft gegen echte Server), Gegenseiten-Paarung über Wallets, Tiefenprüfung in Auffälligkeiten.
+- Offen: Prüfung der KuCoin/Gate-Annahmen mit echten Konten, Earn/Staking dieser Börsen, Fingerabdruck-Entsperrung, echter Hintergrund-Sync, Stichtag-Hilfe, CSV-Import für KuCoin/Gate.

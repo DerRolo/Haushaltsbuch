@@ -246,3 +246,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - In `'use strict'`-Code keine nicht deklarierten Variablen zuweisen (war Fehler bei „ausblenden“).
 
 - Eindeutiges (gleicher Hash, exakt gleiche Menge/Tag/Gegenseite) wird automatisch verbunden; nur Mehrdeutiges kommt in die Auffälligkeiten. Verbinden läuft nach jedem `save()` (entprellt). Sync-Daten gewinnen, Zuordnung der Buchung bleibt.
+
+- Mehrere Börsen per API: immer über `EXI`/`EXC`/`exSet` gehen, nie „Binance“ fest schreiben. Quellen-Präfix (`bn`,`kc`,`gt`) steht in `src`; Prüfungen mit `apiSrc(src)` und `apiN(name)`. Neue Börse = Eintrag in `EXI`, Adapter mit derselben Rohstruktur, Worker-Pfad.
+- Automatisches Paaren (`pairCross`) nur bei eindeutigem Partner und mindestens einer Sync-Seite; manuell+manuell oder Zugang mit Anschaffungskosten nie automatisch. Alles Mehrdeutige bleibt in den Auffälligkeiten.

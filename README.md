@@ -328,3 +328,10 @@ Coin-Aktionen überall: „Als Spam markieren“ und im Wallet der Knopf „⋯ 
 
 ## 4.56
 Automatisches Verbinden läuft jetzt auch beim Start und nach jeder Änderung (`alkSoon` in `save()`). Gleicher Hash = dieselbe Transaktion, mehrere Teile (Tausch) werden über `hxs` verbunden.
+
+## 4.57
+**KuCoin und Gate.io (API, nur Lesen).** `kg.js` (`KCAPI`, `GTAPI`) liefert dieselbe Rohstruktur wie `bn.js` und nutzt `BNAPI.toDrafts(R,agg,{p,n})`. Börsen-Tabelle `EXI` (Name, Quellen-Präfix bn/kc/gt, Speicher `kb-bn/kb-kc/kb-gt`, Modul); die aktive Börse steht in `EXC` und wird über `exSet(walletId)` gesetzt. KuCoin braucht Passphrase. Schlüssel-Sicherung `backup/k-key.json` jetzt `{v:2,ex:{bn,kc,gt}}` (alter Binance-Stand wird gelesen). Der Worker `tools/binance-proxy.js` (v2) leitet `/kc/` und `/gt/` weiter und muss neu bereitgestellt werden. Annahmen, nicht gegen echte Server geprüft: KuCoin-Auszahlung ohne Gebühr im Betrag, Gate mit Gebühr; Gate-Trades in 30-Tage-Fenstern; KuCoin-Fills nur ein Jahr; kein Earn/Staking.
+
+**Gegenbuchungen über Wallets (`pairCross`)**: `verlust` bei A + `bestand` bei B → ein `transfer`. Bedingungen: ein Wallet verschieden, gleicher Coin, Menge B ≤ A und ≤ 2 % weniger (Rest = Gebühr), gleicher Hash oder höchstens 24 h Abstand, mindestens eine Seite aus Sync (`hx`, API-Quelle oder Tag Sync), Zugang ohne Anschaffungskosten, und auf beiden Seiten genau ein Partner. Läuft in `autoLinkRun` (nach jedem `save()`), also auch rückwirkend. Rückgängig über den Toast.
+
+**Tiefenprüfung** (Transfer im selben Wallet) zählt in `NAUFF()` mit.

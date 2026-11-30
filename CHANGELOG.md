@@ -2,6 +2,21 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.57 (01.12.2026)
+
+**Neu**
+- KuCoin und Gate.io per API (nur Lesen): Ein- und Auszahlungen, Trades, Bestand. KuCoin braucht zusätzlich die Passphrase. Die Vorschau läuft wie bei Binance, gebucht wird erst nach deiner Bestätigung
+- Gegenbuchungen über Wallets hinweg: Abgang bei A und Zugang bei B (gleicher Coin, gleiche Menge, nur ein möglicher Partner) werden automatisch zu einem Transfer, auch rückwirkend nach jedem Sync. Sync-Daten gewinnen, Rückgängig ist möglich
+- Tiefenprüfung zählt jetzt in den Auffälligkeiten mit (Transfers im selben Wallet: Staking, Reward, Airdrop)
+
+**Verbessert**
+- Schlüssel-Sicherung gilt für alle Börsen (je Börse ein eigenes Paket, altes Binance-Backup bleibt lesbar)
+- Alle Texte zur API-Anbindung nennen den echten Namen der Börse
+- Cloudflare-Worker v2: leitet auch KuCoin und Gate.io weiter (neu bereitstellen)
+
+**Behoben**
+- Auffälligkeiten-Zähler und Liste stimmen jetzt überein
+
 ## 4.56 (01.12.2026)
 
 **Neu**

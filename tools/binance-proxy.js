@@ -1,28 +1,37 @@
-// Eigener Mini-Proxy für den Binance-Abruf im Web/iOS (Cloudflare Worker, kostenlos).
-// Er leitet nur lesende Binance-Anfragen weiter und speichert nichts.
-// Das Secret verlässt dein Gerät nie: signiert wird in der App.
-// Binance (CloudFront) blockt manche Hosts für Cloudflare-Adressen: daher User-Agent
-// und mehrere Hosts nacheinander (api-gcp.binance.com liegt nicht hinter CloudFront).
-const HOSTS = ['api-gcp.binance.com', 'api.binance.com', 'api1.binance.com', 'api2.binance.com', 'api3.binance.com', 'api4.binance.com'];
+// Eigener Mini-Proxy für den Börsen-Abruf im Web/iOS (Cloudflare Worker, kostenlos).
+// Er leitet nur lesende (GET) Anfragen weiter und speichert nichts. Das Secret verlässt dein Gerät nie:
+// signiert wird in der App. Version 2: Binance (/api, /sapi), KuCoin (/kc/...), Gate.io (/gt/...).
+const BINANCE = ['api-gcp.binance.com', 'api.binance.com', 'api1.binance.com', 'api2.binance.com', 'api3.binance.com', 'api4.binance.com'];
+const OTHER = { '/kc/': 'api.kucoin.com', '/gt/': 'api.gateio.ws' };
+const PASS = ['X-MBX-APIKEY', 'KC-API-KEY', 'KC-API-SIGN', 'KC-API-TIMESTAMP', 'KC-API-PASSPHRASE', 'KC-API-KEY-VERSION', 'KEY', 'Timestamp', 'SIGN'];
 export default {
   async fetch(req) {
     const cors = {
       'Access-Control-Allow-Origin': '*',
-      'Access-Control-Allow-Headers': 'X-MBX-APIKEY',
+      'Access-Control-Allow-Headers': PASS.join(','),
       'Access-Control-Allow-Methods': 'GET,OPTIONS',
       'Access-Control-Expose-Headers': 'x-mbx-used-weight-1m,retry-after,x-proxy-host'
     };
     if (req.method === 'OPTIONS') return new Response(null, { headers: cors });
     const u = new URL(req.url);
-    if (req.method !== 'GET' || !/^\/(api|sapi)\//.test(u.pathname))
-      return new Response('nicht erlaubt', { status: 403, headers: cors });
-    const hd = {
-      'X-MBX-APIKEY': req.headers.get('X-MBX-APIKEY') || '',
-      'User-Agent': 'Mozilla/5.0 (compatible; Krypto-Buch)',
-      'Accept': 'application/json'
-    };
-    let last = null, notes = [];
-    for (const host of HOSTS) {
+    if (req.method !== 'GET') return new Response('nicht erlaubt', { status: 403, headers: cors });
+    const hd = { 'User-Agent': 'Mozilla/5.0 (compatible; Krypto-Buch)', 'Accept': 'application/json' };
+    for (const k of PASS) { const v = req.headers.get(k); if (v) hd[k] = v; }
+    const pre = Object.keys(OTHER).find(p => u.pathname.startsWith(p));
+    if (pre) {
+      const path = u.pathname.slice(pre.length - 1);
+      if (!/^\/api\//.test(path)) return new Response('nicht erlaubt', { status: 403, headers: cors });
+      try {
+        const r = await fetch('https://' + OTHER[pre] + path + u.search, { headers: hd });
+        const h = new Headers(r.headers);
+        for (const k in cors) h.set(k, cors[k]);
+        h.set('x-proxy-host', OTHER[pre]);
+        return new Response(r.body, { status: r.status, headers: h });
+      } catch (e) { return new Response('Börse nicht erreichbar', { status: 502, headers: cors }); }
+    }
+    if (!/^\/(api|sapi)\//.test(u.pathname)) return new Response('nicht erlaubt', { status: 403, headers: cors });
+    let notes = [];
+    for (const host of BINANCE) {
       try {
         const r = await fetch('https://' + host + u.pathname + u.search, { headers: hd });
         const json = (r.headers.get('content-type') || '').includes('json');
