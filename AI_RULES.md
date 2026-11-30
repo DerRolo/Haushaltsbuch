@@ -235,3 +235,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - „Kurs fehlt“ ist überall antippbar und öffnet die Coin-Zuordnung (`cgq`); Zuordnung liegt in `cfg.cn` (Repo-Sync), Kurse beim Start nachladen (`cgPrices`).
 
 - Coin-Zuordnung (`cfg.cn[SYM]={id,n,img}`) muss immer sichtbar und änderbar/entfernbar sein; bei Auswahl Icon und Prüf-Infos zeigen.
+
+- Texte zur API-Anbindung nie fest auf „Binance“ schreiben, sondern den Namen des Wallets/der Börse verwenden. Ist die Anbindung für eine Börse nicht eingebaut, ehrlich darauf hinweisen.

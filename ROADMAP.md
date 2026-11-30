@@ -42,3 +42,5 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - ✅ 4.49: einheitliches Fenster-Verhalten (Balken + Zurück-Taste), Kurse/Coin-Zuordnung in Wallets. Haushaltsbuch nutzt eigene Modal-Logik (bereits mit Zurück-Taste).
 
 - ✅ 4.50: Coin-Zuordnung mit Icons und Prüf-Vorschau.
+
+- ✅ 4.51: dynamische API-Beschriftung. Offen: Adapter für weitere Börsen; Wallets als Gruppe/Collection zusammenfassen (Idee: nur Anzeige-Gruppe, rückgängig machbar).

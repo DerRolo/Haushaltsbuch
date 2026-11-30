@@ -1,5 +1,12 @@
 [
 {
+"v": "4.51",
+"d": "30.11.2026",
+"besser": [
+"API-Anbindung: Beschriftungen nennen die jeweilige Börse („Kraken per API abrufen“ statt immer Binance); jede Börse hat das API-Kürzel; Hinweis, dass die Abfrage bisher nur für Binance eingebaut ist"
+]
+},
+{
 "v": "4.50",
 "d": "30.11.2026",
 "neu": [

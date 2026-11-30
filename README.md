@@ -313,3 +313,6 @@ Fenster mit Einklapp-Balken und sauberer Zurück-Taste, Glocke mit „Alle entfe
 
 ## 4.50
 Coin-Suche mit Icons, „Infos zu diesem Coin prüfen“ (Icon, Name, Rang, Kurs, 7-Tage-Verlauf, Vertragsadresse) und sichtbarer, änderbarer Zuordnung (Entfernen möglich).
+
+## 4.51
+API-Beschriftungen nennen die jeweilige Börse. Die Abfrage selbst ist bisher nur für Binance eingebaut; bei anderen Börsen weist die App darauf hin.

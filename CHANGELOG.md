@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.51 (30.11.2026)
+
+**Verbessert**
+- API-Anbindung: Beschriftungen nennen die jeweilige Börse („Kraken per API abrufen“ statt immer Binance); jede Börse hat das API-Kürzel; Hinweis, dass die Abfrage bisher nur für Binance eingebaut ist
+
 ## 4.50 (30.11.2026)
 
 **Neu**
