@@ -316,3 +316,6 @@ Coin-Suche mit Icons, „Infos zu diesem Coin prüfen“ (Icon, Name, Rang, Kurs
 
 ## 4.51
 API-Beschriftungen nennen die jeweilige Börse. Die Abfrage selbst ist bisher nur für Binance eingebaut; bei anderen Börsen weist die App darauf hin.
+
+## 4.52
+Wallets ohne Bestand (unter 1 €, mit Buchungen, ohne offene Auffälligkeiten) stehen unter Aktiv und Archiviert in einem aufklappbaren Bereich. Bestandscheck: nach einem Binance-API-Abruf wird der Börsen-Stand gemerkt (`cfg.bnStand`) und im aufgeklappten Wallet pro Coin und für Euro mit ! gegen den App-Bestand geprüft.

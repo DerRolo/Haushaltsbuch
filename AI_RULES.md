@@ -237,3 +237,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Coin-Zuordnung (`cfg.cn[SYM]={id,n,img}`) muss immer sichtbar und änderbar/entfernbar sein; bei Auswahl Icon und Prüf-Infos zeigen.
 
 - Texte zur API-Anbindung nie fest auf „Binance“ schreiben, sondern den Namen des Wallets/der Börse verwenden. Ist die Anbindung für eine Börse nicht eingebaut, ehrlich darauf hinweisen.
+
+- Bestandscheck: `cfg.bnStand[walletId]={t,real}` wird bei jedem API-Abruf gesetzt; Abweichungen immer mit beiden Zahlen (Börse/App) zeigen, nie automatisch korrigieren.

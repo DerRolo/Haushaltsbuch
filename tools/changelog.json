@@ -1,5 +1,13 @@
 [
 {
+"v": "4.52",
+"d": "30.11.2026",
+"neu": [
+"Wallets: unter „Aktiv“ und „Archiviert“ stehen Wallets ohne Bestand oder mit unter 1 € in einem eigenen aufklappbaren Bereich (Wallets mit offenen Auffälligkeiten bleiben oben)",
+"Bestandscheck: nach einem Binance-API-Abruf merkt sich die App den Börsen-Stand und markiert im aufgeklappten Wallet jeden Coin und das Euro-Guthaben mit !, wenn dein Bestand abweicht (mit beiden Zahlen und „Abgleichen“)"
+]
+},
+{
 "v": "4.51",
 "d": "30.11.2026",
 "besser": [

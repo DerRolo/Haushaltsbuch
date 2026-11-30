@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.52 (30.11.2026)
+
+**Neu**
+- Wallets: unter „Aktiv“ und „Archiviert“ stehen Wallets ohne Bestand oder mit unter 1 € in einem eigenen aufklappbaren Bereich (Wallets mit offenen Auffälligkeiten bleiben oben)
+- Bestandscheck: nach einem Binance-API-Abruf merkt sich die App den Börsen-Stand und markiert im aufgeklappten Wallet jeden Coin und das Euro-Guthaben mit !, wenn dein Bestand abweicht (mit beiden Zahlen und „Abgleichen“)
+
 ## 4.51 (30.11.2026)
 
 **Verbessert**
