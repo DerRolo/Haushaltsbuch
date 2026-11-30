@@ -270,3 +270,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.35 Update-Knopf
 - Grüner Pfeil neben der Glocke, nur sichtbar wenn ein Update bereitsteht (Web: lädt neu; APK: lädt und installiert). Beide Apps tragen immer dieselbe Versionsnummer.
+
+## 4.36 API-Tag am Binance-Wallet
+- Am Binance-Wallet sitzt ein antippbarer „API“-Tag (grün = verbunden, grau = nicht eingerichtet). Er öffnet Einrichten/Wiederherstellen/Abrufen. Die API-Karte oben in Wallets entfällt.

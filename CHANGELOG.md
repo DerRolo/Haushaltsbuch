@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.36 (30.11.2026)
+
+**Neu**
+- „API“ am Binance-Wallet antippen: Schlüssel einrichten, wiederherstellen (auch im Web) oder abrufen
+
+**Verbessert**
+- Große Binance-Karte oben in Wallets entfernt; Lade-Status bleibt in Leiste, Glocke und Sync-Symbol
+
 ## 4.35 (30.11.2026)
 
 **Neu**

@@ -1,5 +1,15 @@
 [
 {
+"v": "4.36",
+"d": "30.11.2026",
+"neu": [
+"„API“ am Binance-Wallet antippen: Schlüssel einrichten, wiederherstellen (auch im Web) oder abrufen"
+],
+"besser": [
+"Große Binance-Karte oben in Wallets entfernt; Lade-Status bleibt in Leiste, Glocke und Sync-Symbol"
+]
+},
+{
 "v": "4.35",
 "d": "30.11.2026",
 "neu": [
