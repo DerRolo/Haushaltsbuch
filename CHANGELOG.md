@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.44 (30.11.2026)
+
+**Neu**
+- Wallet-Art „Lager“ (Staking/Sperre): Zwischenstation, wird nicht abgefragt, Coins bleiben deine
+- Buchen → „Staking“: Von/Nach mit Lager-Auswahl und „＋ Neues Lager anlegen“
+- Auffälligkeiten: „Mögliche Staking-Rückkehr“ macht aus einem Ausgleich-Zugang einen Rücktransfer aus dem Lager plus Reward (altes Kaufdatum bleibt)
+
+**Verbessert**
+- Typ „Reward“ heißt jetzt „Reward (Staking-Ertrag, Bonus)“
+
 ## 4.43 (30.11.2026)
 
 **Neu**

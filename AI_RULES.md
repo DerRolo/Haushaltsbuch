@@ -222,3 +222,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Börsen-Schlüssel gehen nie unverschlüsselt nach GitHub, nur als Passwort-verschlüsselte Datei backup/k-key.json (Krypto) – nie ins Haushalts-Repo, nie in data/.
 - Versionsnummer: Bei jedem Update werden index.html UND krypto.html neu ausgeliefert (gleiche APP_VER), auch wenn sich nur eine Datei inhaltlich ändert.
 - Prüf-Listen (Doppelte, Abweichungen) zeigen immer genug Kontext zum Entscheiden (Quelle, Uhrzeit, Hash, Gebühr, Richtung) und gruppieren nach Wallet. Gelöscht wird nie automatisch.
+- Staking ist kein Verkauf/Abgang: Einlagern und Zurückholen sind Transfers von/zu einem Lager (Wallet-Art „Lager“); nur der Ertrag ist ein Reward. Ein Ausgleich-Zugang darf nicht das Kaufdatum neu setzen, wenn Coins aus einem Lager zurückkamen.

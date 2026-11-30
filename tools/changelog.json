@@ -1,5 +1,17 @@
 [
 {
+"v": "4.44",
+"d": "30.11.2026",
+"neu": [
+"Wallet-Art „Lager“ (Staking/Sperre): Zwischenstation, wird nicht abgefragt, Coins bleiben deine",
+"Buchen → „Staking“: Von/Nach mit Lager-Auswahl und „＋ Neues Lager anlegen“",
+"Auffälligkeiten: „Mögliche Staking-Rückkehr“ macht aus einem Ausgleich-Zugang einen Rücktransfer aus dem Lager plus Reward (altes Kaufdatum bleibt)"
+],
+"besser": [
+"Typ „Reward“ heißt jetzt „Reward (Staking-Ertrag, Bonus)“"
+]
+},
+{
 "v": "4.43",
 "d": "30.11.2026",
 "neu": [

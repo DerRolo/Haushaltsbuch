@@ -31,3 +31,4 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Feedback-Reiter (Fehler/Vorschlag als GitHub-Issue mit Version und Zeit): zurückgestellt. Kein Schreibschlüssel in der App, daher entweder vorausgefülltes Issue oder kleiner Zwischendienst.
 
 - Offen: Fingerabdruck zum Entsperren (braucht natives Biometrie-Plugin im APK); echter Hintergrund-Sync; Stichtag-Helfer.
+- Offen: Staking-Rückkehr auch direkt im Abweichungs-Dialog der Synchronisation vorschlagen (bisher nur für schon gebuchte Ausgleich-Zugänge).

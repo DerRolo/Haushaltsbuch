@@ -290,3 +290,8 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.43 Auffälligkeiten pro Wallet, Doppelte im Detail
 - Leiste „Alle | Wallet n“ in den Auffälligkeiten; „!“-Marke am Wallet; Doppelte Buchungen als zwei Karten (Quelle, Uhrzeit, Hash, Gebühr, Richtung) mit je „Diese löschen“ und „Passt so, beide behalten“.
+
+## 4.44 Lager (Staking) und Staking-Rückkehr
+- Wallet-Art „Lager“: Zwischenstation (Staking, Sperre). Nicht abfragbar, Coins zählen weiter zu deinem Bestand.
+- Buchen → Chip „Staking“: Transfer mit Lager-Auswahl (Von/Nach), „＋ Neues Lager anlegen“.
+- Auffälligkeiten → „Mögliche Staking-Rückkehr“: Ein Ausgleich-Zugang, zu dem vorher ein Transfer in ein Wallet/Lager ging, wird als Rücktransfer + Reward vorgeschlagen (Datum änderbar). Ignorieren über cfg.retIgn.
