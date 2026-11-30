@@ -1,5 +1,18 @@
 [
 {
+"v": "4.45",
+"d": "30.11.2026",
+"neu": [
+"Doppelte Buchungen: gleicher Hash = sicher doppelt (eigene Kennzeichnung)",
+"Staking-Rückkehr zeigt klar, was entfernt wird (alter Zugang) und was gebucht wird"
+],
+"besser": [
+"Verschiedene Hashes oder anderes Transfer-Ziel gelten nie als doppelt",
+"Binance-Vorschau wird in IndexedDB gespeichert (kein Speicherlimit, überlebt App-Neustart)",
+"Großer Knopf heißt jetzt „Sync“"
+]
+},
+{
 "v": "4.44",
 "d": "30.11.2026",
 "neu": [

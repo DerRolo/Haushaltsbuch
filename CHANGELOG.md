@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.45 (30.11.2026)
+
+**Neu**
+- Doppelte Buchungen: gleicher Hash = sicher doppelt (eigene Kennzeichnung)
+- Staking-Rückkehr zeigt klar, was entfernt wird (alter Zugang) und was gebucht wird
+
+**Verbessert**
+- Verschiedene Hashes oder anderes Transfer-Ziel gelten nie als doppelt
+- Binance-Vorschau wird in IndexedDB gespeichert (kein Speicherlimit, überlebt App-Neustart)
+- Großer Knopf heißt jetzt „Sync“
+
 ## 4.44 (30.11.2026)
 
 **Neu**

@@ -295,3 +295,9 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 - Wallet-Art „Lager“: Zwischenstation (Staking, Sperre). Nicht abfragbar, Coins zählen weiter zu deinem Bestand.
 - Buchen → Chip „Staking“: Transfer mit Lager-Auswahl (Von/Nach), „＋ Neues Lager anlegen“.
 - Auffälligkeiten → „Mögliche Staking-Rückkehr“: Ein Ausgleich-Zugang, zu dem vorher ein Transfer in ein Wallet/Lager ging, wird als Rücktransfer + Reward vorgeschlagen (Datum änderbar). Ignorieren über cfg.retIgn.
+
+## 4.45 Doppelte genauer, Rückkehr klarer, Vorschau haltbar
+- Doppelte: gleicher Hash (+ gleiche Art/Coin/Ziel) = „sicher doppelt“. Zwei verschiedene Hashes oder ein anderes Transfer-Ziel sind nie doppelt.
+- Staking-Rückkehr: Karte zeigt „Wird entfernt“ (alter Zugang) und „Wird gebucht“ (Transfer + Reward).
+- Binance-Vorschau liegt in IndexedDB (kein 5-MB-Limit wie localStorage) und überlebt App-Neustarts.
+- Großer Knopf heißt „Sync“.
