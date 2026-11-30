@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.60",
+  "d": "01.12.2026",
+  "fix": [
+   "Schlüssel-Sicherung für KuCoin und Gate.io: jede Börse hat jetzt eine eigene Datei im Krypto-Daten-Repo (Binance bleibt unverändert in backup/k-key.json). Fehlermeldungen von GitHub werden mit Text angezeigt (z. B. „HTTP 422: …“)"
+  ]
+ },
+ {
   "v": "4.59",
   "d": "01.12.2026",
   "neu": [

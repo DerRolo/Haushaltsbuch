@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.60 (01.12.2026)
+
+**Behoben**
+- Schlüssel-Sicherung für KuCoin und Gate.io: jede Börse hat jetzt eine eigene Datei im Krypto-Daten-Repo (Binance bleibt unverändert in backup/k-key.json). Fehlermeldungen von GitHub werden mit Text angezeigt (z. B. „HTTP 422: …“)
+
 ## 4.59 (01.12.2026)
 
 **Neu**

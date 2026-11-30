@@ -924,7 +924,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.59',APP_DATE='01.12.2026';
+const APP_VER='4.60',APP_DATE='01.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1034,11 +1034,10 @@ const bnKeyCard=has=>{if(!(db&&db.bk&&db.bk.keyPut))return'';return`<div class="
   <div class="field"><label for="kc-pw">Passwort</label><input id="kc-pw" type="password" autocomplete="new-password" placeholder="Passwort"></div>
   ${KCM?`<div class="small ${/^✓/.test(KCM)?'pos':'neg'}">${esc(KCM)}</div>`:''}
   <div class="btns">${has?'<button class="btn sm pri" data-act="kcUp">🔒 Verschlüsselt sichern</button>':''}<button class="btn sm edt" data-act="kcDn">Wiederherstellen</button></div></div>`};
-const kcNorm=o=>!o?{v:2,ex:{}}:o.ex?o:{v:2,ex:{bn:o}};
 async function kcUp(){const c=BNK(),pw=gv0('kc-pw');if(pw.length<6){KCM='Passwort mindestens 6 Zeichen.';return render()}if(!(c.k&&c.s)){KCM='Kein Schlüssel gespeichert.';return render()}KCM='Verschlüssele …';render();
-  try{const o=await kcEnc({k:c.k,s:c.s,pp:c.pp,d:c.d,x:c.x,parts:c.parts,deep:c.deep,nopx:c.nopx,px:c.px},pw),all=kcNorm(await db.bk.keyGet());all.ex[EXC]=o;await db.bk.keyPut(all);KCM='✓ Gesichert '+bnTs(Date.now())}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
+  try{const o=await kcEnc({k:c.k,s:c.s,pp:c.pp,d:c.d,x:c.x,parts:c.parts,deep:c.deep,nopx:c.nopx,px:c.px},pw);await db.bk.keyPut(EXC,o);KCM='✓ Gesichert '+bnTs(Date.now())}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
 async function kcDn(){const pw=gv0('kc-pw');if(!pw){KCM='Bitte Passwort eingeben.';return render()}KCM='Hole …';render();
-  try{const o=kcNorm(await db.bk.keyGet()).ex[EXC];if(!o){KCM='Keine Sicherung für '+EXI[EXC].n+' gefunden.';return render()}let c;try{c=await kcDec(o,pw)}catch(e){KCM='Passwort falsch.';return render()}BNS(Object.assign(BNK(),c));KCM='✓ Wiederhergestellt'}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
+  try{const o=await db.bk.keyGet(EXC);if(!o){KCM='Keine Sicherung für '+EXI[EXC].n+' gefunden.';return render()}let c;try{c=await kcDec(o,pw)}catch(e){KCM='Passwort falsch.';return render()}BNS(Object.assign(BNK(),c));KCM='✓ Wiederhergestellt'}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
 function bnTick(){const el=$('#bn-prog');if(el)el.textContent=BNST.prog;const b=$('#bnbt');if(b)b.textContent=EXI[EXC].n+': '+BNST.prog;const q=$('#bnst-p');if(q)q.textContent=BNST.prog}
 const bnStrip=()=>BNST.busy&&!(view==='buchen'&&BM==='import')?`<button type="button" class="bnbar" data-act="impOpen"><span class="spin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></span><span class="bt" id="bnbt">${esc(EXI[EXC].n)}: ${esc(BNST.prog)}</span></button>`:'';
 const bnTs=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'. '+p(d.getHours())+':'+p(d.getMinutes())};

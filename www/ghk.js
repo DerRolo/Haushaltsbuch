@@ -147,13 +147,13 @@ function ghMake(cfg,onStatus){
       const url=n=>API+'/contents/backup/'+P+'-'+n+'.json';
       async function rd(n){const r=await fetch(url(n)+REF,{headers:HR});if(r.status===404)return null;if(!r.ok)throw httpErr(r);return JSON.parse(await r.text())}
       async function wr(n,obj){const g=await fetch(url(n)+REF,{headers:H});let sha;if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw httpErr(g);
-        const res=await fetch(url(n),{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Sicherung '+P+'-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}))});if(!res.ok)throw httpErr(res)}
+        const res=await fetch(url(n),{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Sicherung '+P+'-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}))});if(!res.ok){let m='';try{m=(await res.json()).message||''}catch(e){}const e=httpErr(res);if(m)e.message+=': '+m.slice(0,160);throw e}}
       const list=async()=>(await rd('index'))||{slots:[]};
       return{list,
         async put(snap,count){const idx=await list();let n;if(idx.slots.length<5)n=idx.slots.length+1;else n=idx.slots.slice().sort((a,b)=>a.t<b.t?-1:1)[0].n;
           await wr(n,snap);const t=new Date().toISOString();idx.slots=idx.slots.filter(x=>x.n!==n).concat([{n,t,c:count||0}]);await wr('index',idx);return idx},
         get:n=>rd(n),
-        keyGet:()=>rd('key'),keyPut:o=>wr('key',o),prevGet:()=>rd('preview'),prevPut:o=>wr('preview',o)}})(),
+        keyGet:id=>rd(id&&id!=='bn'?'key-'+id:'key'),keyPut:(id,o)=>wr(id&&id!=='bn'?'key-'+id:'key',o),prevGet:()=>rd('preview'),prevPut:o=>wr('preview',o)}})(),
     sync,pending,
     startSync(){sync();setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('online',sync)}
   };

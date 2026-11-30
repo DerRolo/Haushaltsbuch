@@ -342,3 +342,6 @@ Automatisches Verbinden läuft jetzt auch beim Start und nach jeder Änderung (`
 ## 4.59
 **Abgleich-Assistent** (`ASH`, `asAll`, `asHtml`): Sheet mit Wallet-Liste und je Wallet sechs Schritte; Zähler aus `PR`, Vorschau `IM`, `dupPairs`, `retList`, `deepList`, `gapScan`, `bnStand`. Schritt „Bestand“ gesperrt, solange Schritte davor offen sind. Sheet-System: `ASH='*'` Liste, sonst Wallet-ID (in `shOpen`/`shCloseTop`).
 **Stichtag (`w.cut`)** gilt in `prClean`, `dupPairs`, `retList`, `deepList`, `pairCross`, Lücken und Import. Test: `tcut.js`.
+
+## 4.60
+Schlüssel-Sicherung je Börse: `db.bk.keyGet(id)`/`keyPut(id,o)` → `backup/k-key.json` (Binance, altes Format) und `backup/k-key-kc.json`, `k-key-gt.json`. Der Fehlertext von GitHub wird in `wr` an die Meldung gehängt.
