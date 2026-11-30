@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.49 (30.11.2026)
+
+**Neu**
+- Glocke: „Alle entfernen“; erledigte Auffälligkeits-Meldungen verschwinden automatisch
+- Kurs-Ansicht: Knopf „Coin zuordnen“ (Suche in der App) statt eines nutzlosen CoinGecko-Links
+- Wallets: Knopf „Kurse“ lädt alle Kurse; „Kurs fehlt“ antippen öffnet die Coin-Zuordnung (wird gemerkt)
+
+**Verbessert**
+- Alle Fenster (Glocke, ⋯-Menü, Kurs, Coin zuordnen, Info …): oben ein Einklapp-Balken, Zurück-Taste schließt nur das Fenster und springt nicht mehr in eine Ansicht dahinter
+
+**Behoben**
+- Zugeordnete Coins (CoinGecko) holen ihren aktuellen Kurs beim Start auch auf dem Handy, wenn er dort noch fehlt
+
 ## 4.48 (30.11.2026)
 
 **Neu**

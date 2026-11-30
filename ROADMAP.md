@@ -38,3 +38,5 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - ✅ 4.47: Rückkehr-Vorschlag nur bei plausiblem Reward; Doppelte-Prüfung ignoriert Staking-Paare; Merge beim Löschen.
 
 - 4.48: Spendenhinweis eingebaut, Link vom Nutzer einzutragen (`U.DON`). Verhalten in der APK auf dem Gerät prüfen.
+
+- ✅ 4.49: einheitliches Fenster-Verhalten (Balken + Zurück-Taste), Kurse/Coin-Zuordnung in Wallets. Haushaltsbuch nutzt eigene Modal-Logik (bereits mit Zurück-Taste).

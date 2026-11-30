@@ -307,3 +307,6 @@ Die Ergebnisse eines Binance-API-Abrufs (Vorschau vor dem Buchen) liegen zusätz
 
 ## Spenden (4.48)
 Unter der Versionsanzeige erscheint „☕ Projekt unterstützen“, führt zu ko-fi.com/derrolo. Der Link steht in `upd.js` bei `U.DON`; leer = Hinweis aus.
+
+## 4.49
+Fenster mit Einklapp-Balken und sauberer Zurück-Taste, Glocke mit „Alle entfernen“, Wallets-Knopf „Kurse“, „Kurs fehlt“ führt zur Coin-Zuordnung.

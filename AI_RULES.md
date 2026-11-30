@@ -229,3 +229,7 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - retList: Reward darf nicht größer sein als die gesendete Menge. dupPairs: Staking-/unterschiedliche Kategorien nie doppelt. dupDel übernimmt leere Felder (Hash/Notiz/Kategorie/Gebühr) in die behaltene Buchung.
 
 - Spendenlink nur in `upd.js` (`U.DON`), dezent, nie als Pflicht oder Popup. Private Kontaktdaten stehen nicht im Code; der Nutzer trägt den Link selbst ein.
+
+- **Fenster (Sheets) – Pflicht für jedes neue Fenster:** in die Kette in `render()` UND in `shOpen()`/`shCloseTop()` eintragen. Dann gilt automatisch: oben Einklapp-Balken (`shSync`), Zurück-Taste schließt nur das oberste Fenster (History-Marker `shx`), Antippen daneben schließt ohne Ansicht-Sprung. Keine eigenen `history.pushState`-Lösungen pro Fenster.
+- Glocke: erledigte Auffälligkeits-Meldungen verschwinden automatisch (`ks` an der Meldung), „Alle entfernen“ vorhanden.
+- „Kurs fehlt“ ist überall antippbar und öffnet die Coin-Zuordnung (`cgq`); Zuordnung liegt in `cfg.cn` (Repo-Sync), Kurse beim Start nachladen (`cgPrices`).
