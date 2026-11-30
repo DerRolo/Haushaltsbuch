@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.42 (30.11.2026)
+
+**Neu**
+- API-Einstellung: Börsenname markant im Kopf, grüne Häkchen bei Schlüssel/Secret, Erklärung hinter ⓘ, ▾ zum Einklappen, scrollbar, Handy-Zurück schließt das Menü
+
+**Verbessert**
+- Option „EUR-Werte später holen“ entfernt, Beschriftungen gekürzt
+
 ## 4.41 (30.11.2026)
 
 **Neu**

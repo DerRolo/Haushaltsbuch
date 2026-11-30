@@ -284,3 +284,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 - „API“-Tag am Binance-Wallet öffnet ein Menü von unten (Formular, Sichern, Abrufen). Danach „Vorschau prüfen ›“.
 - Solana: getBalance/Token einzeln statt Batch, Hosts publicnode, mainnet-beta, drpc, omniatech; Fehlermeldung listet jeden Host.
 - BNB Beacon Chain (BEP2) eingestellt: erscheint als Hinweis, nicht als Fehler.
+
+## 4.42 API-Einstellung (Schiebemenü)
+- Kopf: Börsenname als Marke + „API-Einstellung“ + ⓘ + ▾ zum Einklappen; Inhalt scrollt; Handy-Zurück schließt das Menü. Schlüssel/Secret zeigen ✓ wenn gespeichert. Text steht hinter ⓘ. Das Formular ist börsenneutral gedacht; umgesetzt ist bisher nur Binance (weitere Börsen brauchen je einen Adapter).

@@ -1,5 +1,15 @@
 [
 {
+"v": "4.42",
+"d": "30.11.2026",
+"neu": [
+"API-Einstellung: Börsenname markant im Kopf, grüne Häkchen bei Schlüssel/Secret, Erklärung hinter ⓘ, ▾ zum Einklappen, scrollbar, Handy-Zurück schließt das Menü"
+],
+"besser": [
+"Option „EUR-Werte später holen“ entfernt, Beschriftungen gekürzt"
+]
+},
+{
 "v": "4.41",
 "d": "30.11.2026",
 "neu": [
