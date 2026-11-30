@@ -322,3 +322,6 @@ Wallets ohne Bestand (unter 1 €, mit Buchungen, ohne offene Auffälligkeiten) 
 
 ## 4.53
 Binance-Vorschau listet die einzelnen neuen Buchungen. Die Glocke zählt nur wirklich neue Buchungen; ohne Neues keine Meldung.
+
+## 4.54
+Coin-Aktionen überall: „Als Spam markieren“ und im Wallet der Knopf „⋯ Coin“ mit allen Aktionen. Icon nach Zuordnung sofort richtig.

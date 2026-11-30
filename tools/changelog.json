@@ -1,5 +1,17 @@
 [
 {
+"v": "4.54",
+"d": "30.11.2026",
+"neu": [
+"Coin „Als Spam markieren“ (blendet aus und ignoriert bei Abfragen), in der Übersicht und neu auch im Wallet",
+"Wallet: Knopf „⋯ Coin“ an jedem Coin mit allen Aktionen (Kurs ändern, zuordnen, Kursverlauf, ausblenden, Spam, NFT, abschreiben)"
+],
+"fix": [
+"Nach „Coin zuordnen“ erscheint sofort das Icon des gewählten Coins (ein altes, falsches Icon wird überschrieben)",
+"„Coin ausblenden“ aktualisierte die Ansicht nicht sofort (interner Fehler behoben)"
+]
+},
+{
 "v": "4.53",
 "d": "30.11.2026",
 "neu": [

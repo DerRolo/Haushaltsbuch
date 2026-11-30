@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.54 (30.11.2026)
+
+**Neu**
+- Coin „Als Spam markieren“ (blendet aus und ignoriert bei Abfragen), in der Übersicht und neu auch im Wallet
+- Wallet: Knopf „⋯ Coin“ an jedem Coin mit allen Aktionen (Kurs ändern, zuordnen, Kursverlauf, ausblenden, Spam, NFT, abschreiben)
+
+**Behoben**
+- Nach „Coin zuordnen“ erscheint sofort das Icon des gewählten Coins (ein altes, falsches Icon wird überschrieben)
+- „Coin ausblenden“ aktualisierte die Ansicht nicht sofort (interner Fehler behoben)
+
 ## 4.53 (30.11.2026)
 
 **Neu**

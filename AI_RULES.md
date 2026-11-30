@@ -241,3 +241,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Bestandscheck: `cfg.bnStand[walletId]={t,real}` wird bei jedem API-Abruf gesetzt; Abweichungen immer mit beiden Zahlen (Börse/App) zeigen, nie automatisch korrigieren.
 
 - Jede Meldung „X warten auf Prüfung“ muss zu einer sichtbaren Liste dieser X Einträge führen. Zähler nur über wirklich neue/offene Einträge bilden.
+
+- Coin-Aktionen (Kurs, zuordnen, ausblenden, Spam, NFT, abschreiben) müssen überall verfügbar sein, wo ein Coin mit Betrag steht (Übersicht UND Wallet). Neue Coin-Aktionen in `cmHtml()` UND in der Übersicht ergänzen.
+- In `'use strict'`-Code keine nicht deklarierten Variablen zuweisen (war Fehler bei „ausblenden“).
