@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.38 (30.11.2026)
+
+**Neu**
+- Binance im Web/iOS über eigenen Mini-Proxy (Cloudflare-Worker, Code in tools/binance-proxy.js); Secret bleibt auf dem Gerät
+
+**Behoben**
+- Binance: Marke „zuletzt übernommen“ ging bei jedem Abruf verloren – erneuter Abruf lud dadurch alles neu
+
 ## 4.37 (30.11.2026)
 
 **Verbessert**

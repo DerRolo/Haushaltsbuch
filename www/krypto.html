@@ -875,7 +875,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.37',APP_DATE='30.11.2026';
+const APP_VER='4.38',APP_DATE='30.11.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -964,6 +964,7 @@ function bnForm(){const c=BNK(),has=!!(c.k&&c.s),P=c.parts||{},ck=(id,on,l)=>`<d
   <div class="field"><label for="bn-s">Secret</label><input id="bn-s" type="password" autocomplete="off" placeholder="${has?'•••••• (gespeichert)':'Secret'}"></div>
   <div class="field"><label for="bn-d">Abrufen ab</label><input id="bn-d" type="date" value="${esc(c.d||'2021-01-01')}"></div>
   ${has&&c.ok?`<label class="qchk"><input type="checkbox" id="bn-all"> Alles ab Startdatum neu laden</label><div class="small muted">Sonst lädt die App nur Neues seit ${esc(dmy(new Date(c.ok-14*864e5).toISOString().slice(0,10)))}.</div>`:''}
+  <div class="field"><label for="bn-px">Proxy für Web/iOS (optional) ${inf('px','<p>Im Browser blockiert Binance den direkten Abruf. Mit einem eigenen kostenlosen Cloudflare-Worker (Code: tools/binance-proxy.js) klappt es auch im Web und auf iOS. Dein <b>Secret verlässt das Gerät nie</b>, signiert wird hier. Der Proxy sieht nur den öffentlichen Schlüssel-Teil und die Signatur. Die Adresse kommt in die verschlüsselte Sicherung mit.</p>')}</label><input id="bn-px" autocapitalize="off" spellcheck="false" placeholder="https://mein-proxy.workers.dev" value="${esc(c.px||'')}"></div>
   <div class="field"><label for="bn-x">Weitere Coins (optional)</label><input id="bn-x" autocapitalize="characters" placeholder="z. B. DOGE, SHIB" value="${esc(c.x||'')}"></div>
   <div class="small muted" style="margin-top:6px">Was soll geholt werden?</div>
   ${ck('bn-p-money',P.money!==false,'Ein- und Auszahlungen (Krypto und Euro, Kartenkäufe)')}${ck('bn-p-trades',P.trades!==false,'Trades (Spot)')}${ck('bn-p-convert',P.convert!==false,'Convert und Kleinstbeträge')}${ck('bn-p-earn',P.earn!==false,'Earn und Rewards')}
@@ -981,13 +982,13 @@ const bnKeyCard=has=>{if(!(db&&db.bk&&db.bk.keyPut))return'';return`<div class="
   ${KCM?`<div class="small ${/^✓/.test(KCM)?'pos':'neg'}">${esc(KCM)}</div>`:''}
   <div class="btns">${has?'<button class="btn sm pri" data-act="kcUp">🔒 Verschlüsselt sichern</button>':''}<button class="btn sm edt" data-act="kcDn">Wiederherstellen</button></div></div>`};
 async function kcUp(){const c=BNK(),pw=gv0('kc-pw');if(pw.length<6){KCM='Passwort mindestens 6 Zeichen.';return render()}if(!(c.k&&c.s)){KCM='Kein Schlüssel gespeichert.';return render()}KCM='Verschlüssele …';render();
-  try{const o=await kcEnc({k:c.k,s:c.s,d:c.d,x:c.x,parts:c.parts,deep:c.deep,nopx:c.nopx},pw);await db.bk.keyPut(o);KCM='✓ Gesichert '+bnTs(Date.now())}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
+  try{const o=await kcEnc({k:c.k,s:c.s,d:c.d,x:c.x,parts:c.parts,deep:c.deep,nopx:c.nopx,px:c.px},pw);await db.bk.keyPut(o);KCM='✓ Gesichert '+bnTs(Date.now())}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
 async function kcDn(){const pw=gv0('kc-pw');if(!pw){KCM='Bitte Passwort eingeben.';return render()}KCM='Hole …';render();
   try{const o=await db.bk.keyGet();if(!o){KCM='Keine Sicherung gefunden.';return render()}let c;try{c=await kcDec(o,pw)}catch(e){KCM='Passwort falsch.';return render()}BNS(Object.assign(BNK(),c));KCM='✓ Wiederhergestellt'}catch(e){KCM='Fehler: '+String(e&&e.message||e)}render()}
 function bnTick(){const el=$('#bn-prog');if(el)el.textContent=BNST.prog;const b=$('#bnbt');if(b)b.textContent='Binance: '+BNST.prog;const q=$('#bnst-p');if(q)q.textContent=BNST.prog}
 const bnStrip=()=>BNST.busy&&!(view==='buchen'&&BM==='import')?`<button type="button" class="bnbar" data-act="impOpen"><span class="spin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></span><span class="bt" id="bnbt">Binance: ${esc(BNST.prog)}</span></button>`:'';
 const bnTs=t=>{const d=new Date(t),p=n=>String(n).padStart(2,'0');return p(d.getDate())+'.'+p(d.getMonth()+1)+'. '+p(d.getHours())+':'+p(d.getMinutes())};
-const isBnW=w=>{const c=BNK();return!!(c.k&&c.s&&/binance/i.test(w.n)&&(window.UPD&&UPD.isApk()))};
+const isBnW=w=>{const c=BNK();return!!(c.k&&c.s&&/binance/i.test(w.n)&&((window.UPD&&UPD.isApk())||c.px))};
 const bnStat=()=>{const c=BNK();if(!(c.k&&c.s))return'';const bw=S.wallets.find(w=>/binance/i.test(w.n));return`<div class="card bnst"><div class="kv" ${BNST.busy?'data-act="impOpen" role="button" tabindex="0"':''}><span><b>Binance-API verbunden</b><br><span class="muted small">••••${esc(c.k.slice(-4))}${c.last?' · zuletzt '+bnTs(c.last):''}</span>${BNST.busy?`<br><span class="small" id="bnst-p">${esc(BNST.prog)}</span>`:''}</span>${BNST.busy?'<span class="spin"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.9-3M4 5v4h4M4 13a8 8 0 0 0 14.9 3M20 19v-4h-4"/></svg></span>':(IM&&IM.name==='Binance API'?`<button class="btn sm pri" data-act="impOpen">Prüfen ›</button>`:'')}</div></div>`};
 /* Vorschau (Binance) übersteht Neustart und App-Wechsel */
 let IMS=null;function imPersist(){if(IM===IMS)return;IMS=IM;try{if(IM&&IM.name==='Binance API')localStorage.setItem('kb-im',JSON.stringify(IM));else localStorage.removeItem('kb-im')}catch(e){}}
@@ -1006,8 +1007,8 @@ async function bnRun(){if(!window.BNAPI)return toast('Binance-Modul nicht gelade
   const c=BNK(),k=(gv0('bn-k')).trim()||c.k,s=(gv0('bn-s')).trim()||c.s;if(!k||!s)return toast('Bitte Schlüssel und Secret eintragen');
   const gv=id=>{const e=$('#'+id);return e?e.value:null},on=(id,df)=>{const e=$('#'+id);return e?!!e.checked:df},P0=c.parts||{},d=gv('bn-d')||c.d||'2021-01-01',x=(gv('bn-x')!==null?gv('bn-x'):(c.x||'')).split(/[\s,;]+/).filter(Boolean).map(v=>v.toUpperCase()),
     parts={money:on('bn-p-money',P0.money!==false),trades:on('bn-p-trades',P0.trades!==false),convert:on('bn-p-convert',P0.convert!==false),earn:on('bn-p-earn',P0.earn!==false)},deep=on('bn-deep',!!c.deep),nopx=on('bn-nopx',!!c.nopx);
-  BNS({k,s,d,x:x.join(', '),parts,deep,nopx,last:c.last});BNST={busy:true,prog:'Verbinde mit Binance …',err:'',stop:false};IM=null;render();try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BNST.wl=l}).catch(()=>{})}catch(e){}
-  try{const cl=BNAPI.create({key:k,secret:s,subtle:window.crypto&&crypto.subtle,onProg:p=>{BNST.prog=p;bnTick()},stop:()=>BNST.stop});
+  const px=(gv('bn-px')!==null?gv('bn-px'):(c.px||'')).trim();BNS({k,s,d,x:x.join(', '),parts,deep,nopx,last:c.last,ok:c.ok,px});BNST={busy:true,prog:'Verbinde mit Binance …',err:'',stop:false};IM=null;render();try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{BNST.wl=l}).catch(()=>{})}catch(e){}
+  try{const cl=BNAPI.create({key:k,secret:s,proxy:px,subtle:window.crypto&&crypto.subtle,onProg:p=>{BNST.prog=p;bnTick()},stop:()=>BNST.stop});
     const all=on('bn-all',false),f0=Date.parse(d+'T00:00:00Z'),from=(!all&&c.ok)?Math.max(f0,c.ok-14*864e5):f0;
     const R=await cl.run({from,parts,extra:x,deep}),D=BNAPI.toDrafts(R,binAgg),tx=D.tx;
     if(!nopx)await bnPrice(tx);

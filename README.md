@@ -276,3 +276,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.37 Binance im Web
 - Binance blockiert Abrufe aus dem Browser (CORS). Im Web erscheint dazu eine klare Meldung, der Web-Sync überspringt Binance. Abrufen nur in der Android-App; Schlüssel wiederherstellen geht auch im Web.
+
+## 4.38 Binance im Web/iOS über eigenen Proxy
+- Im Binance-Formular „Proxy für Web/iOS (optional)“. Einrichtung: bei Cloudflare (kostenlos) einen Worker anlegen, Inhalt von `tools/binance-proxy.js` einfügen, deployen, die Adresse (https://….workers.dev) eintragen. Das Secret verlässt das Gerät nie (Signatur lokal). Der Proxy leitet nur GET auf /api/ und /sapi/ weiter. Grenzen: Binance kann Cloudflare-IPs je nach Region ablehnen; ist der API-Schlüssel auf feste IPs beschränkt, passt der Proxy nicht.

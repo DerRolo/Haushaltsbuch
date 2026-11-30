@@ -1,5 +1,15 @@
 [
 {
+"v": "4.38",
+"d": "30.11.2026",
+"neu": [
+"Binance im Web/iOS über eigenen Mini-Proxy (Cloudflare-Worker, Code in tools/binance-proxy.js); Secret bleibt auf dem Gerät"
+],
+"fix": [
+"Binance: Marke „zuletzt übernommen“ ging bei jedem Abruf verloren – erneuter Abruf lud dadurch alles neu"
+]
+},
+{
 "v": "4.37",
 "d": "30.11.2026",
 "besser": [
