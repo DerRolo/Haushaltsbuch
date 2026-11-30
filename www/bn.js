@@ -43,7 +43,7 @@ function create(o){
   const part=async(nm,f)=>{prog(nm+' …');try{return await f()}catch(e){if(e.stopped)throw e;if(e.api&&(e.code===-2015||e.code===-1022||e.code===-2014))throw e;warn.push(nm+': '+(e&&e.message||e));return null}};
 
   async function run(op){
-    const from=op.from||Date.parse('2021-01-01T00:00:00Z'),to=nowF(),R={deposits:[],withdrawals:[],fiat:[],pay:[],convert:[],dust:[],rewards:[],fills:[],bal:{},warn,coins:new Set(),syms:0};
+    const from=op.from||Date.parse('2021-01-01T00:00:00Z'),to=nowF(),R={deposits:[],withdrawals:[],fiat:[],pay:[],convert:[],dust:[],rewards:[],earnMoves:[],fills:[],bal:{},warn,coins:new Set(),syms:0};
     await sync();
     /* 1 Bestände (prüft zugleich den Schlüssel) */
     const bal={};const add=(c,v)=>{v=parseFloat(v);if(c&&v>0)bal[c]=(bal[c]||0)+v};
@@ -67,6 +67,9 @@ function create(o){
     if(op.parts.earn!==false){
       await part('Rewards und Airdrops',async()=>{const L=wins(from,to,90);for(let i=0;i<L.length;i++){prog('Rewards '+(i+1)+'/'+L.length);const f=await call('/sapi/v1/asset/assetDividend',{startTime:L[i][0],endTime:L[i][1],limit:500},true);(f&&f.rows||[]).forEach(x=>{R.rewards.push({k:'dv',id:x.tranId||x.id,t:x.divTime,c:x.asset,q:+x.amount,info:x.enInfo||''});R.coins.add(x.asset)})}});
       await part('Simple Earn (flexibel)',async()=>{const L=wins(from,to,90);for(const ty of['REWARDS','BONUS'])for(let i=0;i<L.length;i++){prog('Earn flexibel '+(i+1)+'/'+L.length);for(let pg=1;pg<30;pg++){const f=await call('/sapi/v1/simple-earn/flexible/history/rewardsRecord',{type:ty,startTime:L[i][0],endTime:L[i][1],size:100,current:pg},true),rw=f&&f.rows||[];rw.forEach(x=>{R.rewards.push({k:'fx'+ty,id:x.asset+'|'+x.time,t:x.time,c:x.asset,q:+x.rewards,info:'Simple Earn flexibel'+(ty==='BONUS'?' (Bonus)':'')});R.coins.add(x.asset)});if(rw.length<100)break}}});
+      await part('Earn: Ein- und Auszahlungen',async()=>{const L=wins(from,to,90),EP=[['flexible/history/subscriptionRecord','in','fx'],['flexible/history/redemptionRecord','out','fx'],['locked/history/subscriptionRecord','in','lk'],['locked/history/redemptionRecord','out','lk']];
+        for(const [path,dir,k] of EP)for(let i=0;i<L.length;i++){prog('Earn '+(dir==='in'?'Einzahlungen ':'Auszahlungen ')+(i+1)+'/'+L.length);for(let pg=1;pg<30;pg++){const f=await call('/sapi/v1/simple-earn/'+path,{startTime:L[i][0],endTime:L[i][1],size:100,current:pg},true),rw=f&&f.rows||[];
+          rw.forEach(x=>{if(x.status&&!/SUCCESS|DONE|COMPLET/i.test(x.status))return;R.earnMoves.push({k:k+dir,id:(x.purchaseId||x.redeemId||x.positionId||'')+'|'+x.asset+'|'+x.time,t:x.time,c:x.asset,q:+x.amount,dir,info:'Simple Earn '+(k==='fx'?'flexibel':'fest')+(x.lockPeriod?' '+x.lockPeriod+' Tage':'')+(x.type?' ('+x.type+')':'')});R.coins.add(x.asset)});if(rw.length<100)break}}});
       await part('Simple Earn (fest)',async()=>{const L=wins(from,to,90);for(let i=0;i<L.length;i++){prog('Earn fest '+(i+1)+'/'+L.length);for(let pg=1;pg<30;pg++){const f=await call('/sapi/v1/simple-earn/locked/history/rewardsRecord',{startTime:L[i][0],endTime:L[i][1],size:100,current:pg},true),rw=f&&f.rows||[];rw.forEach(x=>{R.rewards.push({k:'lk',id:x.positionId+'|'+x.time,t:x.time,c:x.asset,q:+x.amount,info:'Simple Earn fest'});R.coins.add(x.asset)});if(rw.length<100)break}}})}
     /* 5 Trades: nur Paare, die zu bekannten Coins passen */
     if(op.parts.trades!==false){
@@ -89,9 +92,9 @@ function create(o){
 function toDrafts(R,agg,opt){opt=opt||{};const P=opt.p||'bn',N=opt.n||'Binance';
   const tx=[],st={skipped:0,fiatSkip:0};
   const hxOk=h=>h&&!/^off-?chain/i.test(h)&&!/internal/i.test(h);
-  for(const x of R.deposits){const h=hxOk(x.txId)?String(x.txId):'';tx.push({t:'transfer',d:iso(x.insertTime||x.completeTime),a:x.coin,as:+x.amount,b:x.coin,bs:+x.amount,eur:0,w:'',w2:'$W',url:h,src:P+'d:'+(x.id||x.txId),note:N+' Einzahlung'+(x.network?' ('+x.network+')':'')})}
+  for(const x of R.deposits){const h=hxOk(x.txId)?String(x.txId):'';tx.push({t:'transfer',d:iso(x.insertTime||x.completeTime),a:x.coin,as:+x.amount,b:x.coin,bs:+x.amount,eur:0,w:'',w2:'$W',url:h,src:P+'d:'+(x.id||x.txId),note:N+' Einzahlung'+(x.network?' ('+x.network+')':'')+(x.address?' von Adresse '+x.address:''),cp:x.address||undefined})}
   for(const x of R.withdrawals){const fee=+x.transactionFee||0,net=Math.max(0,+x.amount-fee),h=hxOk(x.txId)?String(x.txId):'';
-    const t={t:'transfer',d:String(x.completeTime||x.applyTime).replace(' ','T').slice(0,19),a:x.coin,as:net,b:x.coin,bs:net,eur:0,w:'$W',w2:'',url:h,src:P+'w:'+(x.id||x.txId),note:N+' Auszahlung'+(x.network?' ('+x.network+')':'')};
+    const t={t:'transfer',d:String(x.completeTime||x.applyTime).replace(' ','T').slice(0,19),a:x.coin,as:net,b:x.coin,bs:net,eur:0,w:'$W',w2:'',url:h,src:P+'w:'+(x.id||x.txId),note:N+' Auszahlung'+(x.network?' ('+x.network+')':'')+(x.address?' an Adresse '+x.address:''),cp:x.address||undefined};
     if(fee>0){t.fc=x.coin;t.fs=fee;t.fe=0;t.fest=2}tx.push(t)}
   for(const x of R.fiat){if(String(x.fiatCurrency||x.currency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}if(!/success|complet/i.test(x.status||''))continue;
     const am=+(x.amount||x.indicatedAmount);if(!(am>0))continue;tx.push({t:x.ty?'aus':'ein',d:iso(x.updateTime||x.createTime),a:'€',as:am,eur:am,src:P+'f:'+x.orderNo,note:N+' Euro '+(x.ty?'Auszahlung':'Einzahlung')+(x.method?' ('+x.method+')':'')})}
@@ -107,7 +110,8 @@ function toDrafts(R,agg,opt){opt=opt||{};const P=opt.p||'bn',N=opt.n||'Binance';
   for(const x of R.dust){const as=+x.amount,bs=+x.transferedAmount;if(!(as>0&&bs>0))continue;tx.push({t:'tausch',d:iso(x.operateTime||x.op),a:x.fromAsset,as,b:'BNB',bs,eur:0,est:2,src:P+'x:'+x.transId+':'+x.fromAsset,note:N+' Kleinstbeträge → BNB'})}
   /* Rewards: gleiche Zahlung aus zwei Quellen nur einmal */
   const seen=new Set();for(const x of R.rewards.slice().sort((a,b)=>a.k==='dv'?-1:1)){if(!(x.q>0))continue;const sg=x.c+'|'+x.q+'|'+iso(x.t).slice(0,10);if(seen.has(sg)){st.skipped++;continue}seen.add(sg);
-    tx.push({t:'reward',d:iso(x.t),b:x.c,bs:x.q,eur:0,est:2,src:P+'r:'+x.k+':'+x.id,note:N+' '+(x.info||'Reward')})}
+    tx.push({t:'reward',d:iso(x.t),b:x.c,bs:x.q,eur:0,est:2,tag:'Bonus Reward',src:P+'r:'+x.k+':'+x.id,note:'Quelle: '+N+' · '+(x.info||'Reward')})}
+  for(const x of (R.earnMoves||[])){if(!(x.q>0))continue;const inn=x.dir==='in';tx.push({t:'transfer',d:iso(x.t),a:x.c,as:x.q,b:x.c,bs:x.q,eur:0,w:inn?'$W':'$L',w2:inn?'$L':'$W',tag:inn?'Staking':'Stop Staking',src:P+'e:'+x.k+':'+x.id,note:N+' '+x.info+(inn?' (ins Lager)':' (aus dem Lager)')})}
   const g=agg(R.fills,P,N);g.tx.forEach(t=>tx.push(t));
   tx.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
   return{tx,st,agg:g.st}}

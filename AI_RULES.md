@@ -254,3 +254,7 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 - **Stichtag steht über allem:** Jede neue Prüfung, Meldung, Vorschlag oder automatische Änderung muss `afterCut(wallet, datum)` beachten. Buchungen vor dem Stichtag bleiben für die Steuer, werden aber nie mehr angefasst.
 - Neue Sheets: Zustand darf nie ein leerer String sein (zählt nicht in `shOpen`), Liste = `'*'`.
+
+- Beim Bestandsvergleich einer Börse immer das Lager der Börse mitzählen (`holdEx`/`lgHold`), sonst stimmen Earn-/Staking-Coins nie.
+- Keine Ausrufezeichen-Balken in Zeilen: Abweichungen als kleine farbige Textzeile (`Börse …`), Aktionen mit einem Tippen und Rückgängig.
+- Sync: so viele Infos wie möglich mitnehmen (Quelle, Art, Adresse, Order). Was die Börse nicht liefert, als „unbekannt“ kennzeichnen, nie raten.

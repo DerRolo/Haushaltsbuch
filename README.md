@@ -345,3 +345,10 @@ Automatisches Verbinden läuft jetzt auch beim Start und nach jeder Änderung (`
 
 ## 4.60
 Schlüssel-Sicherung je Börse: `db.bk.keyGet(id)`/`keyPut(id,o)` → `backup/k-key.json` (Binance, altes Format) und `backup/k-key-kc.json`, `k-key-gt.json`. Der Fehlertext von GitHub wird in `wr` an die Meldung gehängt.
+
+## 4.61
+**Bestandscheck:** `bnAdjOne(w,c)` / `bnAdjAll(w)` setzen den Bestand direkt auf den gemerkten Stand der Börse (`S.cfg.bnStand`) und buchen `Ausgleich` mit Rückgängig. Ziel = Börse minus Bestand der Lager dieser Börse (`lgHold`). Eurobetrag über `euAdjTo`.
+**Lager einer Börse:** `lagersEx(w)` (Lager, deren Name zur Börse passt), `lagerOfEx(wid,create)` legt „<Börse> Stake“ an oder aktiviert es, `holdEx` = Wallet + Lager. Platzhalter `'$L'` in API-Entwürfen (`bn.js`) wird beim Import (`applyImport`), in der Vorschau (`imListHtml`, `simHold`) aufgelöst.
+**Binance Earn:** `R.earnMoves` aus `simple-earn/{flexible,locked}/history/{subscriptionRecord,redemptionRecord}` → Transfer Wallet↔Lager, Tags Staking/Stop Staking, Quelle `bne:`. Antwortfelder aus der Binance-Doku übernommen, **nicht gegen echtes Konto geprüft**.
+**Mehr Infos:** Adresse (`cp`) bei Ein-/Auszahlungen, Reward mit Tag „Bonus Reward“ und Notiz „Quelle: …“. Vorschau-Summe nennt Abrufzeitraum und neueste Buchung. Tests: `tearn.js`.
+**Assistent:** Fortschrittsbalken, Karten je Schritt, letzter Schritt mit Abgleichsliste (`bnDifList`).

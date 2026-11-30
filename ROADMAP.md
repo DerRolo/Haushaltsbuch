@@ -66,3 +66,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Offen: Alte Datenbank/Excel neu einlesen (Lager wie Binance Stake, Atomic Stake, Travala Stake), Stichtag mit „Bestand festschreiben“, Assistent: Bestand direkt im Assistenten angleichen.
 
 - ✅ 4.60: Schlüssel-Sicherung für KuCoin/Gate.io je eigene Datei.
+
+- ✅ 4.61: Bestandscheck mit einem Tippen, Binance Earn mit Lager, mehr Infos beim Sync, Assistent visuell.
+- Offen: KuCoin/Gate.io gleiche Zusatzinfos und Earn, Binance-Abruf mit echtem Konto prüfen (Zeitraum, neueste Daten), Stichtag „Bestand festschreiben“.

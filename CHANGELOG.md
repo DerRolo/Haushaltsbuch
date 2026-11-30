@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.61 (01.12.2026)
+
+**Neu**
+- Bestandscheck mit einem Tippen: „Abgleichen“ setzt den Coin direkt auf den Stand der Börse (mit Rückgängig), „Alle abgleichen“ für alle Abweichungen auf einmal. Kein Ausrufezeichen und kein großer gelber Balken mehr, stattdessen steht „Börse …“ unter dem Bestand
+- Binance Earn: Ein- und Auszahlungen (flexibel und fest) kommen als Transfer ins Lager „Binance Stake“ und zurück (Tag Staking / Stop Staking). Das Lager wird automatisch angelegt. Der Bestandscheck zählt das Lager der Börse mit
+- Sync nimmt mehr Infos mit: Adresse bei Ein- und Auszahlungen, Quelle und Art bei Rewards (Tag „Bonus Reward“, Notiz „Quelle: Binance · …“)
+- Die Vorschau zeigt den Abrufzeitraum und die neueste Buchung, damit man sieht, ob die neuesten Daten da sind
+
+**Verbessert**
+- Assistent mit Fortschrittsbalken, Karten je Schritt und dem Bestandsabgleich direkt im letzten Schritt
+- „≠ Börse“ statt riesigem Balken in der Wallet-Zeile
+- „vor 1 Jahr“ statt „vor 1 Jahren“
+
 ## 4.60 (01.12.2026)
 
 **Behoben**
