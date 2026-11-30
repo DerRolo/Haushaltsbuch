@@ -24,7 +24,7 @@ function create(o){
     if(signed){p.timestamp=Math.round(nowF()+off);p.recvWindow=10000}
     let q=qs(p);if(signed)q+='&signature='+await hmac(q);
     const hd=key?{'X-MBX-APIKEY':key}:{};let r,last;
-    const HS=o.proxy?[String(o.proxy).replace(/\/+$/,'')]:HOSTS;for(let h=0;h<HS.length;h++){const host=HS[(hostI+h)%HS.length];
+    const HS=o.proxy?[(/^https?:\/\//i.test(String(o.proxy).trim())?'':'https://')+String(o.proxy).trim().replace(/\/+$/,'')]:HOSTS;for(let h=0;h<HS.length;h++){const host=HS[(hostI+h)%HS.length];
       try{r=await transport(host+path+'?'+q,method,hd);hostI=(hostI+h)%HS.length;break}catch(e){last=e}}
     if(!r){const web=!(root.Capacitor&&root.Capacitor.isNativePlatform&&root.Capacitor.isNativePlatform());throw new Error(web?'Binance erlaubt den Abruf aus dem Browser nicht. Nutze die Android-App oder trage unter „Proxy“ einen eigenen Proxy ein.':'Keine Verbindung zu Binance ('+(last&&last.message||last)+')')}
     const w=parseInt(r.h['x-mbx-used-weight-1m']||'0',10);if(w)used=w;

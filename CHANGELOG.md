@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.39 (30.11.2026)
+
+**Behoben**
+- Proxy-Adresse ohne „https://“ wird automatisch ergänzt
+
 ## 4.38 (30.11.2026)
 
 **Neu**
