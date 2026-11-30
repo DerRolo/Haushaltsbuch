@@ -225,3 +225,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Staking ist kein Verkauf/Abgang: Einlagern und Zurückholen sind Transfers von/zu einem Lager (Wallet-Art „Lager“); nur der Ertrag ist ein Reward. Ein Ausgleich-Zugang darf nicht das Kaufdatum neu setzen, wenn Coins aus einem Lager zurückkamen.
 
 - Binance-Vorschau (IM, name 'Binance API') wird über `imPersist` → `db.bk.prevPut` (debounced) ins Repo gesichert, `pvRestore()` holt sie. Enthält Transaktionshistorie – nur im privaten Krypto-Repo.
+
+- retList: Reward darf nicht größer sein als die gesendete Menge. dupPairs: Staking-/unterschiedliche Kategorien nie doppelt. dupDel übernimmt leere Felder (Hash/Notiz/Kategorie/Gebühr) in die behaltene Buchung.

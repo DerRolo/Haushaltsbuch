@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.47 (30.11.2026)
+
+**Verbessert**
+- Staking-Rückkehr: Vorschlag nur noch, wenn der Reward nicht größer als die gesendete Menge ist (kein 550 USDT-Reward aus 0,95 USDT mehr)
+- Text klarer: „…die du von A an B geschickt hast“, Quelle der zu entfernenden Buchung wird genannt, Knopf „Passt so, nicht ändern“
+- Doppelte Buchungen: Staking-/Stop-Staking-Paare und Paare mit verschiedener Kategorie gelten nicht mehr als doppelt
+- Beim Löschen einer Doppelten werden Hash, Notiz, Kategorie und Gebühr in die behaltene Buchung übernommen (rückgängig möglich)
+
+**Behoben**
+- Cardano-Abfrage mit zweitem Versuch und verständlicher Fehlermeldung bei „Failed to fetch“
+
 ## 4.46 (30.11.2026)
 
 **Neu**

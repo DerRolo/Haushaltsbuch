@@ -34,3 +34,5 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Offen: Staking-Rückkehr auch direkt im Abweichungs-Dialog der Synchronisation vorschlagen (bisher nur für schon gebuchte Ausgleich-Zugänge).
 
 - ✅ 4.46: Binance-Vorschau wird als `backup/k-preview.json` im Krypto-Repo gesichert (Gerätewechsel PC → Handy).
+
+- ✅ 4.47: Rückkehr-Vorschlag nur bei plausiblem Reward; Doppelte-Prüfung ignoriert Staking-Paare; Merge beim Löschen.
