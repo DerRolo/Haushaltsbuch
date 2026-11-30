@@ -1,5 +1,18 @@
 [
 {
+"v": "4.43",
+"d": "30.11.2026",
+"neu": [
+"Auffälligkeiten: Leiste „Alle / Wallet“ zum Durchschalten, Zähler pro Wallet",
+"„!“-Marke am Wallet (offene Punkte), Tipp springt direkt zu dessen Auffälligkeiten",
+"Doppelte Buchungen zeigen beide Buchungen mit Quelle (manuell/API), Uhrzeit, Hash, Gebühr und Transfer-Richtung; gelöscht wird nur, was du antippst"
+],
+"besser": [
+"Glocke „Binance … Prüfung“: ist die Vorschau weg, sagt die App das und räumt den Eintrag auf",
+"API-Tag zeigt „!“, wenn eine Vorschau wartet"
+]
+},
+{
 "v": "4.42",
 "d": "30.11.2026",
 "neu": [

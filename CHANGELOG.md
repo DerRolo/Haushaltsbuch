@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.43 (30.11.2026)
+
+**Neu**
+- Auffälligkeiten: Leiste „Alle / Wallet“ zum Durchschalten, Zähler pro Wallet
+- „!“-Marke am Wallet (offene Punkte), Tipp springt direkt zu dessen Auffälligkeiten
+- Doppelte Buchungen zeigen beide Buchungen mit Quelle (manuell/API), Uhrzeit, Hash, Gebühr und Transfer-Richtung; gelöscht wird nur, was du antippst
+
+**Verbessert**
+- Glocke „Binance … Prüfung“: ist die Vorschau weg, sagt die App das und räumt den Eintrag auf
+- API-Tag zeigt „!“, wenn eine Vorschau wartet
+
 ## 4.42 (30.11.2026)
 
 **Neu**

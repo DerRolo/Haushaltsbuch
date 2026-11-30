@@ -287,3 +287,6 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 
 ## 4.42 API-Einstellung (Schiebemenü)
 - Kopf: Börsenname als Marke + „API-Einstellung“ + ⓘ + ▾ zum Einklappen; Inhalt scrollt; Handy-Zurück schließt das Menü. Schlüssel/Secret zeigen ✓ wenn gespeichert. Text steht hinter ⓘ. Das Formular ist börsenneutral gedacht; umgesetzt ist bisher nur Binance (weitere Börsen brauchen je einen Adapter).
+
+## 4.43 Auffälligkeiten pro Wallet, Doppelte im Detail
+- Leiste „Alle | Wallet n“ in den Auffälligkeiten; „!“-Marke am Wallet; Doppelte Buchungen als zwei Karten (Quelle, Uhrzeit, Hash, Gebühr, Richtung) mit je „Diese löschen“ und „Passt so, beide behalten“.

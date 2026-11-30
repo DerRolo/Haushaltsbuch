@@ -221,3 +221,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Synchronisieren ist EIN Knopf und EIN Symbol (SVG, identisch mit dem Lade-Symbol); neue Quellen (Börsen/APIs) hängen sich dort ein, keine eigenen „Abrufen“-Knöpfe.
 - Börsen-Schlüssel gehen nie unverschlüsselt nach GitHub, nur als Passwort-verschlüsselte Datei backup/k-key.json (Krypto) – nie ins Haushalts-Repo, nie in data/.
 - Versionsnummer: Bei jedem Update werden index.html UND krypto.html neu ausgeliefert (gleiche APP_VER), auch wenn sich nur eine Datei inhaltlich ändert.
+- Prüf-Listen (Doppelte, Abweichungen) zeigen immer genug Kontext zum Entscheiden (Quelle, Uhrzeit, Hash, Gebühr, Richtung) und gruppieren nach Wallet. Gelöscht wird nie automatisch.
