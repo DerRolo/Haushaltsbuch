@@ -580,21 +580,24 @@ function removeEntry(id){const old=S.byId.get(id);if(!old)return;const k=old.d.s
 
 /* ---------- Regelmäßige Buchungen ---------- */
 function ruleEntry(r,d){const out=r.typ==='out';const e={i:'r_'+r.id+'_'+d,d,v:out?r.konto:r.n,n:out?r.n:r.konto,b:r.b,t:r.t||'',k:r.k,ts:Date.now()};if(r.z&&r.z.length)e.z=r.z;if(r.st)e.st=r.st;return e}
+function autoLogAdd(e){try{const L=JSON.parse(localStorage.getItem('hb-autolog')||'[]');L.push({i:e.i,d:e.d,n:e.n||e.v||'',b:e.b,ts:Date.now()});localStorage.setItem('hb-autolog',JSON.stringify(L.slice(-60)))}catch(x){}}
+const autoLog=()=>{try{return JSON.parse(localStorage.getItem('hb-autolog')||'[]')}catch(e){return[]}};
 function autoBook(){
   const cfg=CFG();let n=0,changed=false;const t=today();
   for(const r of cfg.regeln){
     if(r.a===false||r.auto===false)continue;
     const ds=dues(r,t);if(!ds.length)continue;
-    for(const d of ds){if(!S.byId.has('r_'+r.id+'_'+d)){putEntry(ruleEntry(r,d));n++}}
+    for(const d of ds){if(!S.byId.has('r_'+r.id+'_'+d)){const ne=ruleEntry(r,d);putEntry(ne);autoLogAdd(ne);n++}}
     r.last=ds[ds.length-1];changed=true;
   }
   if(changed){saveCfg();rebuild();refresh()}
-  if(n)toast(n+(n===1?' fällige Buchung':' fällige Buchungen')+' automatisch gebucht');
+  if(n){toast(n+(n===1?' fällige Buchung':' fällige Buchungen')+' automatisch gebucht');try{bellUpdate()}catch(e){}}
 }
 const manualDue=()=>CFG().regeln.filter(r=>r.a!==false&&r.auto===false&&dues(r,today()).length);
 
 /* ---------- Rendering ---------- */
-const VIEWS=[['eintragen','Eintragen'],['buchungen','Buchungen'],['auswertung','Auswertung'],['konten','Konten'],['regelmaessig','Regelmäßig'],['steuer','Steuer'],['auto','Auto']];
+const PENI='<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
+const VIEWS=[['eintragen','Eintragen'],['buchungen','Verlauf'],['auswertung','Auswertung'],['konten','Konten'],['auto','Autos'],['regelmaessig','Regelmäßig'],['steuer','Steuer']];
 const ALLV=VIEWS.concat([['einstellungen','Einstellungen']]);
 function go(v){if(location.hash!=='#'+v)location.hash=v;else route()}
 function route(){let v=(location.hash||'').slice(1);if(v==='sprit')v='auto';S.view=ALLV.some(x=>x[0]===v)?v:'eintragen';render()}
@@ -622,7 +625,7 @@ function updateHeader(){
   bellUpdate();
   if(!S.cfg&&!S.asc.length){return}
   const bal=balances();let tot=0;konten().forEach(k=>{if(k.a!==false)tot+=bal[lc(k.n)]});
-  $('#hsum').innerHTML='Vermögen aktive Konten <b>'+eur(tot)+'</b>';
+  $('#hsum').innerHTML='<span data-act="go" data-v="konten" role="button" tabindex="0" style="cursor:pointer">Vermögen aktive Konten <b>'+eur(tot)+'</b></span>';
 }
 function updateLists(){
   $('#dl-names').innerHTML=[...konten().filter(k=>k.a!==false).map(k=>k.n),...(S.names||[])].filter((v,i,a)=>a.indexOf(v)===i).map(n=>`<option value="${esc(n)}">`).join('');
@@ -643,7 +646,7 @@ V.eintragen=()=>{
   if(S.qFill){Object.assign(e,S.qFill);S.qFill=null}
   const t=S.emode==='t';
   return `<div id="banner"></div>
-  <div class="segrow"><div class="seg ic">${[['b','＋','Buchung',!(t||S.emode==='s'||S.emode==='q')],['t','⛽','Tanken',t],['s','🔁','Serie',S.emode==='s'],['q','⚡','Schnell'+(QK().length?' ('+QK().length+')':''),S.emode==='q']].map(([k,ic,l,on])=>`<button type="button" class="${on?'on':''}" data-act="emode" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>${ib('eintragen')}</div>
+  <div class="segrow"><div class="seg ic">${[['b',PENI,'Buchung',!(t||S.emode==='s'||S.emode==='q')],['q','⚡','Schnell'+(QK().length?' ('+QK().length+')':''),S.emode==='q'],['t','⛽','Tanken',t],['s','🔁','Serie',S.emode==='s']].map(([k,ic,l,on])=>`<button type="button" class="${on?'on':''}" data-act="emode" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>${ib('eintragen')}</div>
   ${t?tankForm():S.emode==='s'?serieForm():S.emode==='q'?quickForm():`${S.qid?'<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Buchen wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>':''}<form class="card" id="ef" autocomplete="off">${entryFields('f',e)}
     <div class="btns"><button class="btn pri" type="submit" style="flex:1">Buchen</button></div>
 </form>
@@ -851,16 +854,16 @@ V.auswertung=()=>{
   }
   return h;
 };
-function chartSVG(series,labels){
+function chartSVG(series,labels,fmt,aria){fmt=fmt||(v=>nf0.format(v));
   const W=640,H=230,L=52,R=14,T=12,B=26;const all=series.flatMap(s=>s.v);let mn=Math.min(0,...all),mx=Math.max(...all);if(mx===mn)mx=mn+1;
   const step=(()=>{const r=(mx-mn)/4;const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return(f<=1?1:f<=2?2:f<=5?5:10)*p})();
   const lo=Math.floor(mn/step)*step,hi=Math.ceil(mx/step)*step;
   const X=i=>L+(W-L-R)*(labels.length<2?0:i/(labels.length-1)),Y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo));
-  let g='';for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${nf0.format(v)}</text>`;
+  let g='';for(let v=lo;v<=hi+1e-9;v+=step)g+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${Y(v)+3}" text-anchor="end">${fmt(v)}</text>`;
   labels.forEach((m,i)=>{if(m.endsWith('-01')||i===0){g+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${m.slice(0,4)}</text>`}});
   const lines=series.map(s=>{const d=s.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1)).join(' ');const li=s.v.length-1;
     return `<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${s.w||1.6}" stroke-linejoin="round"/><circle cx="${X(li)}" cy="${Y(s.v[li])}" r="3.2" fill="${s.c}"/>`}).join('');
-  return `<div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:480px;height:auto" role="img" aria-label="Vermögensverlauf">${g}${lines}</svg></div>`;
+  return `<div class="tbl"><svg viewBox="0 0 ${W} ${H}" style="width:100%;min-width:480px;height:auto" role="img" aria-label="${aria||'Vermögensverlauf'}">${g}${lines}</svg></div>`;
 }
 function yearRows(){
   const ys=new Map();
@@ -985,9 +988,9 @@ V.auto=()=>{
   if(sv.year!=='all'&&!years.includes(sv.year))sv.year='all';
   let h=`<div class="card"><div class="bar-nav"><select id="sv-v" style="flex:1;min-width:140px" aria-label="Fahrzeug">${vehicles().filter(x=>x.a!==false||sv.arch).map(x=>`<option value="${x.id}" ${x.id===v.id?'selected':''}>${esc(x.n)}${x.a===false?' (Archiv)':''}</option>`).join('')}</select>
   <select id="sv-y" style="width:auto" aria-label="Jahr"><option value="all">Alle Jahre</option>${years.map(y=>`<option ${y===sv.year?'selected':''}>${y}</option>`).join('')}</select></div>
-  <div class="seg" style="align-self:flex-start">${[['ueb','Kosten'],['scheck','Scheckheft'],['tank','Tankbuch']].map(([k,l])=>`<button class="${sv.tab===k?'on':''}" data-act="vTab" data-v="${k}">${l}</button>`).join('')}</div>
+  <div class="seg" style="align-self:flex-start">${[['ueb','Kosten'],['scheck','Scheckheft'],['tank','Tankbuch'],['dia','Diagramme']].map(([k,l])=>`<button class="${sv.tab===k?'on':''}" data-act="vTab" data-v="${k}">${l}</button>`).join('')}</div>
   <div class="btns"><button class="btn sm" data-act="vNew">Neues Fahrzeug</button><button class="btn sm" data-act="vToggle" data-id="${v.id}">${v.a===false?'Wieder aktivieren':'Archivieren'}</button>${archN||sv.arch?`<button class="btn sm ghost" data-act="vArch">${sv.arch?'Archiv ausblenden':'Archiv anzeigen ('+archN+')'}</button>`:''}</div></div>`;
-  return h+(sv.tab==='scheck'?autoScheck(v):sv.tab==='tank'?autoTank(v):autoUeb(v,items));
+  return h+(sv.tab==='scheck'?autoScheck(v):sv.tab==='tank'?autoTank(v):sv.tab==='dia'?autoDia(v):autoUeb(v,items));
 };
 function autoUeb(v,items){
   const sv=S.sv,sel=sv.year,mode=sv.mode;
@@ -1020,12 +1023,16 @@ function autoUeb(v,items){
   if(unassigned)h+=`<div class="banner"><b>${unassigned} ältere Buchungen mit Zusatz „${esc(vt)}“ sind noch keinem Fahrzeug zugeordnet.</b><div class="small muted">Sie fehlen in dieser Übersicht. Im Scheckheft kannst du sie zuordnen.</div><div class="btns"><button class="btn sm" data-act="vTab" data-v="scheck">Zum Scheckheft</button></div></div>`;
   return h;
 }
+function nextDue(v,a,e){const iv=(v.iv||{})[a]||(a==='HU/TÜV'?{m:24}:{});if(!e||!(iv.m||iv.km))return{txt:''};let parts=[],late=false;
+  if(iv.m){const nx=addM(e.d,iv.m,+e.d.slice(8,10)),dd=Math.round((new Date(nx)-new Date(today()))/864e5);late=dd<0;parts.push('nächste '+pd(nx)+(dd<0?' (überfällig seit '+(-dd)+' Tagen)':dd<=60?' (in '+dd+' Tagen)':''))}
+  if(iv.km&&e.km)parts.push('oder bei '+nf0.format(e.km+iv.km)+' km');
+  return{txt:parts.join(' ')+(a==='HU/TÜV'&&!(v.iv||{})[a]?' · Standard 24 Monate':''),late}}
 function autoScheck(v){
   const sv=S.sv,sel=sv.year,all=svEntries(v);
   const list=all.filter(e=>(sel==='all'||e.d.startsWith(sel))&&(!sv.art||(e.ak||'Sonstiges')===sv.art)).reverse();
   const last=a=>{const l=all.filter(e=>(e.ak||'Sonstiges')===a);return l[l.length-1]};
-  const lastBox=SERVICE.map(a=>{const e=last(a);const nx=a==='HU/TÜV'&&e?addM(e.d,24,+e.d.slice(8,10)):'';
-    return `<div class="kv"><span><b>${a==='HU/TÜV'?'Letzte HU':'Letzte '+a}</b>${nx?`<br><span class="muted small">nächste spätestens ${pd(nx)}</span>`:''}</span><span class="num">${e?pd(e.d)+(e.km?' · '+nf0.format(e.km)+' km':''):'<span class="muted">noch kein Eintrag</span>'}</span></div>`}).join('');
+  const lastBox=SERVICE.map(a=>{const e=last(a);const nx=nextDue(v,a,e);
+    return `<div class="kv" data-act="svNext" data-a="${esc(a)}" role="button" tabindex="0" style="cursor:pointer"><span><b>${a==='HU/TÜV'?'Letzte HU':'Letzte '+a}</b>${nx.txt?`<br><span class="muted small ${nx.late?'neg':''}">${nx.txt}</span>`:'<br><span class="muted small">Tippen: Intervall festlegen</span>'}</span><span class="num">${e?pd(e.d)+(e.km?' · '+nf0.format(e.km)+' km':''):'<span class="muted">noch kein Eintrag</span>'}</span></div>`}).join('');
   const present=[...new Set(all.map(e=>e.ak||'Sonstiges'))];
   const vt=v.typ||'Auto';
   const cand=S.asc.filter(e=>!e.fz&&(e.z||[]).includes(vt)&&typOf(e)==='aus'&&!(e.z||[]).includes('Fahrtkosten')&&lc(e.n)!=='tankstelle').reverse().slice(0,25);
@@ -1036,6 +1043,18 @@ function autoScheck(v){
   <div class="small muted">${list.length} Einträge · ${eur(sum)}</div></div>
   <div class="card flat"><div class="list">${list.map(e=>`<button class="row" data-act="edit" data-id="${esc(e.i)}"><span class="d">${pds(e.d)}<br>${e.d.slice(0,4)}</span><span class="mid"><b>${esc(e.ak||'Sonstiges')} · ${esc(e.n)}</b><small>${e.km?nf0.format(e.km)+' km':''}${e.km&&e.t?' · ':''}${esc(e.t||'')}</small></span><span class="amt neg">${sgn(-e.b)}</span></button>`).join('')||'<div class="empty">Noch keine Scheckheft-Einträge. Mit „Neuer Eintrag“ eine Inspektion, HU oder Reparatur festhalten.</div>'}</div></div>
   ${cand.length?`<div class="card flat"><div style="padding:12px 14px"><h3>Ältere Buchungen zuordnen</h3><div class="small muted">Mit Zusatz „${esc(vt)}“, aber ohne Fahrzeug und Art.</div></div><div class="list">${cand.map(e=>`<div class="row" style="grid-template-columns:48px 1fr auto auto"><span class="d">${pds(e.d)}</span><span class="mid"><b>${esc(e.n)}</b><small>${esc(e.t||'')}</small></span><span class="amt num">${eur(e.b)}</span><button class="btn sm" data-act="svAssign" data-id="${esc(e.i)}">Zuordnen</button></div>`).join('')}</div></div>`:''}`;
+}
+const DIA=[['kost','Spritkosten'],['verb','Verbrauch'],['preis','Literpreis'],['km','Kilometer']];
+function autoDia(v){
+  const sel=S.sv.year,dg=S.sv.dg||'kost',rows=spritCalc(v.id).filter(r=>sel==='all'||r.d.startsWith(sel));
+  const sw=`<div class="card"><div class="seg" style="align-self:flex-start;flex-wrap:wrap">${DIA.map(([k,l])=>`<button class="${dg===k?'on':''}" data-act="dgMode" data-v="${k}">${l}</button>`).join('')}</div>`;
+  if(rows.length<2)return sw+'<div class="empty" style="margin-top:8px">Für Diagramme braucht es mindestens zwei Tankvorgänge im Tankbuch.</div></div>';
+  const mon=new Map();rows.forEach(r=>{const m=r.d.slice(0,7),o=mon.get(m)||{p:0,dk:0,n:0};o.p+=r.p;o.dk+=r.dk||0;o.n++;mon.set(m,o)});
+  const lab=ds=>ds.map((d,i)=>(i===0||d.slice(0,4)!==ds[i-1].slice(0,4))?d.slice(0,4)+'-01':d.slice(0,4)+'-00');
+  let ser,labels,fmt,aria,avg='',sub='';
+  if(dg==='kost'||dg==='km'){const ks=[...mon.keys()].sort();labels=ks;const v=ks.map(k=>dg==='kost'?mon.get(k).p:mon.get(k).dk);ser=[{v,c:'#0e6b5b',w:2}];fmt=x=>nf0.format(x);aria=dg==='kost'?'Spritkosten pro Monat':'Kilometer pro Monat';const sum=v.reduce((a,b)=>a+b,0);avg=`Ø ${nf0.format(sum/v.length)} ${dg==='kost'?'€':'km'} pro Monat`;sub=dg==='kost'?'Summe der Tankbeträge je Monat':'Gefahrene Kilometer je Monat, aus den km-Ständen des Tankbuchs'}
+  else{const rr=rows.filter(r=>dg==='verb'?r.l100:r.ppl);labels=lab(rr.map(r=>r.d));const v=rr.map(r=>dg==='verb'?r.l100:r.ppl);ser=[{v,c:dg==='verb'?'#b45f06':'#2b6cb0',w:2}];fmt=x=>nf.format(x);aria=dg==='verb'?'Verbrauch je Tankvorgang':'Literpreis je Tankvorgang';avg=v.length?`Ø ${nf.format(v.reduce((a,b)=>a+b,0)/v.length)} ${dg==='verb'?'l/100 km':'€/l'}`:'';sub=dg==='verb'?'Je Tankvorgang (Volltank-Methode)':'Euro je Liter bei jedem Tanken';if(v.length<2)return sw+'<div class="empty" style="margin-top:8px">Zu wenig Werte für diese Ansicht. Für den Verbrauch braucht es km-Stände.</div></div>'}
+  return sw+`<div style="margin-top:8px"><b>${avg}</b> <span class="small muted">${sub}</span></div>${chartSVG(ser,labels,fmt,aria)}</div>`;
 }
 function autoTank(v){
   const rows=spritCalc(v.id),sel=S.sv.year,vis=rows.filter(r=>sel==='all'||r.d.startsWith(sel));
@@ -1073,7 +1092,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.66',APP_DATE='01.12.2026';
+const APP_VER='4.67',APP_DATE='01.12.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1243,15 +1262,16 @@ function qSave(){
 /* ---------- Glocke: Ungereimtheiten und wartende Einträge ---------- */
 const NTH=()=>{try{return JSON.parse(localStorage.getItem('hb-notif')||'{}')||{}}catch(e){return{}}};
 let bellT=null;
-function bellKeys(){const r=runChecks();return{r,keys:[...r.dups.map(x=>x.key),...r.sims.map(x=>x.key),...QK().map(d=>'q:'+d.i)]}}
+function bellKeys(){const r=runChecks();return{r,keys:[...r.dups.map(x=>x.key),...r.sims.map(x=>x.key),...QK().map(d=>'q:'+d.i),...autoLog().map(x=>'a:'+x.i)]}}
 function bellUpdate(){clearTimeout(bellT);bellT=setTimeout(()=>{if(!S.booted)return;let n=0;try{const seen=new Set(NTH().seen||[]);n=bellKeys().keys.filter(k=>!seen.has(k)).length}catch(e){}const el=$('#bdg');if(el){el.textContent=n>99?'99+':n;el.hidden=!n}},300)}
-const BTABS=[['d','Doppelt'],['n','Namen'],['o','Auffällig'],['q','⚡']];
+const BTABS=[['a','Gebucht'],['d','Doppelt'],['n','Namen'],['o','Auffällig'],['q','⚡']];
 function checkSections(r,tab){
-  const cnt={d:r.dups.length,n:r.sims.length,o:r.outs.length,q:QK().length};
-  if(!tab)tab=BTABS.map(x=>x[0]).find(k=>cnt[k])||'d';
+  const cnt={a:autoLog().length,d:r.dups.length,n:r.sims.length,o:r.outs.length,q:QK().length};
+  if(!tab)tab=BTABS.map(x=>x[0]).find(k=>cnt[k]&&(k!=='a'||autoLog().some(x=>!new Set(NTH().seen||[]).has('a:'+x.i))))||'d';
   let h='<div class="chips btabs">'+BTABS.map(([k,l])=>`<button type="button" class="chip ${tab===k?'on':''} ${cnt[k]?'':'z'}" data-act="btab" data-v="${k}">${l} <b>${cnt[k]}</b></button>`).join('')+'</div>';
   const none='<div class="empty">Nichts zu tun ✓</div>';
-  if(tab==='d')h+=r.dups.map(x=>`<div class="card" style="padding:10px">${chkRow(x.a,1)}${chkRow(x.b,2)}<div class="btns" style="margin-top:6px">${bDel(x.a.i,'1')}${bDel(x.b.i,'2')}${bOk(x.key)}</div></div>`).join('')||none;
+  if(tab==='a')h+=autoLog().slice().reverse().slice(0,30).map(x=>`<div class="card" style="padding:10px"><div class="small"><b>${esc(x.n)}</b> · ${eur(x.b)}</div><div class="small muted">Regelmäßig gebucht für ${pd(x.d)}</div></div>`).join('')+(autoLog().length?'<div class="btns" style="margin-top:6px"><button class="btn sm ghost" data-act="autoLogClear">Liste leeren</button></div>':'')||none;
+  else if(tab==='d')h+=r.dups.map(x=>`<div class="card" style="padding:10px">${chkRow(x.a,1)}${chkRow(x.b,2)}<div class="btns" style="margin-top:6px">${bDel(x.a.i,'1')}${bDel(x.b.i,'2')}${bOk(x.key)}</div></div>`).join('')||none;
   else if(tab==='n')h+=r.sims.map(x=>`<div class="card" style="padding:10px"><div class="small"><b>${esc(x.to)}</b> (${x.nt}×) ≈ <b>${esc(x.from)}</b> (${x.nf}×)</div><div class="btns" style="margin-top:6px"><button class="btn sm pri" data-act="chkMerge" data-f="${esc(x.from)}" data-t="${esc(x.to)}">→ ${esc(x.to)}</button><button class="btn sm" data-act="chkMerge" data-f="${esc(x.to)}" data-t="${esc(x.from)}">→ ${esc(x.from)}</button>${bOk(x.key)}</div></div>`).join('')||none;
   else if(tab==='o')h+=r.outs.map(x=>`<div class="card" style="padding:10px">${chkRow(x.e)}<div class="small muted">${esc(x.why)}</div><div class="btns" style="margin-top:6px"><button class="btn sm edt" data-act="chkEdit" data-id="${esc(x.e.i)}">${IC.ed} Bearbeiten</button>${bDel(x.e.i)}${bOk(x.key)}</div></div>`).join('')||none;
   else{const q=cnt.q;h+=q?`<div class="card" style="padding:10px"><div class="small"><b>⚡ ${q===1?'1 schneller Eintrag wartet':q+' schnelle Einträge warten'}</b></div><div class="btns" style="margin-top:6px"><button class="btn sm pri" data-act="qGo">Ansehen</button></div></div>`:none}
@@ -1411,7 +1431,9 @@ const A={
     if(t.dataset.confirm==='1'){t.dataset.confirm='2';t.textContent='Wirklich löschen?';return}
     CFG().konten=konten().filter(x=>x!==k);saveCfg();closeModal();refresh()},
   catTog:t=>{const k=CFG()[t.dataset.l].find(x=>x.n===t.dataset.n);k.a=k.a===false?true:false;saveCfg();refresh()},
-  vTab:t=>{S.sv.tab=t.dataset.v;render()},vMode:t=>{S.sv.mode=t.dataset.v;render()},svArt:t=>{S.sv.art=t.dataset.v;render()},
+  autoLogClear:()=>{try{localStorage.removeItem('hb-autolog')}catch(e){}bellOpen('a');bellUpdate()},vTab:t=>{S.sv.tab=t.dataset.v;render()},dgMode:t=>{S.sv.dg=t.dataset.v;render()},vMode:t=>{S.sv.mode=t.dataset.v;render()},svArt:t=>{S.sv.art=t.dataset.v;render()},
+  svNext:t=>{const v=curVeh(),a=t.dataset.a,iv=(v.iv||{})[a]||(a==='HU/TÜV'?{m:24}:{});const e=(S.asc.filter(x=>x.fz===v.id&&x.ak===a).slice(-1)[0]);const nx=nextDue(v,a,e);
+    openModal(`<h2>${esc(a)} · ${esc(v.n)}</h2><div class="small" style="margin-bottom:8px">${e?'Zuletzt: <b>'+pd(e.d)+'</b>'+(e.km?' bei '+nf0.format(e.km)+' km':''):'Noch kein Eintrag.'}</div>${nx.txt?`<div class="${nx.late?'neg':''}" style="margin-bottom:10px"><b>${nx.txt}</b></div>`:''}<form data-form="ivSave" data-a="${esc(a)}" style="display:flex;flex-direction:column;gap:12px">${fld('iv-m','Alle … Monate',iv.m||'','inputmode="numeric"')}${fld('iv-k','Oder alle … km',iv.km||'','inputmode="numeric"')}<div class="btns"><button class="btn pri" type="submit" style="flex:1">Speichern</button><button class="btn" type="button" data-act="close">Schließen</button></div></form><div class="hint">Die App rechnet vom letzten Eintrag dieser Art. HU/TÜV ist auf 24 Monate voreingestellt.</div>`)},
   svNew:()=>modalNewEntry({fz:curVeh().id,ak:'Inspektion',z:[curVeh().typ||'Auto']}),
   svAssign:t=>modalEntry(t.dataset.id,{fz:curVeh().id}),
   pdfSteuer,pdfFahrten,pdfSprit,pdfSchein,pdfAus,pdfJahr,csvAll,backup
@@ -1505,6 +1527,7 @@ const FORMS={
     if(!old&&$('#sf-buch')&&$('#sf-buch').checked){const z=['Auto','Fahrtkosten'].filter(x=>CFG().zusatz.some(y=>y.n===x));addEntry({i:uid('e'),d:o.d,v:$('#sf-konto').value,n:'Tankstelle',b:o.p,t:'Tanken '+v.n,k:'Andere',z,fz:v.id,ak:'Sprit',ts:Date.now()})}
     closeModal();refresh();
   },
+  ivSave:f=>{const v=curVeh(),a=f.dataset.a;v.iv=v.iv||{};v.iv[a]={m:parseInt($('#iv-m').value)||0,km:parseInt($('#iv-k').value)||0};saveCfg();closeModal();refresh()},
   vehNew:()=>{const n=$('#ve-n').value.trim();if(!n)return;const v={id:uid('v'),n,typ:$('#ve-typ').value,tank:parseNum($('#ve-t').value)||0,a:true};vehicles().push(v);S.sv.id=v.id;saveCfg();closeModal();refresh()},
   catAdd:f=>{const l=f.dataset.l,n=f.elements.n.value.trim();if(!n)return;if(CFG()[l].some(x=>lc(x.n)===lc(n))){toast('Gibt es schon');return}const o={n,a:true};if(l==='kats')o.typ=f.elements.typ.value;CFG()[l].push(o);saveCfg();refresh()},
   pausch:()=>{const v=parseNum($('#pa').value);if(!isNaN(v)){CFG().pausch=v;saveCfg();toast('Gespeichert')}}

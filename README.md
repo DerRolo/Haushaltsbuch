@@ -367,3 +367,6 @@ Icons für Exchanges und Wallets (aus derselben Quelle wie die Coin-Icons, beim 
 
 ## 4.66 (01.12.2026)
 Coin-Identität: S.cfg.ctr merkt je Kürzel den ersten gebuchten Vertrag. Abweichender Vertrag mit gleichem Kürzel → Name KÜRZEL·XXXX (idCoin). Gilt für Blockchain-Abfragen; ältere Buchungen ohne Vertrag werden nicht rückwirkend geprüft. Bestandsdialog vereinheitlicht („Bestand ändern“). Lücken-Auto-Zubuchung nur nach Rückfrage.
+
+## 4.67 (01.12.2026)
+Haushaltsbuch: Tabs Eintragen, Verlauf, Auswertung, Konten, Autos, Regelmäßig, Steuer. Auto → Diagramme, nächster Termin je Wartungsart (v.iv), Glocke „Gebucht“ (localStorage hb-autolog). Krypto: Profit des Jahres in der Kopfzeile, stabile Coin-Reihenfolge je geöffnetem Wallet.

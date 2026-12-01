@@ -2,6 +2,20 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.67 (01.12.2026)
+
+**Neu**
+- Haushaltsbuch: Auto-Reiter „Diagramme“ (Spritkosten, Verbrauch, Literpreis, Kilometer – umschaltbar, mit Jahresfilter)
+- Haushaltsbuch: Tippen auf Inspektion/HU/Reifen zeigt den nächsten Termin; Intervall in Monaten und km einstellbar (HU standardmäßig 24 Monate)
+- Haushaltsbuch: Glocke zeigt regelmäßig automatisch gebuchte Zahlungen (Reiter „Gebucht“)
+- Haushaltsbuch: Tippen auf „Vermögen aktive Konten“ öffnet Konten
+- Krypto: Kopfzeile zeigt Profit des laufenden Jahres; Tippen auf Gesamtwert öffnet Übersicht, auf Profit den Steuerbericht
+- Assistent steht nicht mehr in der Wallet-Leiste, sondern unten rechts, im Menü und in den Einstellungen
+
+**Verbessert**
+- Haushaltsbuch: Reiter „Buchungen“ heißt „Verlauf“, „Auto“ heißt „Autos“ und steht weiter vorn; Eintragen mit Stift-Symbol, Schnell an zweiter Stelle
+- Krypto: Coin-Reihenfolge im aufgeklappten Wallet bleibt stabil, die Seite springt beim Auf- und Zuklappen nicht
+
 ## 4.66 (01.12.2026)
 
 **Neu**
