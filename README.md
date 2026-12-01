@@ -361,3 +361,6 @@ Icons in `IC` (wallet, head, tool, chart, list, cards, sync). Wallet-Kopfleiste 
 
 ## 4.64 (01.12.2026)
 Begriffe: Storage (früher Lager), Exchanges, Null. Wallet-Leiste mit Sync-Symbol. Menü (Vierfeld-Symbol) enthält jetzt die dauerhaften Werkzeuge und die Ausblend-Schalter für Archiviert/Versteckt/Storage. Assistent-Schwebeknopf unten rechts. Verlauf zeigt Profit und Gebühr mit Coin-Menge. Buchungsformular kompakter. Einstellungen: Sicherung oben.
+
+## 4.65 (01.12.2026)
+Icons für Exchanges und Wallets (aus derselben Quelle wie die Coin-Icons, beim Anzeigen geladen und lokal gemerkt). Sync-Symbol je Wallet in fester Spalte. Coin-Fenster als Kacheln.

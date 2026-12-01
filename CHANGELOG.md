@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.65 (01.12.2026)
+
+**Neu**
+- Icons bei Exchanges (BNB, KCS, GT) und Wallets (nach Netzwerk, z. B. ETH), Storage mit Box-Symbol; geladen beim Anzeigen und im Gerät gemerkt
+- Sync-Symbol je Wallet/Exchange an fester Stelle neben dem Wert (keine eigene Zeile mehr)
+- Coin-Fenster als Kacheln mit Symbolen
+
+**Verbessert**
+- Fehlt ein Icon, bleibt der Buchstabe stehen
+
 ## 4.64 (01.12.2026)
 
 **Neu**

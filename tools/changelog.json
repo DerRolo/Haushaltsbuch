@@ -1,5 +1,18 @@
 [
  {
+  "v": "4.65",
+  "d": "01.12.2026",
+  "neu": [
+   "Icons bei Exchanges (BNB, KCS, GT) und Wallets (nach Netzwerk, z. B. ETH), Storage mit Box-Symbol; geladen beim Anzeigen und im Gerät gemerkt",
+   "Sync-Symbol je Wallet/Exchange an fester Stelle neben dem Wert (keine eigene Zeile mehr)",
+   "Coin-Fenster als Kacheln mit Symbolen"
+  ],
+  "besser": [
+   "Fehlt ein Icon, bleibt der Buchstabe stehen"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.64",
   "d": "01.12.2026",
   "neu": [
