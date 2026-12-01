@@ -379,3 +379,6 @@ Gesamt-Sync robuster: Pool von 3 für Wallets, Börsen nacheinander mit Fehlersa
 
 ## 4.70 (01.12.2026)
 Börsen-Abruf pro Börse getrennt: BNSTX[exchange] (Zustand), IMX[exchange] (Vorschau), BNST ist ein Proxy auf die aktuell gewählte Börse (EXC). bnRun hält lokal ST/im, damit parallele Läufe sich nicht überschreiben. Benachrichtigungen tragen ex.
+
+## 4.71 (01.12.2026)
+Bestände sortierbar (localStorage kb-srt). Kopfzeile: vier Ansichten. Kursverlauf: hist() lädt Binance-Tageskurse seitenweise (endTime) bis zur ersten Buchung, ergänzt über USDT/BTC; HP.v=2, alter Cache wird einmal neu geladen. Diagramm-Hinweis bei fehlenden Kursen.

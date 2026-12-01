@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.71 (01.12.2026)
+
+**Neu**
+- Übersicht: Bestände sortieren nach Wert, Gewinn €, Gewinn %, Menge oder A–Z; nochmal tippen dreht die Richtung; wird gemerkt
+- Kopfzeile: vierte Ansicht „Gewinn / Verlust gesamt“ (Euro und Prozent gegenüber investiert)
+
+**Verbessert**
+- Kursverlauf: Anzeige nennt jetzt Coins, für die zeitweise kein Kurs gefunden wurde
+
+**Behoben**
+- Kursverlauf-Diagramm: Es wurden nur die letzten 1000 Tage Kurse geladen (rund 2,7 Jahre). Davor galt der Einkaufswert statt des Kurses, deshalb sahen frühe Werte viel zu klein aus. Jetzt wird bis zur ersten Buchung zurück geladen, auch über USDT und BTC-Paare; der alte Verlauf wird beim ersten Start automatisch ergänzt
+
 ## 4.70 (01.12.2026)
 
 **Neu**
