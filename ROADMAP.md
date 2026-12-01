@@ -74,3 +74,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 
 - ✅ 4.63: Symbolleiste, Coin antippen, Einklapp-Knopf, Börse übernehmen vs. Abgleichen.
 - Offen (Vorschlag): Funktionen zum Bestand/Lücken zusammenführen (ein Ausgleichs-Dialog, Lücken füllen nur im Assistenten).
+
+## Offen nach 4.64
+Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/Airdrop) bei API-Import prüfen, Coin-Identität (Contract/CoinGecko-ID) statt Kürzel, Bestandsfunktionen zu einem Dialog zusammenlegen, Sync-Knopf pro Wallet mit Namen.

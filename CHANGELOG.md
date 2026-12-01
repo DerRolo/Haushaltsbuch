@@ -2,6 +2,28 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.64 (01.12.2026)
+
+**Neu**
+- Wallet-Leiste: Sync als Symbol neben Kurse, Info ganz rechts
+- Menü (Vierfeld-Symbol) mit Icons und dauerhaften Werkzeugen: Kurse laden, Auffälligkeiten, Lücken, Assistent, geschätzte Werte nachladen, Import
+- Menü in Wallets: Archivierte/versteckte und Storage ausblenden
+- Assistent als Schwebeknopf unten rechts
+- Verlauf: Profit je Verkauf/Tausch (absolut, grün/rot), Gebühr mit Coin-Menge und Euro
+- Buchungsformular kompakter: Menge und Coin nebeneinander, Seltenes unter „weitere“ und „Weitere Angaben“
+- Speichern-Leiste bleibt in Fenstern unten sichtbar
+- Euro-Guthaben: „Börse übernehmen“ wie bei Coins; „Alle … übernehmen“ oben
+
+**Verbessert**
+- Begriffe: Lager heißt Storage, Börsen heißt Exchanges, „Auf 0“ heißt Null
+- Reiter ohne Zahlen
+- Einstellungen: Datensicherung oben, Personen eigene Karte, Etherscan-Schlüssel erklärt
+- „Heute wert“-Vergleich im Verlauf entfernt, „geschätzt“-Marke nur noch bei fehlendem Wert
+
+**Behoben**
+- „Per API abrufen“ öffnet die API-Seite der jeweiligen Börse statt Buchen → Import
+- Unteren Bestandscheck entfernt (doppelt)
+
 ## 4.63 (01.12.2026)
 
 **Neu**

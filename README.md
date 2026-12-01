@@ -358,3 +358,6 @@ Schlüssel-Sicherung je Börse: `db.bk.keyGet(id)`/`keyPut(id,o)` → `backup/k-
 
 ## 4.63
 Icons in `IC` (wallet, head, tool, chart, list, cards, sync). Wallet-Kopfleiste `.wtop` (Icons + ⓘ rechts) und `.wtr` (Sync). `.cmtap` = Coin antippen → `cm`. `.wcol` sticky „Einklappen“ (braucht `.card.flat{overflow:clip}` und `--hh` = Höhe des Headers, in `render()` gesetzt), Aktion `wcol`. Knöpfe: `bnAdj` = „Börse übernehmen“, `adj` = Handeingabe.
+
+## 4.64 (01.12.2026)
+Begriffe: Storage (früher Lager), Exchanges, Null. Wallet-Leiste mit Sync-Symbol. Menü (Vierfeld-Symbol) enthält jetzt die dauerhaften Werkzeuge und die Ausblend-Schalter für Archiviert/Versteckt/Storage. Assistent-Schwebeknopf unten rechts. Verlauf zeigt Profit und Gebühr mit Coin-Menge. Buchungsformular kompakter. Einstellungen: Sicherung oben.
