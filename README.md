@@ -376,3 +376,6 @@ Krypto: Kopfzeile mit Umschalter Gesamtwert / Investiert / Profit (localStorage 
 
 ## 4.69 (01.12.2026)
 Gesamt-Sync robuster: Pool von 3 für Wallets, Börsen nacheinander mit Fehlersammlung, Zusammenfassung am Ende; hängende Läufe (>3 min) werden neu gestartet; Börsen-Vorschau je Wallet in IMX.
+
+## 4.70 (01.12.2026)
+Börsen-Abruf pro Börse getrennt: BNSTX[exchange] (Zustand), IMX[exchange] (Vorschau), BNST ist ein Proxy auf die aktuell gewählte Börse (EXC). bnRun hält lokal ST/im, damit parallele Läufe sich nicht überschreiben. Benachrichtigungen tragen ex.

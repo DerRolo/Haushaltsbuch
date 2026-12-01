@@ -267,3 +267,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 - Tokens mit gleichem Kürzel werden über den Vertrag unterschieden (idCoin, S.cfg.ctr). Neue Importe müssen den Vertrag (ct) bis zu mkProps/bookItem durchreichen.
 - Bestand ändern läuft über einen Dialog (adjHtml). Keine neuen parallelen Abgleichwege einbauen.
+
+- Börsen-Abruf: nie globalen Zustand teilen. Laufzustand in BNSTX[ex], Vorschau in IMX[ex]; in bnRun nur lokale ST/im benutzen (nach einem await kann EXC/IMW ein anderes sein).

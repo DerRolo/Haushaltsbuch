@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.70 (01.12.2026)
+
+**Neu**
+- Börsen laufen wirklich parallel: Binance, KuCoin und Gate.io können gleichzeitig abgerufen werden, jede mit eigenem Fortschritt, eigener Vorschau und eigener Benachrichtigung
+- Die Leiste oben und die Glocke zeigen alle laufenden Börsen
+
+**Verbessert**
+- Alle synchronisieren startet alle Börsen gleichzeitig (Wallets weiter höchstens drei auf einmal)
+
+**Behoben**
+- Während Binance lief, drehte sich das Sync-Zeichen bei KuCoin und Gate.io nicht und es kam nur eine Benachrichtigung von Binance (gemeinsamer Zustand für alle Börsen)
+- Benachrichtigung „neue Buchungen“ öffnet die Vorschau der richtigen Börse
+
 ## 4.69 (01.12.2026)
 
 **Verbessert**
