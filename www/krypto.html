@@ -969,7 +969,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.68',APP_DATE='01.12.2026';
+const APP_VER='4.69',APP_DATE='01.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1055,6 +1055,7 @@ const BNKx=id=>{try{return JSON.parse(localStorage.getItem(EXI[id].ls)||'{}')||{
 const BNSx=(id,o)=>{try{localStorage.setItem(EXI[id].ls,JSON.stringify(o))}catch(e){}};
 const BNK=()=>BNKx(EXC),BNS=o=>BNSx(EXC,o);
 const apiN=n=>/ API$/.test(n||''),exOfSrc=sr=>{const m=/^(bn|kc|gt)/.exec(sr||'');return m?m[1]:''},apiSrc=sr=>!!exOfSrc(sr);
+let IMX={};const imBack=wid=>{const w=S.wallets.find(x=>x.id===wid),k=w&&EXN(w);if(k&&IMX[wid]&&!(IM&&IM.ex===k))IM=IMX[wid]};
 let IMW=null;let BNST={busy:false,prog:'',err:'',stop:false};
 function bnForm(){const c=BNK(),X=EXI[EXC],has=!!(c.k&&c.s&&(!X.pass||c.pp)),P=c.parts||{},ck=(id,on,l)=>`<div><label class="qchk"><input type="checkbox" id="${id}" ${on?'checked':''}> ${l}</label></div>`;
   if(BNST.busy)return`<div class="small" id="bn-prog">${esc(BNST.prog)}</div><div class="hint">Kann dauern. App offen lassen.</div><div class="btns"><button class="btn ghost" data-act="bnStop">Abbrechen</button></div>`;
@@ -1305,7 +1306,7 @@ const syncTx=w=>S.tx.filter(t=>(t.w===w.id||t.w2===w.id)&&((t.tag==='Sync'&&t.hx
 const qoffHtml=()=>{const w=S.wallets.find(x=>x.id===QOFF);if(!w)return'';const n=syncTx(w).length;return`<div class="mbd" data-act="qoffX"></div><div class="msh"><div style="padding:14px"><b>Abfragen für ${esc(w.n)} ausschalten</b><div class="small muted" style="margin:6px 0 10px">Es gibt ${n} Buchungen, die aus der Synchronisation stammen (Tag „Sync“ oder Abgleich mit der Blockchain). Was soll damit passieren?</div><div class="btns" style="flex-direction:column;align-items:stretch"><button class="btn pri" data-act="qoffKeep">Behalten und nur ausschalten</button><button class="btn dng" data-act="qoffDel">${n} Buchungen entfernen</button><button class="btn ghost" data-act="qoffX">Abbrechen</button></div></div></div>`};
 function syncAfter(w,r,auto){const items=mkProps(w,r.ev);let n=0;
   if(auto){const rest=[];items.forEach(it=>{if(itemSafe(it,w)&&bookItem(w,it))n++;else rest.push(it)});PR[w.id]=rest;if(n)save()}else PR[w.id]=items;return n}
-function syncStart(id,quiet){const w=S.wallets.find(x=>x.id===id);if(!w||(CHK[id]&&CHK[id].busy))return Promise.resolve();CHK[id]={busy:true,real:{},meta:{},cov:[],errs:[],warn:[],ev:[]};render();
+function syncStart(id,quiet){const w=S.wallets.find(x=>x.id===id);if(!w||(CHK[id]&&CHK[id].busy&&Date.now()-(CHK[id].t0||0)<18e4))return Promise.resolve();CHK[id]={busy:true,t0:Date.now(),real:{},meta:{},cov:[],errs:[],warn:[],ev:[]};render();
   return syncRun(w).then(r=>{r.auto=0;try{r.auto=syncAfter(w,r,!!w.auto)}catch(e){r.errs.push('Auswertung: '+(e&&e.message||e))}CHK[id]=r;let al=0;try{al=autoLinkRun(true)}catch(e){}render();if(!quiet){if(r.errs.length&&!Object.keys(r.real).length)toast('Synchronisieren fehlgeschlagen');else if(r.auto||al)toast((r.auto?r.auto+' Buchungen automatisch eingetragen':'')+(r.auto&&al?' · ':'')+(al?al+' automatisch verbunden':''))}}).catch(e=>{CHK[id]={real:{},meta:{},cov:[],errs:[String(e&&e.message||e)],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};render()})}
 /* Automatisch verbinden: gleicher Hash oder eindeutig dieselbe Buchung (Sync-Daten gewinnen, Zuordnung bleibt) */
 function linkMerge(w,it,t){const snap=Object.assign({},t);t.hx=it.k;if(!t.url)t.url=it.h;if(it.cp&&!t.cp)t.cp=it.cp;if(it.cp&&!String(t.note||'').includes(it.cp))t.note=(t.note?t.note+' · ':'')+(it.q<0?'an ':'von ')+it.cp;if(it.f>0&&it.fc&&!(t.fs>0)){t.fc=it.fc;t.fs=it.f;t.fe=0;t.fest=2}
@@ -1558,7 +1559,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='kurs'){KURS={c:b.dataset.c,r:'1M',busy:true};render();kursLoad()}
   else if(a==='kursX'){KURS=null;render()}
   else if(a==='kursR'){KURS.r=v;kursLoad()}
-  else if(a==='bnOpen'){const wid=id||(W&&W.id)||'';pvRestore();IMW=wid;exSet(wid);BNSH=true;render()}
+  else if(a==='bnOpen'){const wid=id||(W&&W.id)||'';pvRestore();IMW=wid;exSet(wid);imBack(wid);BNSH=true;render()}
   else if(a==='bnRun')bnRun();
   else if(a==='kcUp')kcUp();
   else if(a==='kcDn')kcDn();
@@ -1623,7 +1624,11 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     else{let cur=0;(R.lots.get(w+'|'+c)||[]).forEach(l=>cur+=l.s);if(!(cur>1e-12))return toast('Schon 0');t={i:id2,t:'verlust',d:now,w,a:c,as:cur,eur:0,tag:'Ausgleich',note:'Auf 0 gesetzt'}}
     S.tx.push(t);save();render();toast((c==='€'?'Euro':c)+' auf 0 gesetzt',()=>{S.tx=S.tx.filter(x=>x.i!==id2);save();render()})}
   else if(a==='chk'){const w0=S.wallets.find(x=>x.id===id);if(w0&&isBnW(w0)){IMW=id;exSet(id);if(!BNST.busy)bnRun()}else syncStart(id)}
-  else if(a==='syncAll'){const L=S.wallets.filter(x=>x.st==='aktiv'&&canSync(x));if(!L.length)return toast('Noch nichts freigegeben: Beim Wallet (Stift) bei einer Adresse „Abfragen erlauben" anhaken.');if(SYALL)return;SYALL=true;render();(async()=>{const ex=L.filter(isBnW),ch=L.filter(w=>!isBnW(w));await Promise.all([Promise.all(ch.map(w=>syncStart(w.id,true))),(async()=>{for(const w of ex){IMW=w.id;exSet(w.id);if(!BNST.busy)await bnRun()}})()]);SYALL=false;render();toast(L.length+(L.length>1?' Wallets':' Wallet')+' synchronisiert')})()}
+  else if(a==='syncAll'){const L=S.wallets.filter(x=>x.st==='aktiv'&&canSync(x));if(!L.length)return toast('Noch nichts freigegeben: Beim Wallet (Stift) bei einer Adresse „Abfragen erlauben" anhaken.');if(SYALL)return;SYALL=true;render();(async()=>{const ex=L.filter(isBnW),ch=L.filter(w=>!isBnW(w)),bad=[];
+    const pool=async(arr,n,fn)=>{let i=0;await Promise.all(Array.from({length:Math.min(n,arr.length)},async()=>{while(i<arr.length){const w=arr[i++];try{await fn(w)}catch(e){bad.push(w.n+': '+(e&&e.message||e))}}}))};
+    await Promise.all([pool(ch,3,async w=>{await syncStart(w.id,true);const r=CHK[w.id];if(r&&r.errs&&r.errs.length&&!Object.keys(r.real||{}).length)bad.push(w.n+': '+String(r.errs[0]).slice(0,80))}),
+      (async()=>{for(const w of ex){try{let n=0;while(BNST.busy&&n++<600)await new Promise(r=>setTimeout(r,500));IMW=w.id;exSet(w.id);await bnRun();if(IM&&IM.ex===EXC)IMX[w.id]=IM;if(BNST.err)bad.push(w.n+': '+String(BNST.err).slice(0,80))}catch(e){bad.push(w.n+': '+(e&&e.message||e))}}})()]);
+    SYALL=false;render();toast(bad.length?(L.length-bad.length)+' von '+L.length+' synchronisiert. Fehler: '+bad.slice(0,3).join(' · '):L.length+(L.length>1?' Wallets':' Wallet')+' synchronisiert')})()}
   else if(a==='qtog'){const w=S.wallets.find(x=>x.id===id);if(!w)return;const ad=wnorm(w).addrs;if(canSync(w)){if(syncTx(w).length){QOFF=w.id;render()}else{w.addrs=ad.map(q=>Object.assign({},q,{q:false}));w.auto=false;delete CHK[w.id];delete PR[w.id];save();render()}}
     else{let n=0;w.addrs=ad.map(q=>{const ok=netsOf(q).length>0&&q.a;if(ok)n++;return Object.assign({},q,{q:!!ok})});if(!n)return toast('Bei dieser Adresse ist das Netzwerk noch nicht gewählt oder wird nicht unterstützt.');save();render();toast('Abfragen erlaubt. Gebucht wird erst, wenn du es bestätigst.')}}
   else if(a==='qoffX'){QOFF=null;render()}
@@ -1664,7 +1669,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='asW'){ASH=id;render()}
   else if(a==='asBack'){ASH='*';render()}
   else if(a==='asX'){shX()}
-  else if(a==='asGo'){const to=b.dataset.to;ASH=null;if(to==='auf'){AUFW=id;go('auff')}else if(to==='korr'){go('korr');WARNW=id;render()}else if(to==='bs'){XW.add(id);go('wallets')}else if(to==='imp'){IMW=id;exSet(id);BM='import';IMPV='bnapi';view='buchen';push();render()}}
+  else if(a==='asGo'){const to=b.dataset.to;ASH=null;if(to==='auf'){AUFW=id;go('auff')}else if(to==='korr'){go('korr');WARNW=id;render()}else if(to==='bs'){XW.add(id);go('wallets')}else if(to==='imp'){IMW=id;exSet(id);imBack(id);BM='import';IMPV='bnapi';view='buchen';push();render()}}
   else if(a==='spamCoin'){const c=b.dataset.c,key=spamKey(c,null),hid=(S.cfg.hide||[]).includes(c),had=(S.cfg.spam||[]).includes(key);S.cfg.spam=[...new Set([...(S.cfg.spam||[]),key])];if(!hid)S.cfg.hide=[...(S.cfg.hide||[]),c];save();render();toast(c+' als Spam markiert und ausgeblendet',()=>{if(!had)S.cfg.spam=S.cfg.spam.filter(x=>x!==key);if(!hid)S.cfg.hide=S.cfg.hide.filter(x=>x!==c);save();render()})}
   else if(a==='deepOut'||a==='deepIn'){const t=S.tx.find(x=>x.i===b.dataset.i);if(!t)return;const w=S.wallets.find(x=>x.id===t.w);if(!w)return;const snap=Object.assign({},t);let lg=lagerFor(w),mk=false;if(!lg){lg=wnorm({id:uid(),n:w.n+' Staking',st:'aktiv',k:'lager'});S.wallets.push(lg);mk=true}
     if(a==='deepOut'){t.w=w.id;t.w2=lg.id}else{t.w=lg.id;t.w2=w.id}save();render();toast(a==='deepOut'?'Als Abgang ins Storage gebucht':'Als Zubuchung aus dem Storage gebucht',()=>{for(const k in t)delete t[k];Object.assign(t,snap);if(mk)S.wallets=S.wallets.filter(x=>x.id!==lg.id);save();render()})}
@@ -1680,7 +1685,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='dupDel'){const t=S.tx.find(x=>x.i===b.dataset.i);if(!t)return;const pr=dupPairs().find(q=>q[0].i===t.i||q[1].i===t.i),k=pr&&S.tx.find(x=>x.i===(pr[0].i===t.i?pr[1].i:pr[0].i)),old=k?JSON.stringify(k):null,got=[];if(k){if(!k.url&&t.url){k.url=t.url;got.push('Hash')}if(!k.note&&t.note){k.note=t.note;got.push('Notiz')}if((!k.tag||k.tag==='Sync')&&t.tag&&t.tag!=='Sync'){k.tag=t.tag;got.push('Kategorie')}if(!k.fe&&t.fe){k.fe=t.fe;got.push('Gebühr')}}S.tx=S.tx.filter(x=>x.i!==t.i);save();render();toast('Gelöscht'+(got.length?' · '+got.join(', ')+' übernommen':''),()=>{S.tx.push(t);if(k&&old){Object.keys(k).forEach(z=>delete k[z]);Object.assign(k,JSON.parse(old))}save();render()})}
   else if(a==='dupIgn'){(S.cfg.dupIgn=S.cfg.dupIgn||[]).push(b.dataset.i+'|'+b.dataset.j);save();render()}
   else if(a==='chkRm'){const t=S.tx.find(x=>x.i===b.dataset.i);if(!t)return;S.tx=S.tx.filter(x=>x.i!==t.i);save();render();toast('Buchung entfernt',()=>{S.tx.push(t);save();render()})}
-  else if(a==='bnSh'){pvRestore();IMW=id||IMW;exSet(IMW);BNSH=true;render()}
+  else if(a==='bnSh'){pvRestore();IMW=id||IMW;exSet(IMW);imBack(IMW);BNSH=true;render()}
   else if(a==='bnshX'||a==='shX'){shX()}
   else if(a==='bnshGo'){BNSH=false;BNSHP=false;IMW=IMW||'';BM='import';IMPV='bnapi';view='buchen';push();render()}
   else if(a==='lvX'){LVH=null;render()}

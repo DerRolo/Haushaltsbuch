@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.69 (01.12.2026)
+
+**Verbessert**
+- Alle synchronisieren: höchstens drei Wallets gleichzeitig (öffentliche Knoten drosseln sonst), Börsen nacheinander, am Ende steht, wie viele geklappt haben und woran es lag
+- Die Vorschau jeder Börse bleibt erhalten, auch wenn danach die nächste Börse abgerufen wird
+
+**Behoben**
+- Alle synchronisieren: Wallets, deren letzter Lauf hängen geblieben war, wurden still übersprungen – jetzt wird nach 3 Minuten neu gestartet
+- Alle synchronisieren: ein Fehler bei einer Börse stoppte den Rest und ließ den Knopf drehen
+
 ## 4.68 (01.12.2026)
 
 **Neu**

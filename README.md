@@ -373,3 +373,6 @@ Haushaltsbuch: Tabs Eintragen, Verlauf, Auswertung, Konten, Autos, Regelmäßig,
 
 ## 4.68 (01.12.2026)
 Krypto: Kopfzeile mit Umschalter Gesamtwert / Investiert / Profit (localStorage kb-hsm). Assistent → Lücken öffnet direkt das Wallet (WARNW).
+
+## 4.69 (01.12.2026)
+Gesamt-Sync robuster: Pool von 3 für Wallets, Börsen nacheinander mit Fehlersammlung, Zusammenfassung am Ende; hängende Läufe (>3 min) werden neu gestartet; Börsen-Vorschau je Wallet in IMX.
