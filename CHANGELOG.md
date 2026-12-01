@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.66 (01.12.2026)
+
+**Neu**
+- Coin-Identität bei Blockchain-Abfragen: Der Vertrag (Contract) eines Tokens wird beim ersten Buchen zum Kürzel gemerkt. Kommt später ein anderer Token mit gleichem Kürzel, heißt er z. B. PEAK·BBBB, bekommt keinen fremden Bestand und keinen fremden Kurs, bis du ihn zuordnest
+- Vertrag steht in der Notiz der Buchung
+- Ein Dialog „Bestand ändern“: Zahl eintragen (Übernehmen) oder Null; direkt daneben „Börse übernehmen“
+
+**Verbessert**
+- Zeilen kürzer: „Börse übernehmen“ und „Ändern“ statt vier Knöpfe
+- „Alle Lücken als Zubuchung eintragen“ fragt vorher nach und warnt, dass es Bestand erfindet
+- Bestandsabfrage der Chain trennt gleiche Kürzel mit anderem Vertrag
+
 ## 4.65 (01.12.2026)
 
 **Neu**

@@ -1,5 +1,20 @@
 [
  {
+  "v": "4.66",
+  "d": "01.12.2026",
+  "neu": [
+   "Coin-Identität bei Blockchain-Abfragen: Der Vertrag (Contract) eines Tokens wird beim ersten Buchen zum Kürzel gemerkt. Kommt später ein anderer Token mit gleichem Kürzel, heißt er z. B. PEAK·BBBB, bekommt keinen fremden Bestand und keinen fremden Kurs, bis du ihn zuordnest",
+   "Vertrag steht in der Notiz der Buchung",
+   "Ein Dialog „Bestand ändern“: Zahl eintragen (Übernehmen) oder Null; direkt daneben „Börse übernehmen“"
+  ],
+  "besser": [
+   "Zeilen kürzer: „Börse übernehmen“ und „Ändern“ statt vier Knöpfe",
+   "„Alle Lücken als Zubuchung eintragen“ fragt vorher nach und warnt, dass es Bestand erfindet",
+   "Bestandsabfrage der Chain trennt gleiche Kürzel mit anderem Vertrag"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.65",
   "d": "01.12.2026",
   "neu": [

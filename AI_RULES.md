@@ -264,3 +264,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Zwei Arten, einen Bestand zu ändern, immer klar benennen: „Börse übernehmen“ (automatisch aus dem Stand der Börse) und „Abgleichen“ (Handeingabe). Nie beide „Abgleichen“ nennen.
 - Aktionen auf Coins über Antippen von Icon/Name (`.cmtap`), keine eigenen „⋯“-Knöpfe pro Zeile.
 - Sticky-Elemente in Karten: `overflow:hidden` bricht `position:sticky`, stattdessen `overflow:clip`.
+
+- Tokens mit gleichem Kürzel werden über den Vertrag unterschieden (idCoin, S.cfg.ctr). Neue Importe müssen den Vertrag (ct) bis zu mkProps/bookItem durchreichen.
+- Bestand ändern läuft über einen Dialog (adjHtml). Keine neuen parallelen Abgleichwege einbauen.
