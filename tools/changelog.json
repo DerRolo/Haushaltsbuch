@@ -1,5 +1,19 @@
 [
  {
+  "v": "4.63",
+  "d": "01.12.2026",
+  "neu": [
+   "Wallets: Symbolleiste (+ Wallet, Assistent, Lücken mit Zähler, Kurse als Kurve mit Sync-Zeichen), das ⓘ steht ganz rechts, Sync darunter",
+   "Verlauf: Liste und Karten als Symbole",
+   "Coin antippen (Icon oder Name) öffnet die Coin-Aktionen, der Knopf „⋯ Coin“ entfällt",
+   "Beim Aufklappen eines Wallets schwebt oben ein „Einklappen“-Knopf, der einklappt und zum Wallet zurückspringt"
+  ],
+  "besser": [
+   "Zwei klar getrennte Knöpfe: „Börse übernehmen“ (sofort auf den Stand der Börse) und „Abgleichen“ (Handeingabe)",
+   "Bestandscheck und Assistent heißen jetzt „Börse übernehmen“ / „Alle übernehmen“"
+  ]
+ },
+ {
   "v": "4.62",
   "d": "01.12.2026",
   "neu": [

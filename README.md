@@ -355,3 +355,6 @@ Schlüssel-Sicherung je Börse: `db.bk.keyGet(id)`/`keyPut(id,o)` → `backup/k-
 
 ## 4.62
 `EXN(w)` liefert für Lager (`k:'lager'`) nie eine Börse, damit „Binance Stake“ kein API-Tag/Abruf bekommt. Wallet-Reiter: `WT` (alle/boerse/wallet/lager, `kb-wt`), `WLH` Lager ausblenden (`kb-wlh`), Filter `fk` in `V.wallets`.
+
+## 4.63
+Icons in `IC` (wallet, head, tool, chart, list, cards, sync). Wallet-Kopfleiste `.wtop` (Icons + ⓘ rechts) und `.wtr` (Sync). `.cmtap` = Coin antippen → `cm`. `.wcol` sticky „Einklappen“ (braucht `.card.flat{overflow:clip}` und `--hh` = Höhe des Headers, in `render()` gesetzt), Aktion `wcol`. Knöpfe: `bnAdj` = „Börse übernehmen“, `adj` = Handeingabe.

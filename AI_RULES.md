@@ -260,3 +260,7 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Sync: so viele Infos wie möglich mitnehmen (Quelle, Art, Adresse, Order). Was die Börse nicht liefert, als „unbekannt“ kennzeichnen, nie raten.
 
 - Börsen-Erkennung über den Namen (`EXN`) darf nie Lager treffen. Neue Wallet-Arten brauchen einen Reiter in der Wallet-Liste und die gleiche Aktiv/Archiviert-Logik.
+
+- Zwei Arten, einen Bestand zu ändern, immer klar benennen: „Börse übernehmen“ (automatisch aus dem Stand der Börse) und „Abgleichen“ (Handeingabe). Nie beide „Abgleichen“ nennen.
+- Aktionen auf Coins über Antippen von Icon/Name (`.cmtap`), keine eigenen „⋯“-Knöpfe pro Zeile.
+- Sticky-Elemente in Karten: `overflow:hidden` bricht `position:sticky`, stattdessen `overflow:clip`.

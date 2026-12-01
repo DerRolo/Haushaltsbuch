@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.63 (01.12.2026)
+
+**Neu**
+- Wallets: Symbolleiste (+ Wallet, Assistent, Lücken mit Zähler, Kurse als Kurve mit Sync-Zeichen), das ⓘ steht ganz rechts, Sync darunter
+- Verlauf: Liste und Karten als Symbole
+- Coin antippen (Icon oder Name) öffnet die Coin-Aktionen, der Knopf „⋯ Coin“ entfällt
+- Beim Aufklappen eines Wallets schwebt oben ein „Einklappen“-Knopf, der einklappt und zum Wallet zurückspringt
+
+**Verbessert**
+- Zwei klar getrennte Knöpfe: „Börse übernehmen“ (sofort auf den Stand der Börse) und „Abgleichen“ (Handeingabe)
+- Bestandscheck und Assistent heißen jetzt „Börse übernehmen“ / „Alle übernehmen“
+
 ## 4.62 (01.12.2026)
 
 **Neu**

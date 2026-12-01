@@ -71,3 +71,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Offen: KuCoin/Gate.io gleiche Zusatzinfos und Earn, Binance-Abruf mit echtem Konto prüfen (Zeitraum, neueste Daten), Stichtag „Bestand festschreiben“.
 
 - ✅ 4.62: Reiter Börsen/Wallets/Lager, Lager ohne API.
+
+- ✅ 4.63: Symbolleiste, Coin antippen, Einklapp-Knopf, Börse übernehmen vs. Abgleichen.
+- Offen (Vorschlag): Funktionen zum Bestand/Lücken zusammenführen (ein Ausgleichs-Dialog, Lücken füllen nur im Assistenten).
