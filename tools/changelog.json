@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.68",
+  "d": "01.12.2026",
+  "neu": [
+   "Krypto: Kopfzeile mit Umschalter – Antippen wechselt zwischen Gesamtwert, Investiert und Profit des Jahres (merkt sich die Auswahl); spart Platz"
+  ],
+  "besser": [],
+  "fix": [
+   "Assistent: „Lücke füllen“ und ähnliche Knöpfe öffnen jetzt direkt die Lücken dieses Wallets statt der allgemeinen Ansicht"
+  ]
+ },
+ {
   "v": "4.67",
   "d": "01.12.2026",
   "neu": [

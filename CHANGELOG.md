@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.68 (01.12.2026)
+
+**Neu**
+- Krypto: Kopfzeile mit Umschalter – Antippen wechselt zwischen Gesamtwert, Investiert und Profit des Jahres (merkt sich die Auswahl); spart Platz
+
+**Behoben**
+- Assistent: „Lücke füllen“ und ähnliche Knöpfe öffnen jetzt direkt die Lücken dieses Wallets statt der allgemeinen Ansicht
+
 ## 4.67 (01.12.2026)
 
 **Neu**

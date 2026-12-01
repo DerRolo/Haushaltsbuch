@@ -370,3 +370,6 @@ Coin-Identität: S.cfg.ctr merkt je Kürzel den ersten gebuchten Vertrag. Abweic
 
 ## 4.67 (01.12.2026)
 Haushaltsbuch: Tabs Eintragen, Verlauf, Auswertung, Konten, Autos, Regelmäßig, Steuer. Auto → Diagramme, nächster Termin je Wartungsart (v.iv), Glocke „Gebucht“ (localStorage hb-autolog). Krypto: Profit des Jahres in der Kopfzeile, stabile Coin-Reihenfolge je geöffnetem Wallet.
+
+## 4.68 (01.12.2026)
+Krypto: Kopfzeile mit Umschalter Gesamtwert / Investiert / Profit (localStorage kb-hsm). Assistent → Lücken öffnet direkt das Wallet (WARNW).
