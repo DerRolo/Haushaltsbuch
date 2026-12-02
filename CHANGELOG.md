@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.72 (02.12.2026)
+
+**Neu**
+- Kursverlauf-Hinweis unter dem Diagramm: Die genannten Coins sind jetzt antippbar und öffnen das Coin-Menü (Coin zuordnen, Kurs eintragen, Kursverlauf, Ausblenden, Spam, NFT)
+
+**Verbessert**
+- Kursverlauf nutzt jetzt deine Coin-Zuordnung (CoinGecko), auch für Coins, die Binance nicht führt (bis zu 365 Tage zurück; ältere Tage zählen weiter mit dem Einkaufswert)
+- Nach dem Zuordnen eines Coins wird sein Kursverlauf sofort nachgeladen
+
+**Behoben**
+- Coins mit gesetzter Zuordnung (z. B. VRA, PEAK, POL) standen trotzdem unter dem Diagramm, weil der Kursverlauf nur bei Binance gesucht hat und die Zuordnung nur für den aktuellen Kurs galt
+- USDT bekam keinen Kursverlauf (Binance hat kein USDT/EUR-Paar); er wird jetzt aus EUR/USDT berechnet
+
 ## 4.71 (01.12.2026)
 
 **Neu**

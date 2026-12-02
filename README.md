@@ -382,3 +382,6 @@ Börsen-Abruf pro Börse getrennt: BNSTX[exchange] (Zustand), IMX[exchange] (Vor
 
 ## 4.71 (01.12.2026)
 Bestände sortierbar (localStorage kb-srt). Kopfzeile: vier Ansichten. Kursverlauf: hist() lädt Binance-Tageskurse seitenweise (endTime) bis zur ersten Buchung, ergänzt über USDT/BTC; HP.v=2, alter Cache wird einmal neu geladen. Diagramm-Hinweis bei fehlenden Kursen.
+
+## 4.72 (02.12.2026)
+Kursverlauf: `hist()` nutzt für Coins mit Zuordnung (`cfg.cn`) zuerst CoinGecko (`histCG`, market_chart, 365 Tage, Pause zwischen Aufrufen, ein Wiederholversuch), USDT wird aus `EURUSDT` berechnet (1/Kurs). `histOne(c)` lädt nach `cgPick` den Verlauf des Coins nach. Hinweis unter dem Diagramm: Coins als `.cmtap`-Chips (Act `cm`) mit Coin-Menü. Netzwerk nicht getestet (Sandbox ohne Internet).
