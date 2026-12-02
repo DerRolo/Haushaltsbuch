@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.74 (02.12.2026)
+
+**Neu**
+- Tutorial in beiden Apps: Auf dem Startbildschirm (Verbinden) gibt es den Knopf „Tutorial“. Er öffnet ein eigenes Fenster von unten mit Erklärungen und Videos; Zurück oder „Schließen“ schließt nur dieses Fenster, nicht die App
+- Krypto-Buch: Tutorial auch im ⋯ Menü
+- Einträge und Videos werden in der gemeinsamen Datei tutorial.js gepflegt (Videos in www/tutorial/)
+
 ## 4.73 (02.12.2026)
 
 **Neu**

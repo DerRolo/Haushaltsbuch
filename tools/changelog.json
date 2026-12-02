@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.74",
+  "d": "02.12.2026",
+  "neu": [
+   "Tutorial in beiden Apps: Auf dem Startbildschirm (Verbinden) gibt es den Knopf „Tutorial“. Er öffnet ein eigenes Fenster von unten mit Erklärungen und Videos; Zurück oder „Schließen“ schließt nur dieses Fenster, nicht die App",
+   "Krypto-Buch: Tutorial auch im ⋯ Menü",
+   "Einträge und Videos werden in der gemeinsamen Datei tutorial.js gepflegt (Videos in www/tutorial/)"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.73",
   "d": "02.12.2026",
   "neu": [

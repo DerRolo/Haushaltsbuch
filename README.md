@@ -388,3 +388,6 @@ Kursverlauf: `hist()` nutzt für Coins mit Zuordnung (`cfg.cn`) zuerst CoinGecko
 
 ## 4.73 (02.12.2026)
 Neue Ansicht `V.coinz` (Act `coinz`, Menü ⋯, Reiter Übersicht bleibt markiert): offene Coins (Kurs oder Kursverlauf fehlt) mit Zuordnen/Spam, Zugeordnetes in `sec('czdone')`. `ensureMapHist()` lädt beim Öffnen für Coins mit `cfg.cn` ohne `HP.p[c]` den Verlauf nach (einmal pro Sitzung, `MHT`). Hinweis unter dem Diagramm einklappbar (`sec`-Schlüssel `hmiss`). Kopfzeile „Kumuliert“. Assistent: Erledigtes in `sec('asdone')` bzw. `sec('asdoneS')`. Netzwerk nicht getestet (Sandbox ohne Internet), Oberfläche im Headless-Browser mit Testdaten geprüft.
+
+## 4.74 (02.12.2026)
+Tutorial-Fenster: gemeinsame `www/tutorial.js` (`window.TUT`, Einträge in `ITEMS` mit `app`, `t`/`h`, `te`/`he`, `v` für das Video). Haushaltsbuch: `A.tut` über `openModal` (Zurück schließt nur das Fenster). Krypto-Buch: Flag `TUTO` in der Sheet-Kette (`render`, `shOpen`, `shCloseTop`), Acts `tut`/`tutX`, Eintrag im ⋯ Menü. Videos liegen in `www/tutorial/` (mp4, H.264, kurz und komprimiert), `sw.js` lässt `/tutorial/` aus dem Cache heraus (Videos brauchen Range-Anfragen) und listet `tutorial.js`. Die Videos stecken in der APK mit, große Dateien vergrößern sie.
