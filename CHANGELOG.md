@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.73 (02.12.2026)
+
+**Neu**
+- Neue Seite „Coin-Zuordnungen“ (⋯ Menü, auch über den Hinweis unter dem Diagramm): oben nur, was noch offen ist (Kurs oder Kursverlauf fehlt) mit „Zuordnen“ und „Spam“, bereits Zugeordnetes eingeklappt darunter; „Jetzt prüfen und laden“ holt alles Fehlende
+- Beim Öffnen der Übersicht werden zugeordnete Coins ohne Kursverlauf automatisch nachgeladen
+
+**Verbessert**
+- Kopfzeile: Ansicht „Kumuliert“ ist kompakt (Titel, darunter Betrag und Prozent in Klammern auf einer Zeile, auch auf dem Handy)
+- Hinweis unter dem Diagramm ist eingeklappt (eine Zeile mit Anzahl) statt einer langen Liste
+- Assistent: Erledigte Wallets und erledigte Schritte sind eingeklappt unter „Erledigt“, offene stehen oben
+
 ## 4.72 (02.12.2026)
 
 **Neu**

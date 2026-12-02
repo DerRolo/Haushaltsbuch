@@ -385,3 +385,6 @@ Bestände sortierbar (localStorage kb-srt). Kopfzeile: vier Ansichten. Kursverla
 
 ## 4.72 (02.12.2026)
 Kursverlauf: `hist()` nutzt für Coins mit Zuordnung (`cfg.cn`) zuerst CoinGecko (`histCG`, market_chart, 365 Tage, Pause zwischen Aufrufen, ein Wiederholversuch), USDT wird aus `EURUSDT` berechnet (1/Kurs). `histOne(c)` lädt nach `cgPick` den Verlauf des Coins nach. Hinweis unter dem Diagramm: Coins als `.cmtap`-Chips (Act `cm`) mit Coin-Menü. Netzwerk nicht getestet (Sandbox ohne Internet).
+
+## 4.73 (02.12.2026)
+Neue Ansicht `V.coinz` (Act `coinz`, Menü ⋯, Reiter Übersicht bleibt markiert): offene Coins (Kurs oder Kursverlauf fehlt) mit Zuordnen/Spam, Zugeordnetes in `sec('czdone')`. `ensureMapHist()` lädt beim Öffnen für Coins mit `cfg.cn` ohne `HP.p[c]` den Verlauf nach (einmal pro Sitzung, `MHT`). Hinweis unter dem Diagramm einklappbar (`sec`-Schlüssel `hmiss`). Kopfzeile „Kumuliert“. Assistent: Erledigtes in `sec('asdone')` bzw. `sec('asdoneS')`. Netzwerk nicht getestet (Sandbox ohne Internet), Oberfläche im Headless-Browser mit Testdaten geprüft.
