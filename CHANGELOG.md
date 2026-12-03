@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.79 (03.12.2026)
+
+**Neu**
+- Krypto-Buch, Prüfen: Stufe 4 „Tiefensuche“. Sie sucht Ketten (A → B → C über ein Zwischen-Wallet), Sammel-Zugänge (Lücke = Summe aus 2 bis 3 Abgängen) und lockere Einzel-Zuordnungen (bis 6 % Abweichung, bis 90 Tage). Alles mit Punkten (bewusst nach oben begrenzt), Begründung und ohne Sammelbuchung: jeder Weg wird einzeln nach Rückfrage gebucht. Stufe 2 hat Vorrang, was dort vergeben ist, wird nicht nochmal gezeigt
+
+**Verbessert**
+- Übersicht: „Coins ohne Kurs“ unter dem Diagramm lässt sich jetzt aufklappen. Die Liste zeigt alle Coins ohne Kurs mit Menge und Einkaufswert, dazu „Zuordnen“ und „Kurs eintragen“. Vorher waren Coins unter 1 € Einkaufswert nicht zu sehen
+
 ## 4.78 (03.12.2026)
 
 **Neu**
