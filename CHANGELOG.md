@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.102 (03.12.2026)
+
+**Neu**
+- Gate.io-CSV-Import: Quelle „Gate.io“, Datei „spot_bill“ (Kontobuch aus dem Gate-Export). Mehrere Dateien auf einmal, überlappende Zeiträume werden entdoppelt
+
 ## 4.101 (03.12.2026)
 
 **Neu**

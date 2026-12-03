@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.102",
+  "d": "03.12.2026",
+  "neu": [
+   "Gate.io-CSV-Import: Quelle „Gate.io“, Datei „spot_bill“ (Kontobuch aus dem Gate-Export). Mehrere Dateien auf einmal, überlappende Zeiträume werden entdoppelt"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.101",
   "d": "03.12.2026",
   "neu": [
