@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.101 (03.12.2026)
+
+**Neu**
+- KuCoin-CSV-Import: Quelle „KuCoin“ im Import, Datei „Spot Orders → Filled Orders (Show Order-Splitting)“. Mehrere CSVs (z. B. je Jahr) lassen sich auf einmal auswählen. Fehlende EUR-Werte werden danach wie bei Binance nachgeladen
+
 ## 4.100 (03.12.2026)
 
 **Neu**

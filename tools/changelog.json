@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.101",
+  "d": "03.12.2026",
+  "neu": [
+   "KuCoin-CSV-Import: Quelle „KuCoin“ im Import, Datei „Spot Orders → Filled Orders (Show Order-Splitting)“. Mehrere CSVs (z. B. je Jahr) lassen sich auf einmal auswählen. Fehlende EUR-Werte werden danach wie bei Binance nachgeladen"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.100",
   "d": "03.12.2026",
   "neu": [
