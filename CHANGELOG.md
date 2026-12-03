@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.93 (03.12.2026)
+
+**Neu**
+- „Alles prüfen“: ein Knopf oben im Reiter Prüfen. Fragt Börsen und Wallets neu ab, entfernt eindeutige Doppelte, bucht Herkünfte und Tiefensuche, gleicht Lücken aus und setzt zuletzt den Bestand auf den Stand der Börse. Alles mit „Alles rückgängig“
+- Quelle jeder Buchung sichtbar: API ✓, CSV ✓, Sync, manuell. Verlauf-Filter dazu
+
 ## 4.92 (03.12.2026)
 
 **Behoben**

@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.93",
+  "d": "03.12.2026",
+  "neu": [
+   "„Alles prüfen“: ein Knopf oben im Reiter Prüfen. Fragt Börsen und Wallets neu ab, entfernt eindeutige Doppelte, bucht Herkünfte und Tiefensuche, gleicht Lücken aus und setzt zuletzt den Bestand auf den Stand der Börse. Alles mit „Alles rückgängig“",
+   "Quelle jeder Buchung sichtbar: API ✓, CSV ✓, Sync, manuell. Verlauf-Filter dazu"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.92",
   "d": "03.12.2026",
   "neu": [],
