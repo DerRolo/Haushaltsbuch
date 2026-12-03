@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.96 (03.12.2026)
+
+**Behoben**
+- Wallet-Zeile: Stift und ⋮ überdecken nicht mehr den Sync-Haken und den Betrag
+
 ## 4.95 (03.12.2026)
 
 **Neu**

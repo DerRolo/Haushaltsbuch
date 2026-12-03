@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.96",
+  "d": "03.12.2026",
+  "neu": [],
+  "besser": [],
+  "fix": [
+   "Wallet-Zeile: Stift und ⋮ überdecken nicht mehr den Sync-Haken und den Betrag"
+  ]
+ },
+ {
   "v": "4.95",
   "d": "03.12.2026",
   "neu": [
