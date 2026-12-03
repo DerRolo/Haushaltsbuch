@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.90 (03.12.2026)
+
+**Verbessert**
+- Das ⚠ in der Wallet-Zeile ist weg. „Hinweise zu Lücken ansehen“ steht jetzt im Menü ⋮
+
 ## 4.89 (03.12.2026)
 
 **Neu**

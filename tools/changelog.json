@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.90",
+  "d": "03.12.2026",
+  "neu": [],
+  "besser": [
+   "Das ⚠ in der Wallet-Zeile ist weg. „Hinweise zu Lücken ansehen“ steht jetzt im Menü ⋮"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.89",
   "d": "03.12.2026",
   "neu": [
