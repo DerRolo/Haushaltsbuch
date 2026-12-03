@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.105 (03.12.2026)
+
+**Neu**
+- Import: Ziel-Börse als Karten (nur Börsen) mit Name, aktuellem Wert, Zahl der Buchungen und letzter Buchung. Passende Namen (z. B. „KuCoin 2“) sind markiert
+- Import: „+ Weitere Dateien“ fügt weitere ZIPs/CSVs hinzu, bevor importiert wird
+- Import: „↶ Rückgängig“ für den letzten Import (im Import-Reiter und direkt nach dem Import)
+
 ## 4.104 (03.12.2026)
 
 **Neu**
@@ -11,6 +18,7 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 **Verbessert**
 - KuCoin- und Gate.io-CSV erkennen später per API geholte gleiche Orders als schon vorhanden (kein Doppelt-Buchen)
 - Quellenname „Import KuCoin/Gate.io/Binance (CSV)“
+- Import wählt das Ziel-Wallet nach Börsennamen (KuCoin, Gate, Binance) vor, sonst „neues Wallet“ statt irgendeines ersten
 
 ## 4.103 (03.12.2026)
 
