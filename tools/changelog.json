@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.87",
+  "d": "03.12.2026",
+  "neu": [
+   "Crypto.com (Exchange) per API (nur Lesen): Bestände, Ein- und Auszahlungen und Trades. Wallet mit „Crypto.com“ im Namen als Börse anlegen, dann Schlüssel und Secret eintragen. Gilt nur für das Exchange-Konto, die Crypto.com App hat keine API",
+   "Proxy-Worker Version 3 (Crypto.com braucht POST): muss in Cloudflare neu bereitgestellt werden, wenn du im Web oder auf dem iPhone abrufst"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.86",
   "d": "03.12.2026",
   "neu": [

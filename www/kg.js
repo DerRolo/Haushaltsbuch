@@ -8,11 +8,11 @@ const enc=s=>new TextEncoder().encode(s),hex=b=>Array.from(new Uint8Array(b)).ma
 const qs=p=>Object.keys(p).filter(k=>p[k]!==undefined&&p[k]!==null&&p[k]!=='').map(k=>k+'='+encodeURIComponent(p[k])).join('&');
 const wins=(a,b,d)=>{const L=[];for(let s=a;s<b;s+=d*DAY)L.push([s,Math.min(s+d*DAY-1,b)]);return L};
 const lower=h=>{const o={};for(const k in(h||{}))o[k.toLowerCase()]=h[k];return o};
-async function transport(F,url,method,hd){
+async function transport(F,url,method,hd,body){
   const C=root.Capacitor,cap=C&&C.Plugins&&C.Plugins.CapacitorHttp,native=C&&C.isNativePlatform&&C.isNativePlatform();
-  const viaCap=async()=>{const r=await cap.request({url,method,headers:hd});let d=r.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){}}return{status:r.status,h:lower(r.headers),j:d}};
+  const viaCap=async()=>{const r=await cap.request(body!==undefined?{url,method,headers:hd,data:JSON.parse(body)}:{url,method,headers:hd});let d=r.data;if(typeof d==='string'){try{d=JSON.parse(d)}catch(e){}}return{status:r.status,h:lower(r.headers),j:d}};
   if(native&&cap)return viaCap();
-  try{const r=await F(url,{method,headers:hd});let j=null;try{j=await r.json()}catch(e){}const h={};if(r.headers&&r.headers.forEach)r.headers.forEach((v,k)=>h[k.toLowerCase()]=v);return{status:r.status,h,j}}
+  try{const r=await F(url,body!==undefined?{method,headers:hd,body}:{method,headers:hd});let j=null;try{j=await r.json()}catch(e){}const h={};if(r.headers&&r.headers.forEach)r.headers.forEach((v,k)=>h[k.toLowerCase()]=v);return{status:r.status,h,j}}
   catch(e){if(cap)return viaCap();throw e}}
 function setup(o,def,pfx,name){
   const subtle=o.subtle||(root.crypto&&root.crypto.subtle),F=o.fetch||(root.fetch&&root.fetch.bind(root)),now=o.now||Date.now,prog=o.onProg||(()=>{}),stop=o.stop||(()=>false);
@@ -22,7 +22,11 @@ function setup(o,def,pfx,name){
     let r;try{r=await transport(F,base+path+(q?'?'+q:''),'GET',hd)}catch(e){throw new Error(px?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem neuen Proxy-Code (Version mit '+name+') deployt ist.':(web()?name+' lässt im Browser keine direkte Abfrage zu. Nutze die App (APK) oder trage unten einen Proxy ein.':'Keine Verbindung zu '+name+' ('+(e&&e.message||e)+').'))}
     if(r.status===429){if(tries>=3)throw new Error(name+': zu viele Abfragen. Bitte in ein paar Minuten nochmal.');await sleep(Math.min(Math.max(parseInt(r.h['retry-after']||'0',10)*1000,4000),30000));return get(path,q,hd,tries+1)}
     await sleep(o.pace===undefined?120:o.pace);return r}
-  return{subtle,now,prog,get,base}}
+  async function post(path,body,hd,tries){tries=tries||0;if(stop())throw Object.assign(new Error('Abgebrochen'),{stopped:true});
+    let r;try{r=await transport(F,base+path,'POST',Object.assign({'Content-Type':'application/json',Accept:'application/json'},hd||{}),JSON.stringify(body))}catch(e){throw new Error(px?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem neuen Proxy-Code (Version mit '+name+') deployt ist.':(web()?name+' lässt im Browser keine direkte Abfrage zu. Nutze die App (APK) oder trage unten einen Proxy ein.':'Keine Verbindung zu '+name+' ('+(e&&e.message||e)+').'))}
+    if(r.status===429||(r.j&&r.j.code===10006)){if(tries>=4)throw new Error(name+': zu viele Abfragen. Bitte in ein paar Minuten nochmal.');await sleep(2500*(tries+1));return post(path,Object.assign({},body,{nonce:Date.now()}),hd,tries+1)}
+    await sleep(o.pace===undefined?120:o.pace);return r}
+  return{subtle,now,prog,get,post,base}}
 const part=(warn,prog)=>async(nm,f)=>{prog(nm+' …');try{return await f()}catch(e){if(e.stopped||e.fatal)throw e;warn.push(nm+': '+(e&&e.message||e));return null}};
 
 /* ---------- KuCoin ---------- */
@@ -79,6 +83,33 @@ function createGT(o){
     warn.push('Gate.io: Earn, Staking, Rewards und Futures werden noch nicht abgefragt.');return R}
   return{run,call,sync}}
 
-const API={createKC,createGT};
-if(typeof module!=='undefined'&&module.exports)module.exports=API;else{root.KCAPI={create:createKC};root.GTAPI={create:createGT}}
+
+/* ---------- Crypto.com (Exchange-API v1, nur Lesen) ---------- */
+const CDM={'40101':'Crypto.com: Schlüssel oder Secret stimmen nicht (Authentifizierung fehlgeschlagen).','40102':'Crypto.com: Zeitstempel ungültig. Prüfe die Uhrzeit des Geräts.','40103':'Crypto.com: Die IP-Adresse ist beim Schlüssel nicht freigegeben.','10002':'Crypto.com: Keine Berechtigung. Prüfe die Rechte des Schlüssels (Lesen).','10003':'Crypto.com: Die IP-Adresse ist beim Schlüssel nicht freigegeben.','40001':'Crypto.com: Ungültige Anfrage (Parameter).'};
+const cdStr=v=>v===null||v===undefined?'null':Array.isArray(v)?v.map(cdStr).join(''):typeof v==='object'?Object.keys(v).sort().map(k=>k+cdStr(v[k])).join(''):String(v);
+function createCD(o){
+  const key=String(o.key||'').trim(),sec=String(o.secret||'').trim(),E=setup(o,'https://api.crypto.com/exchange/v1','/cd','Crypto.com');let kp=null,seq=0;
+  const mac=async s=>{if(!kp)kp=E.subtle.importKey('raw',enc(sec),{name:'HMAC',hash:'SHA-256'},false,['sign']);return hex(await E.subtle.sign('HMAC',await kp,enc(s)))};
+  async function call(method,params){params=params||{};const id=Math.floor(E.now())%1e9*10+(seq++%10),nonce=Math.round(E.now());
+    const body={id,method,api_key:key,params,nonce};body.sig=await mac(method+id+key+cdStr(params)+nonce);
+    const r=await E.post('/'+method,body,{}),j=r.j;
+    if(j&&j.code!==undefined&&Number(j.code)!==0){const c=String(j.code);const e=new Error(CDM[c]||('Crypto.com: '+(j.message||j.msg||'Fehler')+' ('+c+')'));e.api=true;e.code=c;if(CDM[c])e.fatal=true;throw e}
+    if(r.status>=400)throw Object.assign(new Error('Crypto.com antwortet mit Status '+r.status),{status:r.status,fatal:r.status===401||r.status===403});
+    if(!j)throw new Error('Crypto.com: leere Antwort (Status '+r.status+')');return j.result||{}}
+  async function hist(method,list,from,to,days){const out=[];const L=wins(from,to,days);for(let i=0;i<L.length;i++){E.prog(method.replace('private/get-','').replace('-history','')+' '+(i+1)+'/'+L.length);for(let pg=0;pg<50;pg++){const d=await call(method,{start_ts:L[i][0],end_ts:L[i][1],page_size:200,page:pg}),a=d[list]||[];out.push(...a);if(a.length<200)break}}return out}
+  async function trades(from,to,step){const out=[],seen=new Set(),L=wins(from,to,step);for(let i=0;i<L.length;i++){E.prog('Trades '+(i+1)+'/'+L.length);let end=L[i][1];for(let n=0;n<200;n++){const d=await call('private/get-trades',{start_time:L[i][0],end_time:end,limit:100}),a=d.data||[];let add=0;a.forEach(x=>{const k=String(x.trade_id||x.trade_match_id||x.create_time_ns||x.create_time);if(!seen.has(k)){seen.add(k);out.push(x);add++}});if(a.length<100||!add)break;end=Math.min.apply(null,a.map(x=>+x.create_time||end))-1;if(end<L[i][0])break}}return out}
+  async function run(op){const from=op.from||Date.parse('2021-01-01T00:00:00Z'),to=E.now(),warn=[],pt=part(warn,E.prog),R={deposits:[],withdrawals:[],fiat:[],pay:[],convert:[],dust:[],rewards:[],fills:[],bal:{},warn,coins:new Set(),syms:0};
+    if(!key||!sec)throw Object.assign(new Error('Crypto.com braucht Schlüssel und Secret (Exchange-API).'),{fatal:true});
+    E.prog('Bestände');const b=await call('private/user-balance',{});
+    ((b.data||[])[0]&&(b.data[0].position_balances)||[]).forEach(a=>{const v=parseFloat(a.quantity);if(a.instrument_name&&v>0){R.bal[a.instrument_name]=Math.round(((R.bal[a.instrument_name]||0)+v)*1e8)/1e8;R.coins.add(a.instrument_name)}});
+    if(op.parts.money!==false){
+      await pt('Einzahlungen',async()=>{(await hist('private/get-deposit-history','deposit_list',from,to,90)).forEach(x=>{if(String(x.status)!=='1')return;if(/^(EUR|USD|GBP|CHF)$/.test(x.currency)){R.fiat.push({currency:x.currency,amount:+x.amount,status:'success',ty:0,updateTime:+x.create_time||0,orderNo:String(x.id||x.create_time),method:'SEPA/Bank'});return}R.deposits.push({coin:x.currency,amount:String(x.amount),insertTime:+x.create_time||0,txId:/^(internal|off)/i.test(x.txid||'')?'':String(x.txid||''),id:String(x.id||x.txid||x.create_time),network:x.network_id});R.coins.add(x.currency)})});
+      await pt('Auszahlungen',async()=>{(await hist('private/get-withdrawal-history','withdrawal_list',from,to,90)).forEach(x=>{if(String(x.status)!=='5')return;const fee=+x.fee||0;if(/^(EUR|USD|GBP|CHF)$/.test(x.currency)){R.fiat.push({currency:x.currency,amount:+x.amount,status:'success',ty:1,updateTime:+x.create_time||0,orderNo:String(x.id||x.create_time),method:'SEPA/Bank'});return}R.withdrawals.push({coin:x.currency,amount:String((+x.amount||0)+fee),transactionFee:fee,completeTime:iso(+x.create_time||0),applyTime:iso(+x.create_time||0),txId:/^(internal|off)/i.test(x.txid||'')?'':String(x.txid||''),id:String(x.id||x.txid||x.create_time),network:x.network_id});R.coins.add(x.currency)})})}
+    if(op.parts.trades!==false)await pt('Trades',async()=>{let a;try{a=await trades(from,to,30)}catch(e){if(e.stopped||e.fatal||!e.api)throw e;a=await trades(from,to,1)}
+      a.forEach(x=>{const [bs,q]=String(x.instrument_name||'').split('_');if(!bs||!q||/PERP|-/.test(x.instrument_name))return;const ex=+x.traded_quantity,p=+x.traded_price;R.fills.push({no:String(x.order_id),t:iso(+x.create_time||0),side:String(x.side).toUpperCase()==='BUY'?'BUY':'SELL',base:bs,q,ex,am:ex*p,p,fc:x.fee_instrument_name,fs:Math.abs(+x.fees||0),id:String(x.trade_id||x.trade_match_id)});R.coins.add(bs);R.coins.add(q)})});
+    warn.push('Crypto.com: Gilt nur für das Exchange-Konto (die Crypto.com App hat keine API). Earn, Staking, Rewards, Karte und Futures werden nicht abgefragt.');return R}
+  return{run,call}}
+
+const API={createKC,createGT,createCD};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else{root.KCAPI={create:createKC};root.GTAPI={create:createGT};root.CDAPI={create:createCD}}
 })(typeof window!=='undefined'?window:globalThis);

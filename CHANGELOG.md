@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.87 (03.12.2026)
+
+**Neu**
+- Crypto.com (Exchange) per API (nur Lesen): Bestände, Ein- und Auszahlungen und Trades. Wallet mit „Crypto.com“ im Namen als Börse anlegen, dann Schlüssel und Secret eintragen. Gilt nur für das Exchange-Konto, die Crypto.com App hat keine API
+- Proxy-Worker Version 3 (Crypto.com braucht POST): muss in Cloudflare neu bereitgestellt werden, wenn du im Web oder auf dem iPhone abrufst
+
 ## 4.86 (03.12.2026)
 
 **Neu**
