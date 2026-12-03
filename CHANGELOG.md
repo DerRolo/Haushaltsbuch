@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.80 (03.12.2026)
+
+**Neu**
+- Krypto-Buch: Euro-Lücken. Wird in einem Wallet mehr Euro ausgegeben (Kauf, Auszahlung, Gebühr), als eingezahlt war, meldet die App das im Reiter Prüfen. Stufe 2 sucht dafür eine passende Euro-Auszahlung in einem anderen Wallet (mit Punkten, Begründung) und bucht sie als Euro-Übertrag. Stufe 3 ergänzt als letzter Ausweg eine Einzahlung (Ausgleich)
+- „Lücken füllen“ und der Soll-Bestand berücksichtigen jetzt auch Euro (Zeile „EUR 215“ in der Simulation). Der rote Zähler am Reiter „Prüfen“ zählt Euro-Lücken mit
+
+**Verbessert**
+- Solana-Abfrage: Aufrufe nacheinander (weniger Ablehnungen), bei „zu viele Anfragen“ ein zweiter Versuch, Token-2022-Coins werden mitgeladen, ein Fehler bei den Tokens verhindert nicht mehr die SOL-Abfrage. Die Fehlermeldung nennt jeden Dienst mit seinem Grund
+
 ## 4.79 (03.12.2026)
 
 **Neu**

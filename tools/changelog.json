@@ -1,5 +1,17 @@
 [
  {
+  "v": "4.80",
+  "d": "03.12.2026",
+  "neu": [
+   "Krypto-Buch: Euro-Lücken. Wird in einem Wallet mehr Euro ausgegeben (Kauf, Auszahlung, Gebühr), als eingezahlt war, meldet die App das im Reiter Prüfen. Stufe 2 sucht dafür eine passende Euro-Auszahlung in einem anderen Wallet (mit Punkten, Begründung) und bucht sie als Euro-Übertrag. Stufe 3 ergänzt als letzter Ausweg eine Einzahlung (Ausgleich)",
+   "„Lücken füllen“ und der Soll-Bestand berücksichtigen jetzt auch Euro (Zeile „EUR 215“ in der Simulation). Der rote Zähler am Reiter „Prüfen“ zählt Euro-Lücken mit"
+  ],
+  "besser": [
+   "Solana-Abfrage: Aufrufe nacheinander (weniger Ablehnungen), bei „zu viele Anfragen“ ein zweiter Versuch, Token-2022-Coins werden mitgeladen, ein Fehler bei den Tokens verhindert nicht mehr die SOL-Abfrage. Die Fehlermeldung nennt jeden Dienst mit seinem Grund"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.79",
   "d": "03.12.2026",
   "neu": [
