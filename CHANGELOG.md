@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.81 (03.12.2026)
+
+**Neu**
+- Soll-Bestand wird je Wallet gespeichert (auch nach dem Schließen und auf anderen Geräten) und kann bearbeitet oder gelöscht werden. „Alle gespeicherten simulieren“ rechnet mehrere Wallets zusammen. Ein Abgang wird dabei nur einmal vorgeschlagen
+- Neue Karte „Eigene Zugänge“ im ⋯ Menü unter Mehr: eigene Solana-RPC-Adresse und Blockfrost-Schlüssel für Cardano. Das behebt die Fehler „HTTP 403“ (Solana) und „Failed to fetch“ (Cardano), wenn die öffentlichen Dienste Anfragen ablehnen. Die Eingaben bleiben nur auf dem Gerät
+
+**Verbessert**
+- Cardano: Ist ein Blockfrost-Schlüssel eingetragen, wird er zuerst benutzt, sonst Koios wie bisher. Die Fehlermeldung nennt den Ausweg
+
 ## 4.80 (03.12.2026)
 
 **Neu**

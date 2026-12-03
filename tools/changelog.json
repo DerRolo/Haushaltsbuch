@@ -1,5 +1,17 @@
 [
  {
+  "v": "4.81",
+  "d": "03.12.2026",
+  "neu": [
+   "Soll-Bestand wird je Wallet gespeichert (auch nach dem Schließen und auf anderen Geräten) und kann bearbeitet oder gelöscht werden. „Alle gespeicherten simulieren“ rechnet mehrere Wallets zusammen. Ein Abgang wird dabei nur einmal vorgeschlagen",
+   "Neue Karte „Eigene Zugänge“ im ⋯ Menü unter Mehr: eigene Solana-RPC-Adresse und Blockfrost-Schlüssel für Cardano. Das behebt die Fehler „HTTP 403“ (Solana) und „Failed to fetch“ (Cardano), wenn die öffentlichen Dienste Anfragen ablehnen. Die Eingaben bleiben nur auf dem Gerät"
+  ],
+  "besser": [
+   "Cardano: Ist ein Blockfrost-Schlüssel eingetragen, wird er zuerst benutzt, sonst Koios wie bisher. Die Fehlermeldung nennt den Ausweg"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.80",
   "d": "03.12.2026",
   "neu": [
