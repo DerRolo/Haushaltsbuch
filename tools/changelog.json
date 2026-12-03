@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.91",
+  "d": "03.12.2026",
+  "neu": [
+   "Buchungen, die per API von der Börse kommen, tragen im Verlauf ein grünes „API ✓“",
+   "Verlauf-Filter „Quelle“: nur per API bestätigt oder nur ohne API",
+   "Buchungen mit ausgeblendeten Coins bleiben sichtbar, aber durchgestrichen"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.90",
   "d": "03.12.2026",
   "neu": [],

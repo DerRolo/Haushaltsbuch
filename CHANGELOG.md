@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.91 (03.12.2026)
+
+**Neu**
+- Buchungen, die per API von der Börse kommen, tragen im Verlauf ein grünes „API ✓“
+- Verlauf-Filter „Quelle“: nur per API bestätigt oder nur ohne API
+- Buchungen mit ausgeblendeten Coins bleiben sichtbar, aber durchgestrichen
+
 ## 4.90 (03.12.2026)
 
 **Verbessert**
