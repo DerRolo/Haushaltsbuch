@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.85 (03.12.2026)
+
+**Neu**
+- Stufe 4: Ist der echte Stand niedriger als die App, gibt es „Ausgleichen + X abschreiben“. Das schließt Lücke und Abweichung im Soll in einem Schritt
+
+**Verbessert**
+- Im Soll wird eine Zubuchung aus dem Ausgleich nicht mehr zum Entfernen vorgeschlagen, weil dann die Lücke zurückkommt
+
 ## 4.84 (03.12.2026)
 
 **Neu**

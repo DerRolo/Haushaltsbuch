@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.85",
+  "d": "03.12.2026",
+  "neu": [
+   "Stufe 4: Ist der echte Stand niedriger als die App, gibt es „Ausgleichen + X abschreiben“. Das schließt Lücke und Abweichung im Soll in einem Schritt"
+  ],
+  "besser": [
+   "Im Soll wird eine Zubuchung aus dem Ausgleich nicht mehr zum Entfernen vorgeschlagen, weil dann die Lücke zurückkommt"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.84",
   "d": "03.12.2026",
   "neu": [
