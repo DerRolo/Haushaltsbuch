@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.75 (03.12.2026)
+
+**Neu**
+- Krypto-Buch: Ein gemeinsames Passwort für alle Börsen-Schlüssel (Binance, KuCoin, Gate.io). „Alle verschlüsselt sichern“ und „Alle wiederherstellen“ im ⋯ Menü und auf der Börsen-Seite
+
+**Verbessert**
+- Wechsel von Wallet auf Börse: Hat das Wallet Adressen, kommt vorher eine Rückfrage, denn beim Speichern als Börse werden die Adressen entfernt
+- Hinweis im Wallet-Editor nennt jetzt alle eingebauten Börsen (Binance, KuCoin, Gate.io)
+
+**Behoben**
+- Ein Wallet (oder Lager), das nur so heißt wie eine Börse, wird nicht mehr als diese Börse behandelt. Vorher konnte „Synchronisieren“ nach Wallet → Börse → Wallet die ganze Binance-Börse neu laden
+- Der Börsen-Bestand für den Bestandsvergleich wird nur noch der echten Börse zugeordnet, nicht mehr dem ersten Wallet mit passendem Namen
+
 ## 4.74 (02.12.2026)
 
 **Neu**
