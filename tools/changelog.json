@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.82",
+  "d": "03.12.2026",
+  "neu": [
+   "Cardano über Koios mit eigenem kostenlosen Schlüssel (koios.rest, Free tier, 50.000 Abfragen pro Tag). Der öffentliche Koios-Zugang ohne Schlüssel ist für Web-Apps gesperrt, das war die Ursache für „Failed to fetch“. Eintragen unter ⋯ Mehr → Eigene Zugänge"
+  ],
+  "besser": [
+   "Blockfrost nimmt keine neuen Konten mehr an. Der Blockfrost-Schlüssel bleibt nur noch für bestehende Konten (zweite Wahl)"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.81",
   "d": "03.12.2026",
   "neu": [

@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.82 (03.12.2026)
+
+**Neu**
+- Cardano über Koios mit eigenem kostenlosen Schlüssel (koios.rest, Free tier, 50.000 Abfragen pro Tag). Der öffentliche Koios-Zugang ohne Schlüssel ist für Web-Apps gesperrt, das war die Ursache für „Failed to fetch“. Eintragen unter ⋯ Mehr → Eigene Zugänge
+
+**Verbessert**
+- Blockfrost nimmt keine neuen Konten mehr an. Der Blockfrost-Schlüssel bleibt nur noch für bestehende Konten (zweite Wahl)
+
 ## 4.81 (03.12.2026)
 
 **Neu**
