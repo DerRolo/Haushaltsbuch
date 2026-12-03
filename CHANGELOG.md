@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.99 (03.12.2026)
+
+**Verbessert**
+- Alle API-Börsen (Binance, KuCoin, Gate.io, Crypto.com) merken sich den letzten erfolgreichen Abruf und fragen danach nur noch ab dort (mit 14 Tagen Puffer). Auch ein Abruf ohne Neues schiebt das Datum weiter
+- Zurücksetzen im ⋮-Menü gilt für alle API-Börsen
+
 ## 4.98 (03.12.2026)
 
 **Neu**

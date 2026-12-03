@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.99",
+  "d": "03.12.2026",
+  "neu": [],
+  "besser": [
+   "Alle API-Börsen (Binance, KuCoin, Gate.io, Crypto.com) merken sich den letzten erfolgreichen Abruf und fragen danach nur noch ab dort (mit 14 Tagen Puffer). Auch ein Abruf ohne Neues schiebt das Datum weiter",
+   "Zurücksetzen im ⋮-Menü gilt für alle API-Börsen"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.98",
   "d": "03.12.2026",
   "neu": [
