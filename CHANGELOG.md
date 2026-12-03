@@ -2,6 +2,20 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.89 (03.12.2026)
+
+**Neu**
+- Aktionsmenü (⋮) neben dem Stift bei jedem Wallet: Bearbeiten, Synchronisieren, Per API abrufen, API-Schlüssel, Coin eintragen, Buchungen im Verlauf, Stichtag, Alles auf null
+
+**Verbessert**
+- Reiter-Reihenfolge: Übersicht, Buchen, Wallets, Verlauf, Prüfen, Steuer
+- Aufgeklapptes Wallet zeigt nur noch die 5 größten Coins und die 5 neuesten Buchungen. Der Rest steht unter „Weitere Coins“ (inklusive Kleinstbeträge) und im Verlauf mit Filter
+- Buchen → Import enthält nur noch CSV-Quellen. Börsen per API werden im Wallet abgerufen (⋮ → Per API abrufen)
+- Die Mitteilung „neue Buchungen warten auf deine Prüfung“ öffnet jetzt direkt die Vorschau
+
+**Behoben**
+- Mitteilung zu neuen Buchungen führte zu einer leeren Importseite
+
 ## 4.88 (03.12.2026)
 
 **Neu**

@@ -1,5 +1,21 @@
 [
  {
+  "v": "4.89",
+  "d": "03.12.2026",
+  "neu": [
+   "Aktionsmenü (⋮) neben dem Stift bei jedem Wallet: Bearbeiten, Synchronisieren, Per API abrufen, API-Schlüssel, Coin eintragen, Buchungen im Verlauf, Stichtag, Alles auf null"
+  ],
+  "besser": [
+   "Reiter-Reihenfolge: Übersicht, Buchen, Wallets, Verlauf, Prüfen, Steuer",
+   "Aufgeklapptes Wallet zeigt nur noch die 5 größten Coins und die 5 neuesten Buchungen. Der Rest steht unter „Weitere Coins“ (inklusive Kleinstbeträge) und im Verlauf mit Filter",
+   "Buchen → Import enthält nur noch CSV-Quellen. Börsen per API werden im Wallet abgerufen (⋮ → Per API abrufen)",
+   "Die Mitteilung „neue Buchungen warten auf deine Prüfung“ öffnet jetzt direkt die Vorschau"
+  ],
+  "fix": [
+   "Mitteilung zu neuen Buchungen führte zu einer leeren Importseite"
+  ]
+ },
+ {
   "v": "4.88",
   "d": "03.12.2026",
   "neu": [
