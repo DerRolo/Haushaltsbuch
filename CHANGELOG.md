@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.77 (03.12.2026)
+
+**Neu**
+- Krypto-Buch: Eigener Reiter „Prüfen“ in der Leiste unten (nach „Buchen“). Er öffnet die Auffälligkeiten und zeigt als roten Zähler, wie viele Punkte offen sind. Der Weg über die Glocke und das ⋯ Menü bleibt
+
+**Verbessert**
+- Der Reiter „Prüfen“ bleibt auch auf der Seite „Lücken und Korrekturen“ markiert
+
+## 4.76 (03.12.2026)
+
+**Neu**
+- Krypto-Buch: Wallet aufteilen. Im Wallet-Editor „Buchungen in anderes Wallet verschieben“: Buchungen markieren (mit Suche und „alle sichtbaren“), Ziel wählen oder neues Wallet anlegen, bestätigen. Mit „Rückgängig“ zurücknehmbar. Menge, Datum, Hash und Gebühr bleiben unverändert
+
 ## 4.75 (03.12.2026)
 
 **Neu**
