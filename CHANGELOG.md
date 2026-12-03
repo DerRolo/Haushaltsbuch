@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.86 (03.12.2026)
+
+**Neu**
+- Coin je Wallet ausblenden („Hier ausblenden“): Der Coin verschwindet in diesem Wallet aus der ganzen Auswertung (Übersicht, Steuer, Lücken, Prüfen, Soll). Die Synchronisation läuft weiter, die Daten bleiben erhalten
+- Ausgeblendete Coins stehen im aufgeklappten Wallet unter „Ausgeblendet in diesem Wallet“ und lassen sich dort wieder einblenden
+- Der bisherige Knopf heißt jetzt „Nur Übersicht“ (gilt für alle Wallets, nur Übersicht)
+
 ## 4.85 (03.12.2026)
 
 **Neu**
