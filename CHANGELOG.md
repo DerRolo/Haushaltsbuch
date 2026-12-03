@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.83 (03.12.2026)
+
+**Neu**
+- Prüfen läuft jetzt in vier Stufen, jede kennt alles aus den Stufen davor: 1 Prüfen, 2 Herkunft, 3 Tiefensuche, 4 Ausgleich (letzter Ausweg). Immer für Coins und Euro
+- Neue Oberfläche: Stufenleiste mit Zählern, nur die aktive Stufe wird gezeigt, Zeilen mit Punkte-Badge, Betrag, Weg und Knopf „Buchen“, Details unter „Warum?“
+- Protokoll: zeigt, was zuletzt gebucht wurde. Jede Buchung hat Rückgängig
+- Tiefensuche arbeitet mit allen noch offenen Lücken (Coin und Euro) und mit alten Ausgleichsbuchungen, die sie durch echte Transfers ersetzen kann
+- Soll-Bestand als kompakte Tabelle je Wallet: ✓ stimmt oder Abweichung mit Vorschlägen in Stufenreihenfolge, Ausgleich zuletzt
+
+**Verbessert**
+- Ausgleich erscheint nur noch für Lücken, die keine andere Stufe erklärt, und fragt vorher nach, solange Stufe 1 bis 3 offen sind
+- Auswertung wird zwischengespeichert, die Seite reagiert schneller
+
 ## 4.82 (03.12.2026)
 
 **Neu**
