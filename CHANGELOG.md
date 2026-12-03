@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.97 (03.12.2026)
+
+**Neu**
+- Soll (Σ): Zu jeder Abweichung steht jetzt die beste Lösung mit einem Knopf „Machen“. Dazu „Alle … hier machen“ und „Alle … besten Lösungen machen“. Das nutzlose „Ansehen“ ist weg, andere Wege sind eingeklappt
+
+**Verbessert**
+- „Alles prüfen“ entfernt gegenläufige Ausgleichspaare (gleiche Menge zugebucht und abgebucht), die sich aufheben
+
 ## 4.96 (03.12.2026)
 
 **Behoben**

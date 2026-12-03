@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.97",
+  "d": "03.12.2026",
+  "neu": [
+   "Soll (Σ): Zu jeder Abweichung steht jetzt die beste Lösung mit einem Knopf „Machen“. Dazu „Alle … hier machen“ und „Alle … besten Lösungen machen“. Das nutzlose „Ansehen“ ist weg, andere Wege sind eingeklappt"
+  ],
+  "besser": [
+   "„Alles prüfen“ entfernt gegenläufige Ausgleichspaare (gleiche Menge zugebucht und abgebucht), die sich aufheben"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.96",
   "d": "03.12.2026",
   "neu": [],
