@@ -1,5 +1,17 @@
 [
  {
+  "v": "4.100",
+  "d": "03.12.2026",
+  "neu": [
+   "Bei jedem Vorschlag (Stufe 4 und Soll-Prüfung) gibt es ✓ Machen und ✕ Ignorieren. Ignoriertes steht in einer Liste „Ignoriert“ und kann wieder aktiviert werden. Alles prüfen überspringt Ignoriertes",
+   "Mehrfach gleiche Ausgleiche (3x und mehr) werden bei Alles prüfen automatisch bereinigt, zusätzlich Knopf in den Korrekturen"
+  ],
+  "besser": [],
+  "fix": [
+   "BAT/DOGE-Schleife: Liegt der Überschuss im Earn/Storage-Wallet, wird der Ausgleich dort gebucht statt eine neue Lücke im Hauptwallet zu erzeugen. Wiederholtes Ausgleichen erzeugt keine Dauer-Buchungen mehr"
+  ]
+ },
+ {
   "v": "4.99",
   "d": "03.12.2026",
   "neu": [],

@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.100 (03.12.2026)
+
+**Neu**
+- Bei jedem Vorschlag (Stufe 4 und Soll-Prüfung) gibt es ✓ Machen und ✕ Ignorieren. Ignoriertes steht in einer Liste „Ignoriert“ und kann wieder aktiviert werden. Alles prüfen überspringt Ignoriertes
+- Mehrfach gleiche Ausgleiche (3x und mehr) werden bei Alles prüfen automatisch bereinigt, zusätzlich Knopf in den Korrekturen
+
+**Behoben**
+- BAT/DOGE-Schleife: Liegt der Überschuss im Earn/Storage-Wallet, wird der Ausgleich dort gebucht statt eine neue Lücke im Hauptwallet zu erzeugen. Wiederholtes Ausgleichen erzeugt keine Dauer-Buchungen mehr
+
 ## 4.99 (03.12.2026)
 
 **Verbessert**
@@ -762,3 +771,4 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 **Neu**
 - Binance-Anbindung (nur lesen, Schlüssel bleibt auf dem Gerät)
 - Importierte Käufe, Verkäufe, Einzahlungen, Auszahlungen und Rewards als Entwürfe zum Bestätigen
+
