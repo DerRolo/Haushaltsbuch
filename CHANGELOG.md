@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.92 (03.12.2026)
+
+**Behoben**
+- „Bestand weicht ab“ und der Soll-Vergleich rechnen jetzt gleich: Earn/Storage-Anteile (z. B. ADA) und das Euro-Guthaben zählen mit
+- Zwischenspeicher werden bei jeder Änderung geleert, es wird nichts Altes mehr angezeigt
+- Ausgleichen aus dieser Liste behandelt Euro und Earn-Anteile richtig
+
 ## 4.91 (03.12.2026)
 
 **Neu**
