@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.104 (03.12.2026)
+
+**Neu**
+- CSV-Import erkennt Dateien selbst: ZIPs und einzelne CSVs (auch viele auf einmal, auch gemischt) werden am Inhalt erkannt. Passende werden genommen, falsche übersprungen, die richtige Quelle (Binance, KuCoin, Gate.io) stellt sich automatisch ein
+- Alles prüfen merkt sich pro Wallet die Zahl der echten Buchungen. Kommen nach einem Sync neue dazu (oder fallen welche weg), werden die alten Ausgleiche dieses Wallets automatisch verworfen und neu bewertet, nicht nur nach CSV-Import
+
+**Verbessert**
+- KuCoin- und Gate.io-CSV erkennen später per API geholte gleiche Orders als schon vorhanden (kein Doppelt-Buchen)
+- Quellenname „Import KuCoin/Gate.io/Binance (CSV)“
+
 ## 4.103 (03.12.2026)
 
 **Neu**

@@ -520,6 +520,20 @@ function parseBinance(text){const rows=csvRows(text.replace(/^\ufeff/,'')),H=row
     const fx=r[ix('Fee')].trim(),fcand=[...new Set(['BNB',q,base,'BUSD','USDT'])].find(c=>fx.endsWith(c));
     fills.push({no:r[ix('Order No')],t:r[ix('Time')].trim().replace(' ','T'),side:r[ix('Side')].toUpperCase(),base,q,ex,am,p:am/ex,fc:fcand||'?',fs:fcand?cut(fx,fcand):0})}
   return binAgg(fills)}
+/* ZIP lesen (stored/deflate), nur .csv-Einträge */
+async function zipCsvs(buf){const dv=new DataView(buf),u8=new Uint8Array(buf),out=[];let e=-1;for(let i=u8.length-22;i>=Math.max(0,u8.length-65600);i--){if(dv.getUint32(i,true)===0x06054b50){e=i;break}}
+  if(e<0)return out;const n=dv.getUint16(e+10,true);let o=dv.getUint32(e+16,true);const td=new TextDecoder();
+  for(let k=0;k<n;k++){if(dv.getUint32(o,true)!==0x02014b50)break;const m=dv.getUint16(o+10,true),cs=dv.getUint32(o+20,true),nl=dv.getUint16(o+28,true),xl=dv.getUint16(o+30,true),cl=dv.getUint16(o+32,true),lo=dv.getUint32(o+42,true),nm=td.decode(u8.subarray(o+46,o+46+nl));o+=46+nl+xl+cl;
+    if(!/\.csv$/i.test(nm)||/^__MACOSX|\/\._/.test(nm))continue;const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.subarray(ds,ds+cs);let data=raw;
+    if(m===8){const st=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));data=new Uint8Array(await new Response(st).arrayBuffer())}else if(m!==0)continue;
+    out.push({name:nm.split('/').pop(),text:td.decode(data)})}
+  return out}
+async function readImportFiles(fs){const L=[];for(const f of fs){try{if(/\.zip$/i.test(f.name))L.push(...await zipCsvs(await f.arrayBuffer()));else L.push({name:f.name,text:await f.text()})}catch(e){}}return L}
+function csvKind(t){const h=t.replace(/^\ufeff/,'').slice(0,900);const H=(csvRows(h.split(/\r?\n/)[0]||'')[0]||[]);
+  if(H.includes('Order No')&&H.includes('Executed'))return'binance';
+  if(H.includes('Filled Time(UTC)')&&H.includes('Maker/Taker'))return'kucsv';
+  if(H.includes('Action Type')&&H.includes('Change Amount')&&H.includes('Order ID'))return'gtcsv';
+  return null}
 function parseGate(text){const rows=csvRows(text.replace(/\ufeff/g,'')),seen=new Set(),O=new Map();let H=null,skip=0;
   for(const r of rows){if(r.includes('Action Type')&&r.includes('Change Amount')){H=r;continue}if(!H||r.length<4)continue;const key=r.join('|');if(seen.has(key))continue;seen.add(key);
     const ix=n=>H.indexOf(n),ac=r[ix('Action Type')].trim();if(!['Sell','Buy','Order Placed','Trading Fees'].includes(ac)){skip++;continue}
@@ -579,7 +593,8 @@ function parseAtomic(text){const rows=csvRows(text.replace(/^﻿/,'').replace(/^
     if(t){if(!t.w&&t.w!=='')t.w='$W';tx.push(t)}else st.skipped++}
   st.orders=tx.length;st.est=tx.filter(x=>x.est===2).length;st.exact=tx.length-st.est;st.lbl=tx.length+' Buchungen · '+(rows.length-1)+' Zeilen';
   return{tx,st}}
-function sameTx(x,t){if(x.src&&x.src===t.src)return true;if(x.t!==t.t&&!(['kauf','verkauf','tausch'].includes(x.t)&&['kauf','verkauf','tausch'].includes(t.t)))return false;if(x.a!==t.a||x.b!==t.b)return false;if(!(Math.abs(Date.parse(x.d+'Z')-Date.parse(t.d+'Z'))<=108e5))return false;const q=(p,r)=>Math.abs(p-r)<=0.005*Math.max(p,r);return q(x.as||0,t.as||0)&&q(x.bs||0,t.bs||0)}
+const srcN=s=>s?String(s).replace(/^kx:/,'kc:').replace(/^gx:/,'gt:'):s;
+function sameTx(x,t){if(x.src&&srcN(x.src)===srcN(t.src))return true;if(x.t!==t.t&&!(['kauf','verkauf','tausch'].includes(x.t)&&['kauf','verkauf','tausch'].includes(t.t)))return false;if(x.a!==t.a||x.b!==t.b)return false;if(!(Math.abs(Date.parse(x.d+'Z')-Date.parse(t.d+'Z'))<=108e5))return false;const q=(p,r)=>Math.abs(p-r)<=0.005*Math.max(p,r);return q(x.as||0,t.as||0)&&q(x.bs||0,t.bs||0)}
 function pd(s){s=String(s).trim();let m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})[ T,]*(\d{1,2}):(\d{2})(?::(\d{2}))?/),y,mo,d,h,mi,se;
   if(m)[,y,mo,d,h,mi,se]=m;else{m=s.match(/^(\d{1,2})\.(\d{1,2})\.(\d{4})[ ,T]*(\d{1,2}):(\d{2})(?::(\d{2}))?/);if(!m)return null;[,d,mo,y,h,mi,se]=m}
   const z=n=>String(n).padStart(2,'0');return y+'-'+z(mo)+'-'+z(d)+'T'+z(h)+':'+mi+':'+z(se||0)}
@@ -738,7 +753,7 @@ const PEN='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="c
 let PRFC=null;const prfOf=t=>{if(!['verkauf','tausch'].includes(t.t))return null;if(!PRFC){PRFC={};try{calc(S.cfg.meth).disp.forEach(x=>{PRFC[x.i]=(PRFC[x.i]||0)+x.g})}catch(e){}}const g=PRFC[t.i];return g==null?null:g};
 const nowTag=t=>{const g=prfOf(t);return g==null?'':`<span class="small prf ${g>=0?'pos':'neg'}"><span class="muted">Profit</span> ${sg(g)}</span>`};
 const feeTxt=t=>t.fs>0?'Gebühr: '+(t.fc||'')+' '+qty(t.fs)+(t.fe>0?' ('+eur(t.fe)+')':''):t.fe>0?'Gebühr: '+eur(t.fe):'';
-const srcName=t=>!t.src?'manuell eingetragen':t.src.startsWith('rec:')?'Regelmäßige Buchung':t.src.startsWith('ax:')?'Import Atomic Wallet':apiSrc(t.src)?'Import '+EXI[exOfSrc(t.src)].n:t.src.startsWith('bn:')?'Import Binance':t.src.startsWith('xl:')?'Übernahme aus Excel':'Import';
+const srcName=t=>!t.src?'manuell eingetragen':t.src.startsWith('rec:')?'Regelmäßige Buchung':t.src.startsWith('ax:')?'Import Atomic Wallet':apiSrc(t.src)?'Import '+EXI[exOfSrc(t.src)].n:t.src.startsWith('bn:')?'Import Binance (CSV)':t.src.startsWith('kx:')?'Import KuCoin (CSV)':t.src.startsWith('gx:')?'Import Gate.io (CSV)':t.src.startsWith('xl:')?'Übernahme aus Excel':'Import';
 const txDetail=t=>{const n=nowV(t),row=(l,v)=>v?`<span>${l}</span><span>${v}</span>`:'';
   return`<div class="txd">${row('Zeit (UTC)',esc(t.d.replace('T',' ')))}${row('Wallet',esc(wname(t.w))+(t.w2?' → '+esc(wname(t.w2)):''))}${row('Menge',esc(txLine(t)))}${row('Wert damals',t.eur?eur(t.eur):'')}${(()=>{const g=prfOf(t);return g==null?'':row('Profit','<b class="'+(g>=0?'pos':'neg')+'">'+sg(g)+' '+eur(Math.abs(g))+'</b>')})()}${row('Gebühr',t.fs>0||t.fe>0?esc((t.fs>0?qty(t.fs)+' '+(t.fc||''):'')+(t.fe>0?' ≈ '+eur(t.fe):'')):'')}${row('Tag',esc(t.tag||''))}${row('Beteiligung',t.cl?esc((t.cl.p||'')+' · '+CM[t.cl.m]):'')}${row('Notiz',esc(t.note||''))}${row('Quelle',esc(srcName(t)))}${row('Beleg',/^https?:\/\//.test(t.url||'')?'<a href="'+esc(t.url)+'" target="_blank" rel="noopener">Link öffnen</a>':(t.url?'<span class="chip adr" data-act="copy" data-v="'+esc(t.url)+'">'+esc(t.url.length>22?t.url.slice(0,10)+'…'+t.url.slice(-8):t.url)+' · kopieren</span>':''))}</div>`};
 const txBody=(arr,vm)=>{if(vm==='liste')return arr.map(t=>`<div class="tr${txHid(t)?' hid':''}" data-act="txx" data-id="${t.i}" role="button" tabindex="0"><span class="td">${t.d.slice(8,10)}.${t.d.slice(5,7)}.</span><span class="tm"><span><b>${TYPES[t.t]}</b> <span class="muted">${esc(txLine(t))}</span></span><small>${t.d.slice(11,16)} · ${esc(wname(t.w))}${t.w2?' → '+esc(wname(t.w2)):''}${t.tag?' · '+esc(t.tag):''}${feeTxt(t)?' · '+feeTxt(t):''}</small></span><span class="ta">${t.eur?eur(t.eur):''}${nowTag(t)}${flag(t)}</span><button class="pen" data-act="edit" data-id="${t.i}" aria-label="Bearbeiten">${PEN}</button>${XT.has(t.i)?txDetail(t):''}</div>`).join('');
@@ -955,7 +970,7 @@ const SRC=[{id:'binance',n:'Binance',d:'Spot Trade History (CSV mit Gebühren)',
 V.import=()=>{if(!IMPV)return`<div class="card"><h3>Buchungen importieren</h3><div class="small muted">Hier importierst du CSV-Dateien. Bereits vorhandene Buchungen werden erkannt und übersprungen. Börsen per API rufst du im Reiter Wallets ab: Börse antippen, dann ⋮ → Per API abrufen.</div></div><div class="card flat">${SRC.filter(q=>q.parse).map(q=>`<div class="kv" data-act="impSrc" data-v="${q.id}" role="button" tabindex="0"><span><b>${q.n}</b><br><span class="muted small">${q.d}</span></span><span>›</span></div>`).join('')}</div><div class="small muted">Weitere Börsen und Wallets folgen, sobald passende CSV-Dateien vorliegen.</div>`;
   const q=IMPV==='bnapi'?Object.assign({},SRC[1],{wn:EXI[EXC].n,n:EXI[EXC].n+' (API)',d:'Direkt von '+EXI[EXC].n+' abrufen (nur Lesezugriff)'}):(SRC.find(x=>x.id===IMPV)||SRC[0]);let h=`<div class="card"><h3>${q.n}</h3><div class="small muted">${q.d}</div>`;
   if(IMPV==='bnapi'&&!IM)return h+bnForm()+'</div>';
-  if(!IM)return h+`<div class="btns"><label class="btn pri">CSV wählen<input type="file" accept=".csv" id="impf" multiple hidden></label></div></div>`;
+  if(!IM)return h+`<div class="btns"><label class="btn pri">CSV wählen<input type="file" accept=".csv,.zip,text/csv,application/zip" id="impf" multiple hidden></label></div></div>`;
   const t=IM.st,neu=IM.tx.filter(x=>!S.tx.some(y=>sameTx(y,x))).length,ws=S.wallets.slice().sort((a,b)=>(a.st==='archiv')-(b.st==='archiv'));
   return h+`<div class="kv" style="padding:0;border:0"><span>${esc(IM.name)}</span><span class="num">${t.lbl||t.orders+' Orders · '+t.fills+' Fills'}</span></div><div class="small">Neu: <b>${neu}</b> · schon vorhanden: ${t.orders-neu}<br>EUR-Wert exakt: ${t.exact} · geschätzt: ${t.est} · fehlt: ${t.miss}<br>Gebühren: ${Object.entries(t.fees).map(([c,n])=>qty(n)+' '+esc(c)).join(', ')||'–'}${t.feeEst?' · Gebührenwert geschätzt: '+t.feeEst:''}${t.feeMiss?' · Gebührenwert fehlt: '+t.feeMiss:''}</div>
     ${IM.sum?`<div class="small">${esc(IM.sum)}</div>`:''}${(()=>{const w0=IMW||(ws.find(w=>w.n===(q.wn||q.n))||{}).id;return imCmpHtml(w0)})()}${(IM.warn||[]).length?`<div class="small neg">${IM.warn.map(esc).join('<br>')}</div>`:''}<div class="field"><label for="im-w">Ziel-Wallet</label><select id="im-w">${ws.map(w=>`<option value="${w.id}" ${IMW?(w.id===IMW?'selected':''):(w.n===(q.wn||q.n)?'selected':'')}>${esc(w.n)}${w.st==='archiv'?' (archiviert)':''}</option>`).join('')}<option value="">+ neues Wallet „${q.wn||q.n}“</option></select></div>
@@ -1030,7 +1045,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.103',APP_DATE='03.12.2026';
+const APP_VER='4.104',APP_DATE='03.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1726,6 +1741,7 @@ function vcSigma(fresh){let n=0;S.wallets.filter(w=>w.st==='aktiv'&&fresh.has(w.
   if(EXN(w)&&(S.cfg.bnStand||{})[w.id]&&(S.cfg.bnStand[w.id].real)){const s=S.cfg.bnStand[w.id],h=holdEx(w.id),cs=Object.keys(Object.assign({},s.real,h)).filter(k=>k!=='EUR'&&k!=='€'&&!whHas(w.id,k)&&!isIgn('s|'+w.id+'|'+k)&&((s.real[k]||0)>1e-9||(h[k]||0)>1e-9)&&Math.abs((s.real[k]||0)-(h[k]||0))>Math.max(1e-8,(h[k]||0)*0.001));
     if(!isIgn('s|'+w.id+'|€'))n+=bnAdjMake(w.id,'€',s).length;cs.forEach(c=>{n+=bnAdjMake(w.id,c,s).length})}
   else{const k=CHK[w.id];if(k&&k.real&&!k.busy&&!(k.errs||[]).length){const D=difOf(w,k,holdFull(w.id));D.dif.forEach(r=>{if(!isIgn('s|'+w.id+'|'+r.c))n+=chkAdj(w.id,r.c,k).length})}}});return n}
+const vcSigOf=w=>S.tx.filter(t=>!isFix(t)&&(t.w===w||t.w2===w)).length;
 async function vollCheck(){if(VC&&VC.busy)return;VC={busy:true,log:[],manual:[],cnt:{sync:0,dup:0,tr:0,tief:0,gap:0,sig:0},snap:null,left:null};
   const L=m=>{VC.log.push(m);render()},tick=()=>new Promise(r=>setTimeout(r,20)),fresh=new Set(),t0=Date.now();render();
   try{
@@ -1737,10 +1753,12 @@ async function vollCheck(){if(VC&&VC.busy)return;VC={busy:true,log:[],manual:[],
       else{fresh.add(w.id);VC.cnt.sync++;const im=IMX[xid];if(im&&im.tx&&im.tx.length)VC.manual.push(w.n+': '+im.tx.length+' Buchungen warten in der Import-Vorschau auf deine Bestätigung')}}catch(e){VC.manual.push(w.n+': '+(e&&e.message||e))}}
     for(const w of ch){try{await syncStart(w.id,true);const r=CHK[w.id];if(r&&r.errs&&r.errs.length&&!Object.keys(r.real||{}).length)VC.manual.push(w.n+': '+String(r.errs[0]).slice(0,90));else{fresh.add(w.id);VC.cnt.sync++}}catch(e){VC.manual.push(w.n+': '+(e&&e.message||e))}}
     VC.snap=JSON.stringify(S.tx);const nb=S.tx.length;
+    const vsig=vcSigOf;S.cfg.vcSig=S.cfg.vcSig||{};
+    S.wallets.filter(x=>x.st==='aktiv'&&fresh.has(x.id)).forEach(x=>{const o=S.cfg.vcSig[x.id];if(o!==undefined&&o!==vsig(x.id)&&!(S.cfg.reeval||[]).includes(x.id))S.cfg.reeval=(S.cfg.reeval||[]).concat(x.id)});
     if((S.cfg.reeval||[]).length){/* nach CSV-Import: alte Ausgleiche dieser Wallets verwerfen, die Prüfung bucht nur noch, was wirklich fehlt */
       const ws=new Set();S.cfg.reeval.forEach(id=>{ws.add(id);const w=S.wallets.find(x=>x.id===id);if(w)lagersEx(w).forEach(l=>ws.add(l.id))});
       const del=S.tx.filter(t=>t.tag==='Ausgleich'&&ws.has(t.w)&&['bestand','verlust','ein','aus'].includes(t.t));
-      if(del.length){const ids=new Set(del.map(t=>t.i));S.tx=S.tx.filter(t=>!ids.has(t.i));VC.cnt.dup+=del.length;LGM=null;L(del.length+' alte Ausgleiche nach dem CSV-Import verworfen, werden neu bewertet')}
+      if(del.length){const ids=new Set(del.map(t=>t.i));S.tx=S.tx.filter(t=>!ids.has(t.i));VC.cnt.dup+=del.length;LGM=null;L(del.length+' alte Ausgleiche verworfen, weil neue Buchungen dazukamen. Sie werden neu bewertet')}
       S.cfg.reeval=[]}
     for(let it=0;it<12;it++){vcFresh();await tick();
       let n=vcRep();if(n){VC.cnt.dup+=n;L(n+' mehrfach gleiche Ausgleiche entfernt');continue}
@@ -1755,6 +1773,7 @@ async function vollCheck(){if(VC&&VC.busy)return;VC={busy:true,log:[],manual:[],
     vcFresh();const P=pm();VC.left={a:P.n[0],s:P.nS,pr:(()=>{let k=0;for(const id in PR)k+=(PR[id]||[]).length;return k})()};
     const ch2=S.tx.length-nb;plog('Alles prüfen: '+VC.cnt.dup+' Doppelte, '+VC.cnt.tr+' Herkünfte, '+VC.cnt.tief+' Tiefensuche, '+VC.cnt.gap+' Ausgleiche, '+VC.cnt.sig+' Börsenstände');
   }catch(e){VC.manual.push('Abbruch: '+(e&&e.message||e))}
+  try{S.cfg.vcSig=S.cfg.vcSig||{};S.wallets.forEach(x=>{S.cfg.vcSig[x.id]=vcSigOf(x.id)})}catch(e){}
   VC.busy=false;VC.sec=Math.round((Date.now()-t0)/1000);save();syncSave();render()}
 function vollUndo(){if(!VC||!VC.snap)return;S.tx=JSON.parse(VC.snap);plogUndo();VC=null;vcFresh();STG=0;save();syncSave();render();toast('Alles zurückgenommen (Stand nach dem Synchronisieren)')}
 function vollHtml(){const c=VC,age=(()=>{let m=0;S.wallets.forEach(w=>{const s=(S.cfg.bnStand||{})[w.id];if(s&&s.t)m=Math.max(m,Date.parse(s.t))});return m?Math.round((Date.now()-m)/36e5):null})();
@@ -2159,7 +2178,13 @@ const wnorm=w=>{const o=Object.assign({adr:'',net:'',cust:'',note:''},w);if(!o.a
 const wsync=w=>{if(w.k==='boerse'){w.addrs=[];w.auto=false}if(w.k==='lager'){(w.addrs||[]).forEach(q=>{q.q=false});w.auto=false}w.addrs=(w.addrs||[]).map(q=>{const n=q.n||(netsOf(q).length===1?netsOf(q)[0]:'');return{n,c:n&&NETS[n]?NETS[n].n:String(q.c||'').trim(),a:q.a.trim(),q:!!q.q}}).filter(q=>q.a);if(!w.addrs.some(q=>q.q))w.auto=false;w.adr=w.addrs[0]?w.addrs[0].a:'';w.net=w.addrs[0]?w.addrs[0].c:'';return w}
 document.addEventListener('keydown',e=>{const el=e.target;if(!el||!el.dataset||!el.dataset.ac||(e.key!=='Enter'&&e.key!=='Tab'))return;const v=el.value.trim();if(!v)return;const m=[...document.querySelectorAll('#'+el.getAttribute('list')+' option')].map(o=>o.value).find(x=>x.toLowerCase().startsWith(v.toLowerCase()));if(m&&m!==v){el.value=m;if(e.key==='Enter')e.preventDefault()}});
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='f-w2'&&e.target.value==='__new'){collect();let n='Staking-Storage',i=1;while(S.wallets.some(w=>w.n===n))n='Staking-Storage '+(++i);const w=wnorm({id:uid(),n,st:'aktiv',k:'lager'});S.wallets.push(w);E.w2=w.id;save();render();toast('Storage „'+n+'“ angelegt. Umbenennen unter Wallets.');return}if(e.target&&e.target.id==='im-w'){IMW=e.target.value||null;render();return}const pd0=e.target.dataset&&e.target.dataset.pr;if(pd0){const[wid,ix,f]=pd0.split('|'),it=(PR[wid]||[])[+ix];if(it){if(f==='sel')it.sel=e.target.value;else it.tg=e.target.value;render()}return}if(e.target.id&&e.target.id.indexOf('vf-')===0){VF[e.target.id.slice(3)]=e.target.value;render();return}
-  if(e.target.id==='impf'){const sr=SRC.find(x=>x.id===IMPV)||SRC[0],fl=[...e.target.files].filter(f=>sr.multi||f===e.target.files[0]);if(!fl.length)return;Promise.all(fl.map(f=>f.text())).then(ts=>{const r=sr.parse(ts.join('\n'));if(r.err)toast(r.err);else{IM=Object.assign(r,{name:fl.length>1?fl.length+' Dateien':fl[0].name});render()}})}
+  if(e.target.id==='impf'){const fs=[...e.target.files];if(!fs.length)return;e.target.value='';readImportFiles(fs).then(L=>{let sr=SRC.find(x=>x.id===IMPV)||SRC[0];const G={};L.forEach(x=>{const k=csvKind(x.text);if(k)(G[k]=G[k]||[]).push(x)});
+      let use=L,note='';const ks=Object.keys(G);
+      if(ks.length){const k=G[sr.id]?sr.id:ks.sort((a,b)=>G[b].length-G[a].length)[0];if(k!==sr.id){sr=SRC.find(x=>x.id===k);IMPV=k;note=' (Quelle erkannt: '+sr.n+')'}use=G[k];const skip=L.length-use.length;if(skip>0)note+=' · '+skip+' nicht passende Dateien übersprungen'}
+      else if(!L.length)return toast('Keine CSV-Dateien gefunden (auch nicht in der ZIP)');
+      if(!sr.multi)use=use.slice(0,1);
+      const txt=use.map((x,i)=>i?x.text.replace(/^\ufeff/,'').replace(/^[^\n]*\n/,''):x.text).join('\n'),r=sr.parse(txt);
+      if(r.err)toast(r.err);else{IM=Object.assign(r,{name:(use.length>1?use.length+' Dateien':use[0].name)+note});render()}})}
   if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{S=Object.assign({wallets:[],tx:[],cfg:{meth:'FIFO',price:{}}},JSON.parse(t));if(db&&!ready)return toast('Noch nicht verbunden, bitte kurz warten');save();toast('Wiederhergestellt');render()}catch(x){toast('Datei ungültig')}})}});
 /* Fenster (Sheets): Zurück-Taste schließt nur das oberste Fenster; jedes Fenster hat oben einen Einklapp-Balken */
 const shOpen=()=>[TUTO,KURS,NOTI,QOFF,NETP!==null,BKA!==null,CGP,INFOK,KILL,ADJ,SPAR,BNSH,ASH,WMN,CMS,LVH,MENU,WARNW].filter(Boolean).length;
