@@ -2,6 +2,24 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.95 (03.12.2026)
+
+**Neu**
+- Schaubild „So funktioniert das Prüfen“ unter Mehr (und als Link im Reiter Prüfen): zeigt Quellen, Stufen 0 bis Σ, die Schleife und die Regeln, die überall gelten
+
+## 4.94 (03.12.2026)
+
+**Neu**
+- Soll-Bestand (Σ) ist für API-Börsen automatisch: Als Soll gilt der abgerufene Stand der Börse, nichts mehr eintippen. Die Eingabe von Hand steht eingeklappt für Wallets ohne API
+
+**Verbessert**
+- Coins, die die App führt, die Börse aber nicht (Soll 0), werden jetzt mitgeprüft
+- Der Wallet-Zähler „≠ Börse“ und „Bestand weicht ab“ in Prüfen zählen jetzt gleich (Spam, Ignoriertes und Ausgeblendetes zählen in beiden nicht)
+
+**Behoben**
+- Ein älterer gespeicherter Soll überstimmt nicht mehr einen neueren Börsenstand
+- Ausgleichsbuchungen werden nicht mehr als „doppelt“ vorgeschlagen. Vorher konnte der Ausgleich mit der echten Buchung zusammen als Doppelte erscheinen: Löschen der echten Buchung öffnete die Lücke wieder
+
 ## 4.93 (03.12.2026)
 
 **Neu**

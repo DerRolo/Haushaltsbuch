@@ -1,5 +1,29 @@
 [
  {
+  "v": "4.95",
+  "d": "03.12.2026",
+  "neu": [
+   "Schaubild „So funktioniert das Prüfen“ unter Mehr (und als Link im Reiter Prüfen): zeigt Quellen, Stufen 0 bis Σ, die Schleife und die Regeln, die überall gelten"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
+  "v": "4.94",
+  "d": "03.12.2026",
+  "neu": [
+   "Soll-Bestand (Σ) ist für API-Börsen automatisch: Als Soll gilt der abgerufene Stand der Börse, nichts mehr eintippen. Die Eingabe von Hand steht eingeklappt für Wallets ohne API"
+  ],
+  "besser": [
+   "Coins, die die App führt, die Börse aber nicht (Soll 0), werden jetzt mitgeprüft",
+   "Der Wallet-Zähler „≠ Börse“ und „Bestand weicht ab“ in Prüfen zählen jetzt gleich (Spam, Ignoriertes und Ausgeblendetes zählen in beiden nicht)"
+  ],
+  "fix": [
+   "Ein älterer gespeicherter Soll überstimmt nicht mehr einen neueren Börsenstand",
+   "Ausgleichsbuchungen werden nicht mehr als „doppelt“ vorgeschlagen. Vorher konnte der Ausgleich mit der echten Buchung zusammen als Doppelte erscheinen: Löschen der echten Buchung öffnete die Lücke wieder"
+  ]
+ },
+ {
   "v": "4.93",
   "d": "03.12.2026",
   "neu": [
