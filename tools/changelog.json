@@ -1,5 +1,17 @@
 [
  {
+  "v": "4.88",
+  "d": "03.12.2026",
+  "neu": [
+   "Neue Buchungen von Börsen (API) werden beim Abruf automatisch eingetragen, mit „Rückgängig“ und Eintrag im Protokoll. Gilt ab dem zweiten Abruf. Der erste Import wird weiterhin zur Prüfung gezeigt. Abschalten: Haken „Neue Buchungen beim Abruf automatisch eintragen“ im Abruf-Formular",
+   "Nur Buchungen ohne bekannten Kurs warten weiter auf deine Prüfung"
+  ],
+  "besser": [
+   "Keine Mitteilung „Neue Auffälligkeit“ mehr, nur weil sich die Zahl der Bestandsabweichungen geändert hat. Die Abweichungen stehen unter Prüfen → Σ Soll"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.87",
   "d": "03.12.2026",
   "neu": [

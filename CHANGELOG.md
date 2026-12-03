@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.88 (03.12.2026)
+
+**Neu**
+- Neue Buchungen von Börsen (API) werden beim Abruf automatisch eingetragen, mit „Rückgängig“ und Eintrag im Protokoll. Gilt ab dem zweiten Abruf. Der erste Import wird weiterhin zur Prüfung gezeigt. Abschalten: Haken „Neue Buchungen beim Abruf automatisch eintragen“ im Abruf-Formular
+- Nur Buchungen ohne bekannten Kurs warten weiter auf deine Prüfung
+
+**Verbessert**
+- Keine Mitteilung „Neue Auffälligkeit“ mehr, nur weil sich die Zahl der Bestandsabweichungen geändert hat. Die Abweichungen stehen unter Prüfen → Σ Soll
+
 ## 4.87 (03.12.2026)
 
 **Neu**
