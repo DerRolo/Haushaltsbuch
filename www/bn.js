@@ -43,7 +43,7 @@ function create(o){
   const part=async(nm,f)=>{prog(nm+' …');try{return await f()}catch(e){if(e.stopped)throw e;if(e.api&&(e.code===-2015||e.code===-1022||e.code===-2014))throw e;warn.push(nm+': '+(e&&e.message||e));return null}};
 
   async function run(op){
-    const from=op.from||Date.parse('2021-01-01T00:00:00Z'),to=nowF(),R={deposits:[],withdrawals:[],fiat:[],pay:[],convert:[],dust:[],rewards:[],earnMoves:[],fills:[],bal:{},warn,coins:new Set(),syms:0};
+    const from=op.from||Date.parse('2021-01-01T00:00:00Z'),from0=op.from0||from,CUR=Object.assign({},op.cur||{}),inc=!op.full&&Object.keys(CUR).length>0,known=new Set(op.known||[]),NC=Object.assign({},CUR),to=nowF(),R={deposits:[],withdrawals:[],fiat:[],pay:[],convert:[],dust:[],rewards:[],earnMoves:[],fills:[],bal:{},warn,coins:new Set(),syms:0};
     await sync();
     /* 1 Bestände (prüft zugleich den Schlüssel) */
     const bal={};const add=(c,v)=>{v=parseFloat(v);if(c&&v>0)bal[c]=(bal[c]||0)+v};
@@ -78,14 +78,16 @@ function create(o){
         const info={};ex.symbols.forEach(s=>info[s.symbol]=s);
         (op.extra||[]).forEach(c=>R.coins.add(String(c).trim().toUpperCase()));
         const QUO=['USDT','BUSD','USDC','FDUSD','TUSD','EUR','BTC','ETH','BNB','TRY','USD'],done=new Set(),fillsBy=new Map();
-        const pick=()=>ex.symbols.filter(s=>!done.has(s.symbol)&&((R.coins.has(s.baseAsset)&&(QUO.includes(s.quoteAsset)||R.coins.has(s.quoteAsset)))||(op.deep&&['EUR','USDT'].includes(s.quoteAsset))||(R.coins.has(s.quoteAsset)&&R.coins.has(s.baseAsset)))).map(s=>s.symbol);
+        const cand=s=>(R.coins.has(s.baseAsset)&&(QUO.includes(s.quoteAsset)||R.coins.has(s.quoteAsset)))||(op.deep&&['EUR','USDT'].includes(s.quoteAsset))||(R.coins.has(s.quoteAsset)&&R.coins.has(s.baseAsset));
+        /* Folge-Abruf: nur bekannte Paare (ab letzter Trade-ID) und Paare zu neuen Coins; sonst alles */
+        const pick=()=>ex.symbols.filter(s=>!done.has(s.symbol)&&(inc?(CUR[s.symbol]!==undefined||(cand(s)&&(!known.has(s.baseAsset)||!known.has(s.quoteAsset)))):cand(s))).map(s=>s.symbol);
         for(let round=0;round<4;round++){const L=pick();if(!L.length)break;
           for(let i=0;i<L.length;i++){const sy=L[i];done.add(sy);prog('Trades '+done.size+' Paare geprüft (Runde '+(round+1)+')');
-            let id=0,got=0;
-            try{for(let pg=0;pg<200;pg++){const a=await call('/api/v3/myTrades',{symbol:sy,fromId:id,limit:1000},true);if(!a||!a.length)break;a.forEach(x=>{if(x.time>=from){const s=info[sy];R.fills.push({no:String(x.orderId),t:iso(x.time),side:x.isBuyer?'BUY':'SELL',base:s.baseAsset,q:s.quoteAsset,ex:+x.qty,am:+x.quoteQty,p:+x.price,fc:x.commissionAsset,fs:+x.commission,id:x.id});got++}});id=a[a.length-1].id+1;if(a.length<1000)break}}
+            const hasCur=inc&&CUR[sy]!==undefined;let id=hasCur?CUR[sy]+1:0,got=0,mx=-1;
+            try{for(let pg=0;pg<200;pg++){const a=await call('/api/v3/myTrades',{symbol:sy,fromId:id,limit:1000},true);if(!a||!a.length)break;a.forEach(x=>{if(x.id>mx)mx=x.id;if(hasCur||x.time>=(inc?from0:from)){const s=info[sy];R.fills.push({no:String(x.orderId),t:iso(x.time),side:x.isBuyer?'BUY':'SELL',base:s.baseAsset,q:s.quoteAsset,ex:+x.qty,am:+x.quoteQty,p:+x.price,fc:x.commissionAsset,fs:+x.commission,id:x.id});got++}});id=a[a.length-1].id+1;if(a.length<1000)break}}
             catch(e){if(e.stopped)throw e;if(e.api&&e.code===-1121)continue;if(e.api&&(e.code===-2015))throw e;warn.push('Trades '+sy+': '+(e.message||e));continue}
-            if(got){const s=info[sy];R.coins.add(s.baseAsset);R.coins.add(s.quoteAsset)}}}
-        R.syms=done.size}}
+            if(mx>=0)NC[sy]=mx;if(mx>=0){const s=info[sy];R.coins.add(s.baseAsset);R.coins.add(s.quoteAsset)}}}
+        R.syms=done.size;R.cur=NC;R.inc=inc}}
     return R}
   return{run,call,sync}}
 /* Rohdaten → Buchungsentwürfe (ohne EUR-Werte, est:2 = noch zu bewerten) */

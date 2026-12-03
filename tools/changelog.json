@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.98",
+  "d": "03.12.2026",
+  "neu": [
+   "Binance: Folge-Abrufe fragen nur noch nach Neuem. Die App merkt sich je Handelspaar die letzte Trade-ID (im Repository) und prüft nur bekannte Paare plus Paare zu neuen Coins, statt jedes Mal ca. 1.100 Paare komplett",
+   "Startdatum wird beim ersten Einbinden gesetzt und danach festgehalten",
+   "Menü ⋮ → „API-Verlauf zurücksetzen“ (mit Warnung und Rückgängig); „Alles neu laden“ liest alles ab dem Startdatum"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.97",
   "d": "03.12.2026",
   "neu": [

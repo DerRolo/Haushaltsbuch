@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.98 (03.12.2026)
+
+**Neu**
+- Binance: Folge-Abrufe fragen nur noch nach Neuem. Die App merkt sich je Handelspaar die letzte Trade-ID (im Repository) und prüft nur bekannte Paare plus Paare zu neuen Coins, statt jedes Mal ca. 1.100 Paare komplett
+- Startdatum wird beim ersten Einbinden gesetzt und danach festgehalten
+- Menü ⋮ → „API-Verlauf zurücksetzen“ (mit Warnung und Rückgängig); „Alles neu laden“ liest alles ab dem Startdatum
+
 ## 4.97 (03.12.2026)
 
 **Neu**
