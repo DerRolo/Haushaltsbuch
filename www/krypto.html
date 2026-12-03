@@ -1030,7 +1030,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.102',APP_DATE='03.12.2026';
+const APP_VER='4.103',APP_DATE='03.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1737,6 +1737,11 @@ async function vollCheck(){if(VC&&VC.busy)return;VC={busy:true,log:[],manual:[],
       else{fresh.add(w.id);VC.cnt.sync++;const im=IMX[xid];if(im&&im.tx&&im.tx.length)VC.manual.push(w.n+': '+im.tx.length+' Buchungen warten in der Import-Vorschau auf deine Bestätigung')}}catch(e){VC.manual.push(w.n+': '+(e&&e.message||e))}}
     for(const w of ch){try{await syncStart(w.id,true);const r=CHK[w.id];if(r&&r.errs&&r.errs.length&&!Object.keys(r.real||{}).length)VC.manual.push(w.n+': '+String(r.errs[0]).slice(0,90));else{fresh.add(w.id);VC.cnt.sync++}}catch(e){VC.manual.push(w.n+': '+(e&&e.message||e))}}
     VC.snap=JSON.stringify(S.tx);const nb=S.tx.length;
+    if((S.cfg.reeval||[]).length){/* nach CSV-Import: alte Ausgleiche dieser Wallets verwerfen, die Prüfung bucht nur noch, was wirklich fehlt */
+      const ws=new Set();S.cfg.reeval.forEach(id=>{ws.add(id);const w=S.wallets.find(x=>x.id===id);if(w)lagersEx(w).forEach(l=>ws.add(l.id))});
+      const del=S.tx.filter(t=>t.tag==='Ausgleich'&&ws.has(t.w)&&['bestand','verlust','ein','aus'].includes(t.t));
+      if(del.length){const ids=new Set(del.map(t=>t.i));S.tx=S.tx.filter(t=>!ids.has(t.i));VC.cnt.dup+=del.length;LGM=null;L(del.length+' alte Ausgleiche nach dem CSV-Import verworfen, werden neu bewertet')}
+      S.cfg.reeval=[]}
     for(let it=0;it<12;it++){vcFresh();await tick();
       let n=vcRep();if(n){VC.cnt.dup+=n;L(n+' mehrfach gleiche Ausgleiche entfernt');continue}
       n=vcDups();if(n){VC.cnt.dup+=n;L(n+' eindeutige Doppelte entfernt');continue}
@@ -1945,7 +1950,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='kcDn')kcDn();
   else if(a==='bnStop'){BNST.stop=true;BNST.prog='Wird abgebrochen …';render()}
   else if(a==='bnDel'){if(confirm('Schlüssel und Secret von diesem Gerät löschen?')){try{localStorage.removeItem(EXI[EXC].ls)}catch(e){}toast('Schlüssel gelöscht');render()}}
-  else if(a==='imGo'){let w=$('#im-w').value;if(!w){w=uid();S.wallets.push({id:w,n:(x=>x.wn||x.n)(SRC.find(x=>x.id===IMPV)||SRC[0]),adr:'',net:'',cust:'',st:'aktiv',note:''})}const n=applyImport(IM.tx,w,IM.all,/api$/.test(IMPV||'')?'api':'csv');try{exCurCommit(IM.ex,IM)}catch(e){}try{autoLinkRun(true)}catch(e){}IMW=null;if(IM.real){const hold=holdFull(w),k={real:IM.real,meta:{},cov:[...new Set([...Object.keys(IM.real),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};try{k.nd=difOf(S.wallets.find(x=>x.id===w),k,hold).dif.length}catch(e){}CHK[w]=k;try{syncSave()}catch(e){}}IM=null;IMPV=null;toast(n+' Buchungen importiert'+(IMSK?', '+IMSK+' vor dem Stichtag übersprungen':''));go('verlauf')}
+  else if(a==='imGo'){let w=$('#im-w').value;if(!w){w=uid();S.wallets.push({id:w,n:(x=>x.wn||x.n)(SRC.find(x=>x.id===IMPV)||SRC[0]),adr:'',net:'',cust:'',st:'aktiv',note:''})}const n=applyImport(IM.tx,w,IM.all,/api$/.test(IMPV||'')?'api':'csv');if(!/api$/.test(IMPV||'')){S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),w])]}try{exCurCommit(IM.ex,IM)}catch(e){}try{autoLinkRun(true)}catch(e){}IMW=null;if(IM.real){const hold=holdFull(w),k={real:IM.real,meta:{},cov:[...new Set([...Object.keys(IM.real),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};try{k.nd=difOf(S.wallets.find(x=>x.id===w),k,hold).dif.length}catch(e){}CHK[w]=k;try{syncSave()}catch(e){}}IM=null;IMPV=null;toast(n+' Buchungen importiert'+(IMSK?', '+IMSK+' vor dem Stichtag übersprungen':'')+((S.cfg.reeval||[]).includes(w)?'. „Alles prüfen“ bewertet die Ausgleiche neu':''));go('verlauf')}
   else if(a==='exp')saveF('krypto-backup.json',JSON.stringify(S,null,1))
   else if(a==='prices')loadPrices()
   else if(a==='refill')refillEst()

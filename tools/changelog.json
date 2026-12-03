@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.103",
+  "d": "03.12.2026",
+  "neu": [
+   "Nach einem CSV-Import verwirft „Alles prüfen“ einmalig die alten Ausgleiche (Zubuchungen/Abschreibungen/Euro) dieses Wallets und bewertet neu. Es bucht dann nur noch, was nach dem Import wirklich fehlt. Rücknahme über „Alles zurücknehmen“"
+  ],
+  "besser": [],
+  "fix": []
+ },
+ {
   "v": "4.102",
   "d": "03.12.2026",
   "neu": [

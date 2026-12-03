@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.103 (03.12.2026)
+
+**Neu**
+- Nach einem CSV-Import verwirft „Alles prüfen“ einmalig die alten Ausgleiche (Zubuchungen/Abschreibungen/Euro) dieses Wallets und bewertet neu. Es bucht dann nur noch, was nach dem Import wirklich fehlt. Rücknahme über „Alles zurücknehmen“
+
 ## 4.102 (03.12.2026)
 
 **Neu**
