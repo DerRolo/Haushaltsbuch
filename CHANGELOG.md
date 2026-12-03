@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.84 (03.12.2026)
+
+**Neu**
+- Stufenleiste mit „Weiter“-Knopf: springt zur ersten Stufe, in der noch etwas offen ist. Nach jeder Buchung wird alles von oben neu geprüft, der Soll-Bestand wird mit aktualisiert
+
+**Verbessert**
+- Stufe 1 heißt jetzt „Aufräumen“ und zählt nur Doppelte, Staking-Rückkehr, Tiefenprüfung und passende Buchungen
+- „Bestand weicht ab“ (Vergleich mit dem echten Stand) steht jetzt ganz am Ende bei Σ Soll, als Kontrolle
+- Die Lücken-Zeile in Stufe 1 entfällt, Lücken stehen in Stufe 2 bis 4
+
 ## 4.83 (03.12.2026)
 
 **Neu**
