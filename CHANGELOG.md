@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.78 (03.12.2026)
+
+**Neu**
+- Krypto-Buch, Reiter „Prüfen“: Ablauf in drei Stufen, jede kennt die vorherige. 1 Prüfen (Doppelte, Ähnliches, Vorschläge, Staking), 2 Herkunft und Zubuchung, 3 Ausgleich als letzter Ausweg
+- Stufe 2: Fehlt Bestand in einem Wallet, sucht die App einen Abgang in einem anderen Wallet (Menge, Zeit, Hash, Netzwerk, Eindeutigkeit). Du siehst Punkte, Sicherheit (hoch, mittel, niedrig), Begründung, ausgeschlossene Alternativen und eine Coin-Fluss-Zeile. „Als Transfer buchen“ setzt nur die Zuordnung der Wallets, Hash, Gebühr und Zeit bleiben. „Alle mit hoher Sicherheit buchen“ und Rückgängig vorhanden
+- Soll-Bestand simulieren: echten Bestand je Coin eintragen, die App rechnet die Differenz und zeigt Vorschläge mit Punkten, ohne zu buchen. Zuletzt bleibt ein Ausgleich
+
+**Verbessert**
+- Ausgleichen (Lücken füllen, Zubuchung eintragen) fragt vorher nach, solange in Stufe 1 oder 2 noch Punkte offen sind
+- „Von der Börse übernehmen“ öffnet beim ersten Tippen zuerst die Simulation
+
 ## 4.77 (03.12.2026)
 
 **Neu**
