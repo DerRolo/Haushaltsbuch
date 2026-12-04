@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.106 (04.12.2026)
+
+**Neu**
+- Alles prüfen verschiebt API-Buchungen, die im falschen Börsen-Wallet gelandet sind (z. B. KuCoin-Einzahlung in Gate.IO), ins passende Wallet
+- Alles prüfen entfernt Einzahlungen ohne Herkunft, die schon als Transfer ins selbe Wallet gebucht sind (Betrag minus Gebühr)
+- Import fragt nach, wenn das Ziel-Wallet nicht zur Börse passt, und wählt API-Ziele nach Börsennamen vor
+
+**Verbessert**
+- Neu-Bewerten der Ausgleiche läuft auch nach Verschieben/Entfernen von Buchungen
+
+**Behoben**
+- Endlosschleife Ausgleich → gegenläufiges Paar entfernt → Lücke wieder da: Paare werden nur noch entfernt, wenn sie höchstens 30 Tage auseinander liegen
+
 ## 4.105 (03.12.2026)
 
 **Neu**

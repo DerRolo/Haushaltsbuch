@@ -534,12 +534,12 @@ let IMSEL,IMPOOL=[],LASTIMP=null;
 const imSelId=(q,ws)=>IMW||(IMSEL!==undefined?IMSEL:((imDef(q,ws)||{}).id||''));
 const wvalOf=id=>{try{const h=holdFull(id),P=PXM();let v=0;for(const c in h){if(c==='EUR'||c==='€')v+=h[c];else if(P[c]>0)v+=h[c]*P[c]}return v}catch(e){return 0}};
 const EXCOL={binance:'#d4a017',kucsv:'#1ba27a',gtcsv:'#2b6cd9',bnapi:'#d4a017'};
-function imCards(q,ws){const sel=imSelId(q,ws),bs=ws.filter(w=>w.st!=='archiv'&&(IMW?w.id===IMW:wkind(w)==='boerse')),col=EXCOL[q.id]||'#667',re=IMRE[q.id],nT={},last={};
+function imCards(q,ws){const sel=imSelId(q,ws),bs=ws.filter(w=>w.st!=='archiv'&&(IMW?w.id===IMW:wkind(w)==='boerse')),col=EXCOL[q.id]||'#667',re=IMRE[q.id]||(IM&&IM.ex&&EXI[IM.ex]?EXI[IM.ex].re:null),nT={},last={};
   S.tx.forEach(t=>{[t.w,t.w2].forEach(w=>{if(!w)return;nT[w]=(nT[w]||0)+1;if(!last[w]||t.d>last[w])last[w]=t.d})});
   const xc=n=>/binance/i.test(n)?'#d4a017':/kucoin/i.test(n)?'#1ba27a':/gate/i.test(n)?'#2b6cd9':/crypto/i.test(n)?'#1a2b6d':col,card=(id,name,body,on)=>`<div class="imc ${on?'on':''}" ${IMW?'':`data-act="imPick" data-v="${esc(id)}" role="button" tabindex="0"`} style="--c:${xc(name)}"><span class="imi">${esc((name||'?').trim().charAt(0).toUpperCase())}</span><div class="imt"><b>${esc(name)}</b>${body}</div><span class="imk">${on?'✓':''}</span></div>`;
   return`<div class="field"><label>Ziel-Börse</label><div class="imgrid">${bs.map(w=>card(w.id,w.n,`<span class="imv">${eur(wvalOf(w.id))}</span><span class="small muted">${nT[w.id]||0} Buchungen${last[w.id]?' · zuletzt '+dmy(last[w.id].slice(0,10)):''}</span>${re&&re.test(w.n)?'<span class="small pos">passt zur Datei</span>':''}`,w.id===sel)).join('')}${IMW?'':card('','Neu anlegen','<span class="imv">+</span><span class="small muted">Börse „'+esc(q.wn||q.n)+'“ neu</span>',sel==='')}</div></div>`}
 const IMRE={binance:/binance/i,kucsv:/kucoin/i,gtcsv:/gate/i};
-const imDef=(q,ws)=>{const e=ws.find(w=>w.n===(q.wn||q.n)&&w.st!=='archiv');if(e)return e;const re=IMRE[q.id];return re?ws.find(w=>w.st!=='archiv'&&re.test(w.n)&&wkind(w)!=='lager'):undefined};
+const imDef=(q,ws)=>{const e=ws.find(w=>w.n===(q.wn||q.n)&&w.st!=='archiv');if(e)return e;const re=IMRE[q.id]||(IM&&IM.ex&&EXI[IM.ex]?EXI[IM.ex].re:null);return re?ws.find(w=>w.st!=='archiv'&&re.test(w.n)&&wkind(w)!=='lager'):undefined};
 function csvKind(t){const h=t.replace(/^\ufeff/,'').slice(0,900);const H=(csvRows(h.split(/\r?\n/)[0]||'')[0]||[]);
   if(H.includes('Order No')&&H.includes('Executed'))return'binance';
   if(H.includes('Filled Time(UTC)')&&H.includes('Maker/Taker'))return'kucsv';
@@ -1056,7 +1056,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.105',APP_DATE='03.12.2026';
+const APP_VER='4.106',APP_DATE='03.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1746,7 +1746,20 @@ const runActs=acts=>{acts.forEach(a=>{
   else if(a.op==='rm'||a.op==='del'){S.tx=S.tx.filter(t=>t!==a.tx)}
   else if(a.op==='add'){S.tx.push(a.tx)}})};
 const vcFresh=()=>{DPC=null;RTC=null;LGM=null;PRFC=null;PMV++;PMC=null};
-function vcPlugNet(){const G={};S.tx.filter(t=>t.tag==='Ausgleich'&&t.w).forEach(t=>{const c=t.t==='bestand'?t.b:t.t==='verlust'?t.a:t.t==='ein'||t.t==='aus'?'€':null,q=t.t==='bestand'?+t.bs:t.t==='verlust'?+t.as:+t.as;if(!c||!(q>0))return;const sg=(t.t==='bestand'||t.t==='ein')?1:-1;(G[t.w+'|'+c]=G[t.w+'|'+c]||[]).push({t,q,sg})});let n=0;Object.values(G).forEach(a=>{const P=a.filter(x=>x.sg>0),M=a.filter(x=>x.sg<0);P.forEach(p=>{const i=M.findIndex(m=>Math.abs(m.q-p.q)<=Math.max(1e-12,p.q*1e-9));if(i>=0){const m=M.splice(i,1)[0];S.tx=S.tx.filter(y=>y!==p.t&&y!==m.t);n++}})});return n}
+function vcPlugNet(){const G={};S.tx.filter(t=>t.tag==='Ausgleich'&&t.w).forEach(t=>{const c=t.t==='bestand'?t.b:t.t==='verlust'?t.a:t.t==='ein'||t.t==='aus'?'€':null,q=t.t==='bestand'?+t.bs:t.t==='verlust'?+t.as:+t.as;if(!c||!(q>0))return;const sg=(t.t==='bestand'||t.t==='ein')?1:-1;(G[t.w+'|'+c]=G[t.w+'|'+c]||[]).push({t,q,sg})});let n=0;Object.values(G).forEach(a=>{const P=a.filter(x=>x.sg>0),M=a.filter(x=>x.sg<0);P.forEach(p=>{const i=M.findIndex(m=>Math.abs(m.q-p.q)<=Math.max(1e-12,p.q*1e-9)&&Math.abs(Date.parse(m.t.d)-Date.parse(p.t.d))<=30*864e5);if(i>=0){const m=M.splice(i,1)[0];S.tx=S.tx.filter(y=>y!==p.t&&y!==m.t);n++}})});return n}
+/* API-Buchungen im falschen Wallet (z. B. KuCoin-Einzahlung in Gate.IO): ins passende Wallet verschieben */
+function vcReeval(L){if(!(S.cfg.reeval||[]).length)return 0;/* alte Ausgleiche der betroffenen Wallets verwerfen, die Prüfung bucht nur noch, was wirklich fehlt */
+  const ws=new Set();S.cfg.reeval.forEach(id=>{ws.add(id);const w=S.wallets.find(x=>x.id===id);if(w)lagersEx(w).forEach(l=>ws.add(l.id))});
+  const del=S.tx.filter(t=>t.tag==='Ausgleich'&&ws.has(t.w)&&['bestand','verlust','ein','aus'].includes(t.t));S.cfg.reeval=[];
+  if(del.length){const ids=new Set(del.map(t=>t.i));S.tx=S.tx.filter(t=>!ids.has(t.i));VC.cnt.dup+=del.length;LGM=null;DPC=null;L(del.length+' alte Ausgleiche verworfen, weil neue Buchungen dazukamen. Sie werden neu bewertet')}
+  return del.length}
+function vcMoved(){let n=0;const act=S.wallets.filter(x=>x.st==='aktiv'&&wkind(x)!=='lager');
+  S.tx.forEach(t=>{const m=/^(kc|gt|cd)[dwfpc]?:/.exec(t.src||'');if(!m)return;const id=m[1],re=EXI[id]&&EXI[id].re;if(!re)return;const good=act.filter(x=>re.test(x.n));if(good.length!==1)return;
+    ['w','w2'].forEach(k=>{const v=t[k];if(!v||v==='$W'||v==='$L')return;const wo=S.wallets.find(x=>x.id===v);if(wo&&!re.test(wo.n)&&wkind(wo)!=='lager'){S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),v,good[0].id])];t[k]=good[0].id;n++}})});return n}
+/* Einzahlung ohne Herkunft, die schon als Transfer ins selbe Wallet gebucht ist (Betrag minus Gebühr) */
+function vcInDup(){let n=0;const T=S.tx.filter(t=>t.t==='transfer'&&t.w2&&!t.w&&!t.pairIgn&&t.src&&/^(kc|gt|cd|bn)/.test(t.src));
+  T.forEach(t=>{if(!S.tx.includes(t))return;const u=S.tx.find(x=>x!==t&&x.t==='transfer'&&x.w&&x.w2===t.w2&&x.a===t.a&&!x.src_api&&Math.abs(Date.parse(x.d+'Z')-Date.parse(t.d+'Z'))<=2*864e5&&(()=>{const net=(+x.bs||0)-(x.fc===x.a?(+x.fs||0):0),g=+x.bs||0,v=+t.as||0;return Math.abs(v-net)<=Math.max(1e-6,net*0.003)||Math.abs(v-g)<=Math.max(1e-6,g*0.003)})());
+    if(u){if(!u.url&&t.url)u.url=t.url;S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),t.w2])];S.tx=S.tx.filter(x=>x!==t);n++}});return n}
 function vcDups(){let n=0;dupPairs().filter(p=>p[2]).forEach(([a,b])=>{if(!S.tx.includes(a)||!S.tx.includes(b))return;if(!a.url&&b.url)a.url=b.url;if(!a.note&&b.note)a.note=b.note;if((!a.tag||a.tag==='Sync')&&b.tag&&b.tag!=='Sync')a.tag=b.tag;if(!a.fe&&b.fe){a.fe=b.fe;a.fs=a.fs||b.fs;a.fc=a.fc||b.fc}S.tx=S.tx.filter(x=>x!==b);n++});return n}
 function vcSigma(fresh){let n=0;S.wallets.filter(w=>w.st==='aktiv'&&fresh.has(w.id)).forEach(w=>{LGM=null;
   if(EXN(w)&&(S.cfg.bnStand||{})[w.id]&&(S.cfg.bnStand[w.id].real)){const s=S.cfg.bnStand[w.id],h=holdEx(w.id),cs=Object.keys(Object.assign({},s.real,h)).filter(k=>k!=='EUR'&&k!=='€'&&!whHas(w.id,k)&&!isIgn('s|'+w.id+'|'+k)&&((s.real[k]||0)>1e-9||(h[k]||0)>1e-9)&&Math.abs((s.real[k]||0)-(h[k]||0))>Math.max(1e-8,(h[k]||0)*0.001));
@@ -1766,14 +1779,12 @@ async function vollCheck(){if(VC&&VC.busy)return;VC={busy:true,log:[],manual:[],
     VC.snap=JSON.stringify(S.tx);const nb=S.tx.length;
     const vsig=vcSigOf;S.cfg.vcSig=S.cfg.vcSig||{};
     S.wallets.filter(x=>x.st==='aktiv'&&fresh.has(x.id)).forEach(x=>{const o=S.cfg.vcSig[x.id];if(o!==undefined&&o!==vsig(x.id)&&!(S.cfg.reeval||[]).includes(x.id))S.cfg.reeval=(S.cfg.reeval||[]).concat(x.id)});
-    if((S.cfg.reeval||[]).length){/* nach CSV-Import: alte Ausgleiche dieser Wallets verwerfen, die Prüfung bucht nur noch, was wirklich fehlt */
-      const ws=new Set();S.cfg.reeval.forEach(id=>{ws.add(id);const w=S.wallets.find(x=>x.id===id);if(w)lagersEx(w).forEach(l=>ws.add(l.id))});
-      const del=S.tx.filter(t=>t.tag==='Ausgleich'&&ws.has(t.w)&&['bestand','verlust','ein','aus'].includes(t.t));
-      if(del.length){const ids=new Set(del.map(t=>t.i));S.tx=S.tx.filter(t=>!ids.has(t.i));VC.cnt.dup+=del.length;LGM=null;L(del.length+' alte Ausgleiche verworfen, weil neue Buchungen dazukamen. Sie werden neu bewertet')}
-      S.cfg.reeval=[]}
+    vcReeval(L);
     for(let it=0;it<12;it++){vcFresh();await tick();
-      let n=vcRep();if(n){VC.cnt.dup+=n;L(n+' mehrfach gleiche Ausgleiche entfernt');continue}
+      let n=vcReeval(L);if(n)continue;n=vcRep();if(n){VC.cnt.dup+=n;L(n+' mehrfach gleiche Ausgleiche entfernt');continue}
       n=vcDups();if(n){VC.cnt.dup+=n;L(n+' eindeutige Doppelte entfernt');continue}
+      n=vcMoved();if(n){VC.cnt.dup+=n;L(n+' Buchungen ins passende Börsen-Wallet verschoben');DPC=null;LGM=null;continue}
+      n=vcInDup();if(n){VC.cnt.dup+=n;L(n+' doppelte Einzahlungen entfernt (schon als Transfer gebucht)');DPC=null;LGM=null;continue}
       n=vcPlugNet();if(n){VC.cnt.dup+=n;L(n+' gegenläufige Ausgleichspaare entfernt');continue}
       let P=pm(),used=new Set(),acts=[],take=(arr,min)=>{arr.forEach(x=>{if(x.amb||x.p<min||x.links.some(l=>used.has(l.f.i)))return;x.links.forEach(l=>used.add(l.f.i));acts.push(...accActs(x));acts.cnt=(acts.cnt||0)+1})};
       take(P.L2,50);if(acts.length){runActs(acts);VC.cnt.tr+=acts.cnt||0;L((acts.cnt||0)+' Herkünfte als Transfer gebucht');continue}
@@ -1982,7 +1993,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='kcDn')kcDn();
   else if(a==='bnStop'){BNST.stop=true;BNST.prog='Wird abgebrochen …';render()}
   else if(a==='bnDel'){if(confirm('Schlüssel und Secret von diesem Gerät löschen?')){try{localStorage.removeItem(EXI[EXC].ls)}catch(e){}toast('Schlüssel gelöscht');render()}}
-  else if(a==='imGo'){let w=imSelId(SRC.find(x=>x.id===IMPV)||SRC[0],S.wallets),wnew='';const snap0=JSON.stringify(S.tx),rv0=JSON.parse(JSON.stringify(S.cfg.reeval||[])),nm0=IM.name;if(!w){w=uid();wnew=w;S.wallets.push({id:w,n:(x=>x.wn||x.n)(SRC.find(x=>x.id===IMPV)||SRC[0]),adr:'',net:'',cust:'',st:'aktiv',note:''})}const n=applyImport(IM.tx,w,IM.all,/api$/.test(IMPV||'')?'api':'csv');if(!/api$/.test(IMPV||'')){S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),w])]}try{exCurCommit(IM.ex,IM)}catch(e){}try{autoLinkRun(true)}catch(e){}IMW=null;if(IM.real){const hold=holdFull(w),k={real:IM.real,meta:{},cov:[...new Set([...Object.keys(IM.real),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};try{k.nd=difOf(S.wallets.find(x=>x.id===w),k,hold).dif.length}catch(e){}CHK[w]=k;try{syncSave()}catch(e){}}LASTIMP={snap:snap0,rv:rv0,n,name:nm0,wnew};IMPOOL=[];IMSEL=undefined;IM=null;IMPV=null;toast(n+' Buchungen importiert'+(IMSK?', '+IMSK+' vor dem Stichtag übersprungen':'')+((S.cfg.reeval||[]).includes(w)?'. „Alles prüfen“ bewertet die Ausgleiche neu':''),()=>{const L=LASTIMP;if(!L)return;S.tx=JSON.parse(L.snap);S.cfg.reeval=L.rv;if(L.wnew)S.wallets=S.wallets.filter(x=>x.id!==L.wnew||S.tx.some(t=>t.w===x.id||t.w2===x.id));LASTIMP=null;DPC=null;RTC=null;LGM=null;save();try{syncSave()}catch(e){}render()});go('verlauf')}
+  else if(a==='imGo'){let w=imSelId(SRC.find(x=>x.id===IMPV)||SRC[0],S.wallets),wnew='';{const wo=S.wallets.find(x=>x.id===w),sr0=SRC.find(x=>x.id===IMPV)||SRC[0],re0=IMRE[sr0.id]||(IM.ex&&EXI[IM.ex]?EXI[IM.ex].re:null);if(wo&&re0&&!re0.test(wo.n)&&!confirm('Das Wallet „'+wo.n+'“ passt nicht zu '+(IM.ex&&EXI[IM.ex]?EXI[IM.ex].n:sr0.n)+'. Trotzdem dorthin importieren?'))return}const snap0=JSON.stringify(S.tx),rv0=JSON.parse(JSON.stringify(S.cfg.reeval||[])),nm0=IM.name;if(!w){w=uid();wnew=w;S.wallets.push({id:w,n:(x=>x.wn||x.n)(SRC.find(x=>x.id===IMPV)||SRC[0]),adr:'',net:'',cust:'',st:'aktiv',note:''})}const n=applyImport(IM.tx,w,IM.all,/api$/.test(IMPV||'')?'api':'csv');if(!/api$/.test(IMPV||'')){S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),w])]}try{exCurCommit(IM.ex,IM)}catch(e){}try{autoLinkRun(true)}catch(e){}IMW=null;if(IM.real){const hold=holdFull(w),k={real:IM.real,meta:{},cov:[...new Set([...Object.keys(IM.real),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};try{k.nd=difOf(S.wallets.find(x=>x.id===w),k,hold).dif.length}catch(e){}CHK[w]=k;try{syncSave()}catch(e){}}LASTIMP={snap:snap0,rv:rv0,n,name:nm0,wnew};IMPOOL=[];IMSEL=undefined;IM=null;IMPV=null;toast(n+' Buchungen importiert'+(IMSK?', '+IMSK+' vor dem Stichtag übersprungen':'')+((S.cfg.reeval||[]).includes(w)?'. „Alles prüfen“ bewertet die Ausgleiche neu':''),()=>{const L=LASTIMP;if(!L)return;S.tx=JSON.parse(L.snap);S.cfg.reeval=L.rv;if(L.wnew)S.wallets=S.wallets.filter(x=>x.id!==L.wnew||S.tx.some(t=>t.w===x.id||t.w2===x.id));LASTIMP=null;DPC=null;RTC=null;LGM=null;save();try{syncSave()}catch(e){}render()});go('verlauf')}
   else if(a==='exp')saveF('krypto-backup.json',JSON.stringify(S,null,1))
   else if(a==='prices')loadPrices()
   else if(a==='refill')refillEst()
