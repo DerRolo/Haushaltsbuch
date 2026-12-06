@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.125 (06.12.2026)
+
+**Besser**
+- Prüfen → Stand: Statt „Echt / App“ steht jetzt „Quelle / gebucht“, die Überschrift heißt „Quelle ≠ deine Buchungen“ mit ⓘ-Erklärung. Hat ein Wallet noch gar keine Buchungen (z. B. nach dem Neustart), steht ein Hinweis, dass „Alle Abweichungen ausgleichen“ den heutigen Stand als Startbestand einträgt
+
 ## 4.124 (06.12.2026)
 
 **Neu**

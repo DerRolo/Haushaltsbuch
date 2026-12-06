@@ -441,3 +441,6 @@ API- und CSV-Buchungen automatisch, Rückgängig in der Meldung.
 
 ### 4.124
 CSV-Import als Fenster am Wallet, Auffälligkeiten direkt je Wallet.
+
+### 4.125
+Stand-Abgleich mit klaren Begriffen (Quelle/gebucht), Hinweis bei Wallets ohne Buchungen.

@@ -118,3 +118,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.124: CSV-Fenster am Wallet, Auffälligkeiten-Sprung direkt zum Wallet.
 - Offen: Weitere Wallet-Aktionen ohne Reiterwechsel (Korrektur, Stand angleichen als Fenster).
+
+- ✅ 4.125: Wortwahl Quelle/gebucht im Stand-Abgleich.
+- Offen (Wunsch 06.12.): API-Rohspeicher je Börse. Jeder Abruf wird komplett abgelegt; Prüfen vergleicht ihn mit den Buchungen, bucht Gelöschtes auf Wunsch neu und meldet Vermischtes. Heute holt der Folge-Abruf nur ab letzter Abruf minus 14 Tage.

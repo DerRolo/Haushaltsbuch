@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.125",
+  "d": "06.12.2026",
+  "besser": [
+   "Prüfen → Stand: Statt „Echt / App“ steht jetzt „Quelle / gebucht“, die Überschrift heißt „Quelle ≠ deine Buchungen“ mit ⓘ-Erklärung. Hat ein Wallet noch gar keine Buchungen (z. B. nach dem Neustart), steht ein Hinweis, dass „Alle Abweichungen ausgleichen“ den heutigen Stand als Startbestand einträgt"
+  ]
+ },
+ {
   "v": "4.124",
   "d": "06.12.2026",
   "neu": [
