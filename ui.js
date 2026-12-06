@@ -728,7 +728,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.130',APP_DATE='06.12.2026';
+const APP_VER='4.132',APP_DATE='06.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -973,7 +973,7 @@ async function jf(url,opt,ms){const ac=typeof AbortController!=='undefined'?new 
 const jpost=(url,body,ms)=>jf(url,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)},ms);
 async function rpcBatch(net,calls){let err;for(const u of NETS[net].rpc){try{const body=calls.map((c,i)=>({jsonrpc:'2.0',id:i,method:c[0],params:c[1]})),r=await jf(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)}),out=[];(Array.isArray(r)?r:[r]).forEach(x=>{out[x.id]=x});if(calls.some((c,i)=>!out[i]||out[i].error||typeof out[i].result!=='string'))throw new Error('Antwort unvollständig');return out.map(x=>x.result)}catch(e){err=e}}throw err||new Error('keine Antwort')}
 const ACCK={sol:'kb-sol-rpc',bf:'kb-bf',ko:'kb-koios'};
-const ACC=k=>{try{return(localStorage.getItem(ACCK[k])||'').trim()}catch(e){return''}};
+const ACC=k=>{let v='';try{v=(localStorage.getItem(ACCK[k])||'').trim()}catch(e){}return v||String((S.cfg.acc&&S.cfg.acc[k])||'').trim()};
 const accCard=()=>`<div class="card"><h3>Eigene Zugänge ${inf('acc','<p>Die kostenlosen öffentlichen Dienste für <b>Solana</b> und <b>Cardano</b> lehnen Anfragen aus Apps oft ab (Fehler 403 oder „Failed to fetch“). Mit einem <b>eigenen kostenlosen Zugang</b> klappt es zuverlässig.</p><p><b>Solana:</b> Bei helius.dev, alchemy.com oder quicknode.com ein kostenloses Konto anlegen und die RPC-Adresse (https://…) hier einfügen.</p><p><b>Cardano:</b> Auf koios.rest den kostenlosen Zugang mit Schlüssel („Free tier“, bis 50.000 Abfragen pro Tag) anfordern und den Schlüssel hier einfügen. Der öffentliche Zugang ohne Schlüssel ist für Web-Apps gesperrt, der mit Schlüssel offen.</p><p>Blockfrost nimmt keine neuen Konten mehr an. Wer dort schon ein Konto hat, kann den Schlüssel weiter eintragen.</p><p>Die Eingaben bleiben nur auf diesem Gerät.</p>')}</h3>
   <div class="field"><label for="acc-sol">Solana-RPC-Adresse</label><input id="acc-sol" value="${esc(ACC('sol'))}" placeholder="https://…" autocomplete="off" spellcheck="false"></div>
   <div class="field"><label for="acc-ko">Koios-Schlüssel (Cardano)</label><input id="acc-ko" value="${esc(ACC('ko'))}" placeholder="Schlüssel von koios.rest" autocomplete="off" spellcheck="false"></div>
@@ -1134,8 +1134,7 @@ function autoLinkRun(quiet){if(ALKR)return 0;ALKR=true;try{const d=autoLink();if
 /* Tiefenprüfung: Transfers innerhalb desselben Wallets deuten auf Staking, Reward, Airdrop oder Bonus */
 const deepIgnL=()=>S.cfg.deepIgn||[];
 function lagerFor(w){const nm=String(w.n||'').toLowerCase();return S.wallets.find(x=>wkind(x)==='lager'&&x.st==='aktiv'&&x.n.toLowerCase().includes(nm))||null}
-const deepList=()=>S.tx.filter(t=>!t.hid&&t.t==='transfer'&&t.w&&t.w===t.w2&&wkindOf(t.w)!=='boerse'&&afterCut(t.w,t.d)&&!deepIgnL().includes(t.i)).sort((a,b)=>a.d<b.d?1:-1);
-const wkindOf=id=>{const w=S.wallets.find(x=>x.id===id);return w?wkind(w):''};
+const deepList=()=>S.tx.filter(t=>!t.hid&&t.t==='transfer'&&t.w&&t.w===t.w2&&afterCut(t.w,t.d)&&!deepIgnL().includes(t.i)).sort((a,b)=>a.d<b.d?1:-1);
 const deepGuess=t=>{const s=((t.tag||'')+' '+(t.note||'')).toLowerCase();if(/stop|unstak|redeem|zurück|beend|unlock|ablauf/.test(s))return'in';if(/stak|lock|earn|saving|flex|sperr|pool|farm/.test(s))return'out';return''};
 function deepCard(t){const c=t.a||t.b,w=S.wallets.find(x=>x.id===t.w)||{n:'?',id:''},g=deepGuess(t),lg=lagerFor(w),ln=lg?lg.n:w.n+' Staking',amt=+(t.as||t.bs||0),
   hist=S.tx.filter(x=>x.i!==t.i&&x.w===t.w&&(x.a===c||x.b===c)).sort((a,b)=>a.d<b.d?-1:1),bf=hist.filter(x=>x.d<=t.d).slice(-3),af=hist.filter(x=>x.d>t.d).slice(0,2),
@@ -1861,7 +1860,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
     R.lots.forEach((arr,k)=>{const i=k.indexOf('|');if(k.slice(0,i)!==q.w)return;const c=k.slice(i+1),cur=arr.reduce((a,l)=>a+l.s,0);if(cur>1e-12){const i2=uid()+n++;ids.push(i2);S.tx.push({i:i2,t:'verlust',d:now,w:q.w,a:c,as:cur,eur:0,tag:'Ausgleich',note:'Wallet auf 0 gesetzt'})}});
     const e=Math.round((R.eurW[q.w]||0)*100)/100;if(Math.abs(e)>=.005){const i2=uid()+n++;ids.push(i2);S.tx.push({i:i2,t:e>0?'aus':'ein',d:now,w:q.w,as:Math.abs(e),eur:Math.abs(e),tag:'Ausgleich',note:'Wallet auf 0 gesetzt (Euro)'})}
     const pv={cut:o.cut,st:o.st};o.cut=now;if(q.arch)o.st='archiv';KILL=null;save();render();toast(ids.length+' Positionen auf 0, Stichtag gesetzt'+(q.arch?', Wallet archiviert':''),()=>{S.tx=S.tx.filter(t=>!ids.includes(t.i));if(pv.cut)o.cut=pv.cut;else delete o.cut;o.st=pv.st;save();render()})}
-  else if(a==='accSave'){const so=($('#acc-sol').value||'').trim(),bf=($('#acc-bf').value||'').trim(),ko=($('#acc-ko').value||'').trim();if(so&&!/^https:\/\//i.test(so))return toast('Die Solana-Adresse muss mit https:// beginnen');try{so?localStorage.setItem(ACCK.sol,so):localStorage.removeItem(ACCK.sol);bf?localStorage.setItem(ACCK.bf,bf):localStorage.removeItem(ACCK.bf);ko?localStorage.setItem(ACCK.ko,ko):localStorage.removeItem(ACCK.ko)}catch(e){return toast('Speichern nicht möglich')}toast('Gespeichert')}
+  else if(a==='accSave'){const so=($('#acc-sol').value||'').trim(),bf=($('#acc-bf').value||'').trim(),ko=($('#acc-ko').value||'').trim();if(so&&!/^https:\/\//i.test(so))return toast('Die Solana-Adresse muss mit https:// beginnen');try{so?localStorage.setItem(ACCK.sol,so):localStorage.removeItem(ACCK.sol);bf?localStorage.setItem(ACCK.bf,bf):localStorage.removeItem(ACCK.bf);ko?localStorage.setItem(ACCK.ko,ko):localStorage.removeItem(ACCK.ko)}catch(e){return toast('Speichern nicht möglich')}S.cfg.acc={sol:so,bf,ko};save();toast('Gespeichert')}
   else if(a==='stg'){STG=+b.dataset.n;render()}
   else if(a==='stgNext'){STG=0;render()}
   else if(a==='exReset'){const w=S.wallets.find(x=>x.id===id),xid=w&&EXN(w);if(!xid)return;const del=S.tx.filter(t=>(t.w===w.id||t.w2===w.id)&&(t.sq==='api'||(apiSrc(t.src)&&t.sq!=='csv'&&!/^bn:/.test(t.src||''))));

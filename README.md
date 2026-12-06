@@ -459,3 +459,6 @@ Chain-Sync: ältere Historie getrennt, neue eindeutige Fälle automatisch.
 
 ### 4.130
 Bereinigen und Tiefenprüfung: Börsen-Transfers nicht mehr verfälscht.
+
+### 4.131
+Tiefenprüfung: Same-Börse-Transfers wieder Staking-Kandidat.

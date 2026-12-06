@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.132 (06.12.2026)
+
+- Solana-Adresse, Cardano- und Blockfrost-Schlüssel stehen jetzt auch in der Datensicherung und im Repo. Vorher lagen sie nur im Browserspeicher des jeweiligen Geräts und waren nach Gerätewechsel oder Neuinstallation weg
+
+## 4.131 (06.12.2026)
+
+**Behoben**
+- Tiefenprüfung: Transfers innerhalb derselben Börse werden wieder als mögliches Staking vorgeschlagen (Earn/Flexible gibt es dort wirklich). Zwischen zwei verschiedenen Börsen schlägt die App nie Staking vor, weil das nie derselbe Wallet ist
+
 ## 4.130 (06.12.2026)
 
 **Behoben**
