@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.107 (06.12.2026)
+
+**Neu**
+- Verlauf im Koinly-Stil: Von → Nach mit Wallet, Menge und Coin-Icon, rechts Wert, Profit, Gebühr und Quelle; Klick klappt Details auf
+- Sortieren nach Datum oder Wert (auf/ab)
+- ⋮-Menü statt Stift bei jeder Buchung (Bearbeiten, Details, nur dieses Wallet zeigen) und bei Wallets
+- Wallet-Menü: alle Buchungen als CSV exportieren (mit Saldo nach jeder Buchung, Wert, Profit, Gebühr, Quelle)
+
+**Verbessert**
+- Wallet-Liste ohne Stift, Aktionen im ⋮-Menü
+- Handy: Buchungen als kompakte Karten mit Von/Nach nebeneinander
+
 ## 4.106 (04.12.2026)
 
 **Neu**
@@ -817,4 +829,3 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 **Neu**
 - Binance-Anbindung (nur lesen, Schlüssel bleibt auf dem Gerät)
 - Importierte Käufe, Verkäufe, Einzahlungen, Auszahlungen und Rewards als Entwürfe zum Bestätigen
-

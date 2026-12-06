@@ -1,5 +1,20 @@
 [
  {
+  "v": "4.107",
+  "d": "06.12.2026",
+  "neu": [
+   "Verlauf im Koinly-Stil: Von → Nach mit Wallet, Menge und Coin-Icon, rechts Wert, Profit, Gebühr und Quelle; Klick klappt Details auf",
+   "Sortieren nach Datum oder Wert (auf/ab)",
+   "⋮-Menü statt Stift bei jeder Buchung (Bearbeiten, Details, nur dieses Wallet zeigen) und bei Wallets",
+   "Wallet-Menü: alle Buchungen als CSV exportieren (mit Saldo nach jeder Buchung, Wert, Profit, Gebühr, Quelle)"
+  ],
+  "besser": [
+   "Wallet-Liste ohne Stift, Aktionen im ⋮-Menü",
+   "Handy: Buchungen als kompakte Karten mit Von/Nach nebeneinander"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.106",
   "d": "04.12.2026",
   "neu": [
