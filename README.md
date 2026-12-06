@@ -417,3 +417,6 @@ Fix: „Kein Kursverlauf“ in der Übersicht aufklappbar.
 
 ### 4.116
 Verlauf-Tags (Sync/manuell) bereinigt, „Staking?“-Hinweis, „Ohne Wallet“ in Beständen.
+
+### 4.117
+Archiv & Neustart: Stand mit Zeitstempel archivieren und leeren, zurückholen, endgültig löschen. Neue Datei im Repo: `backup/a-<Zeit>.json` + `backup/a-index.json`.

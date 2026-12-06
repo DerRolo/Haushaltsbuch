@@ -154,6 +154,18 @@ function ghMake(cfg,onStatus){
           await wr(n,snap);const t=new Date().toISOString();idx.slots=idx.slots.filter(x=>x.n!==n).concat([{n,t,c:count||0}]);await wr('index',idx);return idx},
         get:n=>rd(n),
         keyGet:id=>rd(id&&id!=='bn'?'key-'+id:'key'),keyPut:(id,o)=>wr(id&&id!=='bn'?'key-'+id:'key',o),prevGet:()=>rd('preview'),prevPut:o=>wr('preview',o)}})(),
+    /* Archive (v4.117): unbegrenzt viele Stände unter backup/a-<Zeit>.json, Index a-index.json. Nicht in data/, also nie im Sync. */
+    ar:(()=>{const REF=cfg.branch?'?ref='+encodeURIComponent(cfg.branch):'',HR=Object.assign({},H,{Accept:'application/vnd.github.raw+json'});
+      const url=n=>API+'/contents/backup/a-'+n+'.json';
+      async function rd(n){const r=await fetch(url(n)+REF,{headers:HR});if(r.status===404)return null;if(!r.ok)throw httpErr(r);return JSON.parse(await r.text())}
+      async function wr(n,obj){const g=await fetch(url(n)+REF,{headers:H});let sha;if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw httpErr(g);
+        const res=await fetch(url(n),{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Archiv a-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}))});if(!res.ok){let m='';try{m=(await res.json()).message||''}catch(e){}const e=httpErr(res);if(m)e.message+=': '+m.slice(0,160);throw e}}
+      async function rm(n){const g=await fetch(url(n)+REF,{headers:H});if(g.status===404)return;if(!g.ok)throw httpErr(g);const sha=(await g.json()).sha;
+        const res=await fetch(url(n),{method:'DELETE',headers:H,body:JSON.stringify(Object.assign({message:'Archiv gelöscht a-'+n,sha},cfg.branch?{branch:cfg.branch}:{}))});if(!res.ok)throw httpErr(res)}
+      const list=async()=>(await rd('index'))||{items:[]};
+      return{list,get:rd,
+        async put(snap,meta){const idx=await list();const t=new Date().toISOString(),n=t.replace(/[-:T]/g,'').slice(0,14);await wr(n,snap);idx.items=(idx.items||[]).concat([Object.assign({n,t},meta||{})]);await wr('index',idx);return idx},
+        async del(n){const idx=await list();await rm(n);idx.items=(idx.items||[]).filter(x=>x.n!==n);await wr('index',idx);return idx}}})(),
     sync,pending,
     startSync(){sync();setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('online',sync)}
   };

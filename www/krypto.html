@@ -482,6 +482,22 @@ async function bkAuto(){if(!bkOk()||!ready||!navigator.onLine)return;let last=0;
   try{const idx=await db.bk.list();BK=idx;const nw=idx.slots.reduce((m,x)=>x.t>m?x.t:m,'');if(nw&&Date.now()-Date.parse(nw)<20*36e5){try{localStorage.setItem('kb-bk-last',String(Date.now()))}catch(e){}return}}catch(e){return}await bkRun(false)}
 function bkApply(o){if(!o||!Array.isArray(o.tx))throw new Error('x');RAWI=false;S=Object.assign({wallets:[],tx:[],cfg:{meth:'FIFO',price:{}}},{wallets:o.wallets||[],tx:o.tx,cfg:o.cfg||{meth:'FIFO',price:{}},rec:o.rec||[]});if(!S.cfg.price)S.cfg.price={};try{migCfg()}catch(e){}save();render()}
 async function bkGo(n){try{const snap=await db.bk.get(n);if(!snap)throw new Error('x');if(S.tx.length&&!await bkRun(false)){toast('Abbruch: Der jetzige Stand konnte nicht gesichert werden');return}bkApply(snap);toast('Wiederhergestellt: '+bkFmt(snap.stand||Date.now()))}catch(e){toast('Wiederherstellen nicht möglich')}}
+/* ---------- Archive / Neustart (v4.117) ---------- */
+let AR=null,ARX=null;
+const arOk=()=>!!(db&&db.ar);
+function arCard(){if(!arOk())return'';const it=((AR&&AR.items)||[]).slice().sort((a,b)=>a.t<b.t?1:-1);
+  return`<div class="card" id="arc"><h3>Archiv ${inf('ar','<p>„Neustart“ legt den ganzen Datenbestand (Buchungen, Einstellungen, Wallet-Liste) mit Zeitstempel im Daten-Repo ab und leert danach die Buchungen. Wallets, Adressen und API-Schlüssel bleiben, damit du alles frisch neu einlesen kannst.</p><p>Archive kannst du jederzeit zurückholen oder endgültig löschen. Beim Zurückholen wird der jetzige Stand vorher selbst archiviert.</p>')}</h3>${AR?it.map(x=>`<div class="bkr"><div><b>${bkFmt(x.t)}</b><div class="small muted">${x.c||0} Buchungen${x.nm?' · '+esc(x.nm):''}</div></div><span style="display:flex;gap:6px"><button class="btn sm edt" data-act="arAsk" data-n="${x.n}" title="Wiederherstellen">Zurückholen</button><button class="btn sm tdel" data-act="arDel" data-n="${x.n}" title="Endgültig löschen" aria-label="Löschen">${IC.trash}</button></span></div>`).join('')||'<div class="small muted">Noch keine Archive.</div>':'<div class="small muted">Lade …</div>'}<div class="btns" style="margin-top:10px"><button class="btn sm tdel" data-act="arNew">${IC.trash}<span>Neustart: archivieren und leeren</span></button></div></div>`}
+function arRefresh(){const e=$('#arc');if(e)e.outerHTML=arCard()}
+async function arLoad(){if(!arOk())return;try{AR=await db.ar.list()}catch(e){AR={items:[]}}arRefresh()}
+const arClear=()=>{RAWI=false;S.tx=[];S.cfg.trash=[];S.cfg.exCur={};S.rec=S.rec||[];S.wallets.forEach(w=>{delete w.cut});
+  Object.keys(EXI).forEach(id=>{try{BNSx(id,Object.assign(BNKx(id),{ok:null,last:null,d:''}))}catch(e){}});IMX={};IM=null;IMPV=null;try{vcFresh()}catch(e){}};
+async function arNew(){if(!arOk())return toast('Archiv braucht die GitHub-Verbindung');if(!S.tx.length)return toast('Es gibt keine Buchungen zum Archivieren');
+  if(!confirm('Neustart: '+S.tx.length+' Buchungen archivieren und danach löschen?\n\nBleibt: Wallet-Liste, Adressen, API-Schlüssel, Einstellungen.\nGeleert: alle Buchungen und die gemerkten API-Startdaten.\n\nDas Archiv bleibt mit Zeitstempel erhalten und lässt sich zurückholen.'))return;
+  try{AR=await db.ar.put(bkSnap(),{c:S.tx.length});}catch(e){return toast('Archivieren fehlgeschlagen. Es wurde nichts gelöscht')}
+  arClear();plog('Neustart: Buchungen archiviert und geleert');save();syncSave();render();toast('Archiviert und geleert')}
+async function arGo(n){try{const snap=await db.ar.get(n);if(!snap||!Array.isArray(snap.tx))throw new Error('x');
+  if(S.tx.length){try{AR=await db.ar.put(bkSnap(),{c:S.tx.length,nm:'vor Zurückholen'})}catch(e){return toast('Abbruch: Der jetzige Stand konnte nicht archiviert werden')}}
+  bkApply(snap);toast('Archiv zurückgeholt: '+bkFmt(snap.stand||Date.now()))}catch(e){toast('Zurückholen nicht möglich')}}
 const bkHtml=()=>{const x=((BK&&BK.slots)||[]).find(y=>y.n===BKA);if(!x)return'';return`<div class="mbd" data-act="bkX"></div><div class="msh"><div style="padding:14px"><b>Stand wiederherstellen?</b><div style="margin-top:6px"><b>${bkFmt(x.t)}</b> · ${x.c} Buchungen</div><div class="small muted" style="margin-top:6px">Der jetzige Stand wird vorher gesichert.</div><div class="btns" style="margin-top:12px"><button class="btn ghost" data-act="bkX" style="flex:1">Abbrechen</button><button class="btn edt" data-act="bkGo" style="flex:1">Wiederherstellen</button></div></div></div>`};
 function saveF(n,t){if(KB)KB.saveFile(n,t,toast);else{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t]));a.download=n;a.click()}}
 const sortD=a=>a.sort((x,y)=>x.d<y.d?-1:x.d>y.d?1:0);
@@ -1115,7 +1131,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.116',APP_DATE='06.12.2026';
+const APP_VER='4.117',APP_DATE='06.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -2198,6 +2214,9 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
   else if(a==='bnshGo'){BNSH=false;BNSHP=false;IMW=IMW||'';BM='import';IMPV='bnapi';view='buchen';push();render()}
   else if(a==='lvX'){LVH=null;render()}
   else if(a==='lvGo'){const h=LVH;LVH=null;Object.values(BNSTX).forEach(x=>{x.stop=true});location.href=h}
+  else if(a==='arNew')arNew()
+  else if(a==='arAsk'){const x=((AR&&AR.items)||[]).find(y=>y.n===b.dataset.n);if(x&&confirm('Archiv vom '+bkFmt(x.t)+' ('+(x.c||0)+' Buchungen) zurückholen?\n\nDer jetzige Stand wird vorher selbst archiviert.'))arGo(x.n)}
+  else if(a==='arDel'){const x=((AR&&AR.items)||[]).find(y=>y.n===b.dataset.n);if(!x)return;if(!confirm('ARCHIV ENDGÜLTIG LÖSCHEN?\n\n'+bkFmt(x.t)+' · '+(x.c||0)+' Buchungen\n\nDas lässt sich nicht rückgängig machen.'))return;if(!confirm('Wirklich löschen? Letzte Warnung.'))return;db.ar.del(x.n).then(i=>{AR=i;arRefresh();toast('Archiv gelöscht')}).catch(()=>toast('Löschen nicht möglich'))}
   else if(a==='bkNow')bkRun(true)
   else if(a==='bkAsk'){BKA=+b.dataset.n;render()}
   else if(a==='bkX'){BKA=null;render()}
@@ -2341,7 +2360,7 @@ const mvHtml=()=>{const L=mvList(),all=S.tx.filter(t=>t.w===MV.from||t.w2===MV.f
   <div class="btns" style="position:sticky;bottom:8px"><button class="btn pri" data-act="mvGo">${MV.sel.size} verschieben</button><button class="btn ghost" data-act="mvBack">Zurück</button></div>`};
 document.addEventListener('change',e=>{if(e.target&&e.target.id==='iml-q'){IMQ=e.target.value;render();return}if(e.target&&e.target.id==='iml-t'){IMTY=e.target.value;render();return}if(e.target&&e.target.id==='rw-w'){RWW=e.target.value;render();return}if(e.target&&e.target.id==='bn-auto'){S.cfg.autoImp=e.target.checked;save();return}if(SIM&&e.target&&e.target.id==='sim-w'){const t=$('#sim-t');if(t)simStore(SIM.w,t.value);SIM.w=e.target.value;SIM.txt=simTxt(SIM.w);SIM.groups=null;render();return}if(MV&&e.target&&e.target.id==='mv-to'){mvKeep();render()}});
 const _w0=V.wallets;V.wallets=()=>MV?mvHtml():_w0();
-const _mehr0=V.mehr;V.mehr=()=>{if(bkOk()&&!BK)setTimeout(bkLoad,0);return _mehr0()+accCard()+bkCard()+bnKeyCard()+(window.UPD||{html:()=>'',setVer(){}}).html('Krypto-Buch',APP_VER,APP_DATE)};(window.UPD||{setVer(){}}).setVer('Krypto-Buch',APP_VER);
+const _mehr0=V.mehr;V.mehr=()=>{if(bkOk()&&!BK)setTimeout(bkLoad,0);if(arOk()&&!AR)setTimeout(arLoad,0);return _mehr0()+accCard()+bkCard()+arCard()+bnKeyCard()+(window.UPD||{html:()=>'',setVer(){}}).html('Krypto-Buch',APP_VER,APP_DATE)};(window.UPD||{setVer(){}}).setVer('Krypto-Buch',APP_VER);
 start();
 if('serviceWorker' in navigator&&KB&&!KB.isNative()&&location.protocol.indexOf('http')===0)navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 </script></body></html>

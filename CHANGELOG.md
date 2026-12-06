@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.117 (06.12.2026)
+
+**Neu**
+- Archiv & Neustart (Mehr → Archiv): „Neustart: archivieren und leeren“ legt den ganzen Stand (Buchungen, Einstellungen, Wallet-Liste) mit Zeitstempel im Daten-Repo ab (backup/a-…) und leert danach alle Buchungen. Wallets, öffentliche Adressen und API-Schlüssel bleiben, die API-Startdaten werden zurückgesetzt, so kannst du verschiedene Datenwege neu ausprobieren
+- Archive: unbegrenzt viele, „Zurückholen“ (der jetzige Stand wird vorher selbst archiviert) und endgültig löschen mit doppelter Warnung
+- Sicherheit: Wird das Archiv nicht geschrieben, wird nichts gelöscht
+
 ## 4.116 (06.12.2026)
 
 **Besser**

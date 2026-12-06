@@ -281,3 +281,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 ## 4.112
 - Börsen-API ist pro Wallet: `w.xk` = Börsentyp, Registry `EXB` (Typen) und `EXI` (Instanzen, Schlüssel `typ_walletId`, wird per `exRegAll()` aufgebaut). Wallets ohne `xk` nutzen den Alt-Platz (erstes passendes Wallet). Neue Börsen-Logik immer über `EXI[EXC]`, nie über feste Typ-Kürzel.
 - Betragsfelder: `calcin.js` (kein eval) wertet Rechnungen bei Enter/Blur aus; gilt für `<input inputmode="decimal">`, Opt-out `data-nocalc`. Neue Felder bitte mit `inputmode="decimal"` anlegen. Beide Apps laden calcin.js und sw.js listet es.
+
+## 4.117
+- Archive liegen unter `backup/a-*.json` (db.ar in ghk.js), nie in `data/` (kein Sync). Neustart löscht erst, nachdem das Archiv erfolgreich geschrieben ist. Wallets, Adressen und API-Schlüssel bleiben immer.

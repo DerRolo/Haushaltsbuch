@@ -99,3 +99,5 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.116: Tags Sync/manuell geklärt, „Staking?“-Hinweis, „Ohne Wallet“ in Beständen.
 - Offen: Buchungen ohne Wallet per Knopf einem Wallet zuweisen; „Staking?“ mit Ein-Klick-Korrektur.
+
+- ✅ 4.117: Archiv & Neustart (Mehr → Archiv). Offen: Archive ohne GitHub (nur lokal als Datei), Archiv-Namen vergeben, nur einzelne Wallets archivieren.
