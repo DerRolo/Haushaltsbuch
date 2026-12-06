@@ -728,7 +728,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.129',APP_DATE='06.12.2026';
+const APP_VER='4.130',APP_DATE='06.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1134,8 +1134,9 @@ function autoLinkRun(quiet){if(ALKR)return 0;ALKR=true;try{const d=autoLink();if
 /* Tiefenprüfung: Transfers innerhalb desselben Wallets deuten auf Staking, Reward, Airdrop oder Bonus */
 const deepIgnL=()=>S.cfg.deepIgn||[];
 function lagerFor(w){const nm=String(w.n||'').toLowerCase();return S.wallets.find(x=>wkind(x)==='lager'&&x.st==='aktiv'&&x.n.toLowerCase().includes(nm))||null}
-const deepList=()=>S.tx.filter(t=>!t.hid&&t.t==='transfer'&&t.w&&t.w===t.w2&&afterCut(t.w,t.d)&&!deepIgnL().includes(t.i)).sort((a,b)=>a.d<b.d?1:-1);
-const deepGuess=t=>{const s=((t.tag||'')+' '+(t.note||'')).toLowerCase();if(/stop|unstak|redeem|zurück|beend|unlock|ablauf|auszahl/.test(s))return'in';if(/stak|lock|earn|saving|flex|sperr|pool|farm/.test(s))return'out';return''};
+const deepList=()=>S.tx.filter(t=>!t.hid&&t.t==='transfer'&&t.w&&t.w===t.w2&&wkindOf(t.w)!=='boerse'&&afterCut(t.w,t.d)&&!deepIgnL().includes(t.i)).sort((a,b)=>a.d<b.d?1:-1);
+const wkindOf=id=>{const w=S.wallets.find(x=>x.id===id);return w?wkind(w):''};
+const deepGuess=t=>{const s=((t.tag||'')+' '+(t.note||'')).toLowerCase();if(/stop|unstak|redeem|zurück|beend|unlock|ablauf/.test(s))return'in';if(/stak|lock|earn|saving|flex|sperr|pool|farm/.test(s))return'out';return''};
 function deepCard(t){const c=t.a||t.b,w=S.wallets.find(x=>x.id===t.w)||{n:'?',id:''},g=deepGuess(t),lg=lagerFor(w),ln=lg?lg.n:w.n+' Staking',amt=+(t.as||t.bs||0),
   hist=S.tx.filter(x=>x.i!==t.i&&x.w===t.w&&(x.a===c||x.b===c)).sort((a,b)=>a.d<b.d?-1:1),bf=hist.filter(x=>x.d<=t.d).slice(-3),af=hist.filter(x=>x.d>t.d).slice(0,2),
   L=x=>`<div class="small muted">${dmy(String(x.d).slice(0,10))} · ${esc(TYPES[x.t]||x.t)}${x.t==='transfer'?' '+esc(wname(x.w))+' → '+esc(wname(x.w2)):''} · ${qty(+((x.t==='bestand'||x.t==='reward')?x.bs:x.as)||0)} ${esc(c)}${x.tag?' · '+esc(x.tag):''}</div>`,
@@ -1521,8 +1522,9 @@ const vcFresh=()=>{DPC=null;RTC=null;LGM=null;PRFC=null;PMV++;PMC=null};
 function vcPlugNet(){const G={};S.tx.filter(t=>t.tag==='Ausgleich'&&t.w).forEach(t=>{const c=t.t==='bestand'?t.b:t.t==='verlust'?t.a:t.t==='ein'||t.t==='aus'?'€':null,q=t.t==='bestand'?+t.bs:t.t==='verlust'?+t.as:+t.as;if(!c||!(q>0))return;const sg=(t.t==='bestand'||t.t==='ein')?1:-1;(G[t.w+'|'+c]=G[t.w+'|'+c]||[]).push({t,q,sg})});let n=0;Object.values(G).forEach(a=>{const P=a.filter(x=>x.sg>0),M=a.filter(x=>x.sg<0);P.forEach(p=>{const i=M.findIndex(m=>Math.abs(m.q-p.q)<=Math.max(1e-12,p.q*1e-9)&&Math.abs(Date.parse(m.t.d)-Date.parse(p.t.d))<=30*864e5);if(i>=0){const m=M.splice(i,1)[0];S.tx=S.tx.filter(y=>y!==p.t&&y!==m.t);n++}})});return n}
 /* API-Buchungen im falschen Wallet (z. B. KuCoin-Einzahlung in Gate.IO): ins passende Wallet verschieben */
 function vcMoved(){let n=0;const act=S.wallets.filter(x=>x.st==='aktiv'&&wkind(x)!=='lager');
-  S.tx.forEach(t=>{const m=/^(kc|gt|cd)[dwfpc]?:/.exec(t.src||'');if(!m)return;const id=m[1],re=EXI[id]&&EXI[id].re;if(!re)return;const good=act.filter(x=>re.test(x.n));if(good.length!==1)return;
-    ['w','w2'].forEach(k=>{const v=t[k];if(!v||v==='$W'||v==='$L')return;const wo=S.wallets.find(x=>x.id===v);if(wo&&!re.test(wo.n)&&wkind(wo)!=='lager'){S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),v,good[0].id])];t[k]=good[0].id;n++}})});return n}
+  S.tx.forEach(t=>{const m=/^(kc|gt|cd)([dwfpc])?:/.exec(t.src||'');if(!m)return;const id=m[1],re=EXI[id]&&EXI[id].re;if(!re)return;const good=act.filter(x=>re.test(x.n));if(good.length!==1)return;
+    /* 4.130: nur die Seite der Börse selbst prüfen. Einzahlung (d): Ziel w2. Alles andere: w. Die Gegenseite eines Transfers ist absichtlich ein anderes Wallet */
+    (m[2]==='d'?['w2']:['w']).forEach(k=>{const v=t[k];if(!v||v==='$W'||v==='$L')return;const wo=S.wallets.find(x=>x.id===v);if(wo&&!re.test(wo.n)&&wkind(wo)!=='lager'){S.cfg.reeval=[...new Set([...(S.cfg.reeval||[]),v,good[0].id])];t[k]=good[0].id;n++}})});return n}
 /* Einzahlung ohne Herkunft, die schon als Transfer ins selbe Wallet gebucht ist (Betrag minus Gebühr) */
 function vcInDup(){let n=0;const T=S.tx.filter(t=>t.t==='transfer'&&t.w2&&!t.w&&!t.pairIgn&&t.src&&/^(kc|gt|cd|bn)/.test(t.src));
   T.forEach(t=>{if(!S.tx.includes(t))return;const u=S.tx.find(x=>x!==t&&x.t==='transfer'&&x.w&&x.w2===t.w2&&x.a===t.a&&!x.src_api&&Math.abs(Date.parse(x.d+'Z')-Date.parse(t.d+'Z'))<=2*864e5&&(()=>{const net=(+x.bs||0)-(x.fc===x.a?(+x.fs||0):0),g=+x.bs||0,v=+t.as||0;return Math.abs(v-net)<=Math.max(1e-6,net*0.003)||Math.abs(v-g)<=Math.max(1e-6,g*0.003)})());

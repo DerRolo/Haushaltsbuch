@@ -456,3 +456,6 @@ Handy: Export/Sichern wieder möglich.
 
 ### 4.129
 Chain-Sync: ältere Historie getrennt, neue eindeutige Fälle automatisch.
+
+### 4.130
+Bereinigen und Tiefenprüfung: Börsen-Transfers nicht mehr verfälscht.

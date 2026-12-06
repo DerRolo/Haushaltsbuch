@@ -1,5 +1,13 @@
 [
  {
+  "v": "4.130",
+  "d": "06.12.2026",
+  "fix": [
+   "Bereinigen verschiebt bei Börsen-Transfers nur noch die Seite der Börse selbst. Bisher wurde auch das Gegen-Wallet (z. B. Binance bei einer KuCoin-Auszahlung) ins KuCoin-Wallet gezogen, dadurch entstanden Transfers „KuCoin → KuCoin“",
+   "Tiefenprüfung (Staking-Erkennung): Transfers innerhalb einer Börse werden nicht mehr als Staking vorgeschlagen, und das Wort „Auszahlung“ allein gilt nicht mehr als Hinweis auf Staking"
+  ]
+ },
+ {
   "v": "4.129",
   "d": "06.12.2026",
   "besser": [

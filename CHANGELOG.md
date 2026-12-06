@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.130 (06.12.2026)
+
+**Behoben**
+- Bereinigen verschiebt bei Börsen-Transfers nur noch die Seite der Börse selbst. Bisher wurde auch das Gegen-Wallet (z. B. Binance bei einer KuCoin-Auszahlung) ins KuCoin-Wallet gezogen, dadurch entstanden Transfers „KuCoin → KuCoin“
+- Tiefenprüfung (Staking-Erkennung): Transfers innerhalb einer Börse werden nicht mehr als Staking vorgeschlagen, und das Wort „Auszahlung“ allein gilt nicht mehr als Hinweis auf Staking
+
 ## 4.129 (06.12.2026)
 
 **Verbessert**

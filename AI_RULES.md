@@ -303,3 +303,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - GitHub Contents-API: vor jedem PUT auf bestehende Datei die sha frisch holen (cache:no-store, Fallback Ordnerliste) und bei 422/409 einmal wiederholen.
 - Capacitor im WebView ohne Bundler: Plugins über `Capacitor.registerPlugin` ODER `Capacitor.Plugins[Name]` holen (Fallback), nie nur registerPlugin annehmen. Am Handy testen, nicht nur im Browser.
 - Chain-Sync: Bewegungen vor der letzten eigenen Buchung eines Wallets (`it.old`) werden nie automatisch gebucht, sondern getrennt gezeigt (Schutz vor Doppelbuchung mit Excel/CSV-Daten).
+- Staking-Erkennung (Tiefenprüfung) nie für Transfers zwischen oder innerhalb von Börsen. Wallet-Zuordnung von API-Transfers nur für die Seite der Börse korrigieren, nie die Gegenseite.
