@@ -429,3 +429,6 @@ Diagnose-Datei (Mehr → Fehlersuche), unverschlüsselt, ohne Schlüssel.
 
 ### 4.120
 Stand-Quelle vereinheitlicht (frischester Stand gewinnt), Phantom-Wallet „Ohne Wallet“ → „Ausgezahlt an unbekannt“.
+
+### 4.121
+API-Import wird bei falschem Börsen-Wallet hart abgebrochen.

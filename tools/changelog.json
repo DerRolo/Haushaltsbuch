@@ -1,5 +1,13 @@
 [
  {
+  "v": "4.121",
+  "d": "06.12.2026",
+  "besser": [
+   "Import-Schutz: Ein API-Import (Binance, KuCoin, Gate.io, Crypto.com) lässt sich nicht mehr in ein Wallet einer anderen Börse buchen. Vorher gab es nur eine Rückfrage („Trotzdem dorthin importieren?“), jetzt wird hart abgebrochen mit Hinweis auf „API einbinden“",
+   "Nach „Alle synchronisieren“ wird das gemerkte Ziel-Wallet zurückgesetzt, damit ein späterer Import nicht versehentlich im zuletzt abgefragten Wallet landet"
+  ]
+ },
+ {
   "v": "4.120",
   "d": "06.12.2026",
   "besser": [

@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.121 (06.12.2026)
+
+**Besser**
+- Import-Schutz: Ein API-Import (Binance, KuCoin, Gate.io, Crypto.com) lässt sich nicht mehr in ein Wallet einer anderen Börse buchen. Vorher gab es nur eine Rückfrage („Trotzdem dorthin importieren?“), jetzt wird hart abgebrochen mit Hinweis auf „API einbinden“
+- Nach „Alle synchronisieren“ wird das gemerkte Ziel-Wallet zurückgesetzt, damit ein späterer Import nicht versehentlich im zuletzt abgefragten Wallet landet
+
 ## 4.120 (06.12.2026)
 
 **Besser**
