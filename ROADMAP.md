@@ -77,3 +77,6 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 
 ## Offen nach 4.64
 Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/Airdrop) bei API-Import prüfen, Coin-Identität (Contract/CoinGecko-ID) statt Kürzel, Bestandsfunktionen zu einem Dialog zusammenlegen, Sync-Knopf pro Wallet mit Namen.
+
+- ✅ 4.108 HOTFIX: Prüfen in drei Schritten (Zusammen, Lücken, Stand), Bereinigen, keine automatischen Buchungen außer gleichem Hash.
+- Offen: Rohdaten (API/CSV/Chain) und eigene Korrekturen in getrennte Listen trennen (Schritt C), Quelle pro Buchung unveränderlich.

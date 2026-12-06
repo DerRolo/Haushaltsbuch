@@ -269,3 +269,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Bestand ändern läuft über einen Dialog (adjHtml). Keine neuen parallelen Abgleichwege einbauen.
 
 - Börsen-Abruf: nie globalen Zustand teilen. Laufzustand in BNSTX[ex], Vorschau in IMX[ex]; in bnRun nur lokale ST/im benutzen (nach einem await kann EXC/IMW ein anderes sein).
+
+- Prüfen (ab 4.108): Nur drei Schritte: 1 Zusammen, 2 Lücken, 3 Stand. Prüfung und Vorschläge schreiben NIE selbst. Gebucht wird nur auf Klick (mit Rückgängig). Automatisch läuft nur: Sync, autoLink bei gleichem Hash (nur wenn PR-Vorschläge warten, ALKR-Sperre) und runRec. Kein automatisches Paaren (pairCross nur 'dry' als Vorschlag), kein automatisches Verwerfen/Neubewerten von Ausgleichen, keine Schleife über mehrere Runden. Lücken tragen ak:'luecke', Ausgleich auf den Börsenstand nicht.

@@ -2,6 +2,24 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.108 (06.12.2026)
+
+**Neu**
+- HOTFIX Prüfen-Reiter komplett neu: drei Schritte statt fünf Stufen. 1 Zusammen, 2 Lücken, 3 Stand
+- Schritt 1 Zusammen: Doppelte, Transfers zwischen Börsen, Wallets und Storages („Gehört zusammen“, nur auf Klick), Staking-Rückkehr und neu „Vermutlich im Storage“ (Abgang ohne Ziel, später kommt die Menge zurück) mit Auswahl: vorhandenes Storage oder neues anlegen
+- Schritt 2 Lücken: Herkunft suchen, Tiefensuche, sonst „Lücke ergänzt“. Lücken tragen jetzt eine eigene Art und stehen in den Korrekturen als eigener Filter, getrennt vom Ausgleich
+- Schritt 3 Stand: Abgleich mit Börse, Wallet oder Chain. Nur hier gibt es „Ausgleich“
+- Bereinigen im Prüfen-Reiter: ein Durchlauf, entfernt nur Sicheres (Doppelte mit gleichem Hash, falsches Börsen-Wallet, doppelte Einzahlungen, überflüssige Ausgleiche), mit Rückgängig
+- Quellen-Übersicht pro Wallet: API, CSV, Chain, manuell
+
+**Verbessert**
+- Kurzbeschreibung „So funktioniert das Prüfen“ statt des alten Schaubilds, das „Alles prüfen“ erklärte
+
+**Behoben**
+- Schleifen: Das automatische Paaren von Wallet-Transfers ist weg, es wird nur noch vorgeschlagen
+- Schleifen: Die Hintergrund-Verknüpfung läuft nur noch, wenn Sync-Vorschläge warten, und nie doppelt gleichzeitig
+- „Alles prüfen“ ist entfernt: Es hat in bis zu zwölf Runden selbst gebucht, Ausgleiche verworfen und neu erfunden. Das automatische Verwerfen und Neubewerten alter Ausgleiche gibt es nicht mehr
+
 ## 4.107 (06.12.2026)
 
 **Neu**
