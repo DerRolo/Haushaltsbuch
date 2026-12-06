@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.126",
+  "d": "06.12.2026",
+  "besser": [
+   "Neustart: Schlägt das Archivieren im Repo fehl, zeigt die App jetzt den echten Grund (z. B. 401/403) und bietet an, das Archiv stattdessen als Datei zu sichern und trotzdem zu leeren"
+  ]
+ },
+ {
   "v": "4.125",
   "d": "06.12.2026",
   "besser": [

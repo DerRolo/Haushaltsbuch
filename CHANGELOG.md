@@ -1,10 +1,15 @@
 # Änderungen
 
-Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
+Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
+
+## 4.126 (06.12.2026)
+
+**Verbessert**
+- Neustart: Schlägt das Archivieren im Repo fehl, zeigt die App jetzt den echten Grund (z. B. 401/403) und bietet an, das Archiv stattdessen als Datei zu sichern und trotzdem zu leeren
 
 ## 4.125 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - Prüfen → Stand: Statt „Echt / App“ steht jetzt „Quelle / gebucht“, die Überschrift heißt „Quelle ≠ deine Buchungen“ mit ⓘ-Erklärung. Hat ein Wallet noch gar keine Buchungen (z. B. nach dem Neustart), steht ein Hinweis, dass „Alle Abweichungen ausgleichen“ den heutigen Stand als Startbestand einträgt
 
 ## 4.124 (06.12.2026)
@@ -12,7 +17,7 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 **Neu**
 - CSV importieren direkt am Wallet (Wallet-Menü → CSV-Import): ein Fenster, mehrere Dateien oder ZIP wählen, sehen wie viele Buchungen neu sind, dann „Buchen“. Das Ziel-Wallet steht schon fest, du bleibst im Reiter Wallets (kein Wechsel zu Buchen → Import mehr)
 
-**Besser**
+**Verbessert**
 - Auffälligkeiten: Die Zahl am Wallet (! 55) und die Zahl im Aufklapp-Bereich (59) kommen jetzt aus derselben Zählung
 - „Auffälligkeiten ansehen“ springt direkt zu diesem Wallet: richtiger Schritt in Prüfen, nur dieses Wallet gefiltert, Hinweisleiste „Nur <Wallet> · Alle anzeigen“
 - Prüfen → Zusammen/Lücken: Der CSV-Import auf der Seite Buchen → Import bucht nicht mehr sofort, damit du dort mehrere Dateien sammeln kannst (der schnelle Weg ist das Wallet-Fenster)
@@ -26,19 +31,19 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 
 ## 4.122 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - Nach einem Neustart lädt der erste API-Abruf je Börse immer alles neu (ab dem Startdatum), auch wenn noch ein alter „zuletzt abgerufen“-Stand gemerkt war
 - Klare Meldung statt „nichts Neues“: Hat die Börse im Zeitraum gar nichts geliefert, steht das mit dem Startdatum da. „Nichts Neues“ erscheint nur noch, wenn wirklich alle abgerufenen Buchungen schon vorhanden sind (mit Anzahl)
 
 ## 4.121 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - Import-Schutz: Ein API-Import (Binance, KuCoin, Gate.io, Crypto.com) lässt sich nicht mehr in ein Wallet einer anderen Börse buchen. Vorher gab es nur eine Rückfrage („Trotzdem dorthin importieren?“), jetzt wird hart abgebrochen mit Hinweis auf „API einbinden“
 - Nach „Alle synchronisieren“ wird das gemerkte Ziel-Wallet zurückgesetzt, damit ein späterer Import nicht versehentlich im zuletzt abgefragten Wallet landet
 
 ## 4.120 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - KREISLAUF BEIM AUSGLEICHEN BEHOBEN (an deiner Diagnose-Datei gefunden): Zwei Funktionen glichen Gate.io mit zwei verschiedenen Ständen ab. „Soll-Bestand“ nutzte den frischen API-Stand, „Abweichungen ausgleichen“ einen veralteten Sync-Stand vom 04.12. und buchte wieder genau das ab. Jetzt gilt für jedes Wallet immer der neueste Stand, ein API-Abruf aktualisiert auch den alten Sync-Stand
 - Ist der Stand der Quelle leer, wird nichts mehr abgebucht (vorher wurde der ganze Bestand als Verlust ausgeglichen)
 - „Ohne Wallet“ geklärt: Binance-Auszahlungen an fremde Adressen landeten in einem Phantom-Wallet ohne Namen und zählten im Bestand und Gesamtwert (bei dir 5.334 USDT). Sie stehen jetzt getrennt unter „Ausgezahlt an unbekannt“ und zählen nicht mehr mit
@@ -55,7 +60,7 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 - Schon zugeordnete Coins (z. B. HOT) werden nicht mehr als „unzugeordnet“ behandelt: Fehlt nur der Kursverlauf, steht dort „Zugeordnet, Kursverlauf noch nicht geladen“ mit Knopf „Verlauf laden“
 - Coin-Zuordnungen: Liste aller Zuordnungen mit CoinGecko-ID (auch für Coins, die du nicht mehr hast), Suchfeld, „Ändern“ und Mülleimer zum Entfernen (mit Rückgängig)
 
-**Besser**
+**Verbessert**
 - Coin-Suche: Bei Überlastung oder fehlender Verbindung versucht die App bis zu 3-mal automatisch und zeigt sonst eine klare Meldung, statt fälschlich „Nichts gefunden“ (das war der Grund für BUSD/LUNA „gibt es nicht“)
 
 ## 4.117 (06.12.2026)
@@ -67,19 +72,19 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 
 ## 4.116 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - Verlauf: Der Tag „Sync“ steht nicht mehr doppelt neben „manuell“. Buchungen aus der Blockchain-Abfrage zeigen nur noch „Sync“ (vorher fälschlich zusätzlich „manuell“)
 - Verlauf: „Staking“ bei einem Transfer, bei dem weder Start noch Ziel ein Storage ist (z. B. OceanEx → Binance), erscheint als orange „Staking?“ mit Erklärung
 - Bestände: Käufe eines nicht mehr vorhandenen Wallets stehen unter „Ohne Wallet“ (statt „?“), mit ⓘ-Erklärung und Kennung
 
 ## 4.114 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - Übersicht: „Kein Kursverlauf für … Coins“ lässt sich wieder aufklappen (der Klick wurde falsch ausgewertet und klappte immer zu)
 
 ## 4.113 (06.12.2026)
 
-**Besser**
+**Verbessert**
 - Übersicht: Die zwei Hinweiszeilen sind jetzt gleich aufgebaut (Pfeil, ⓘ) und erklären den Unterschied: „Kein Kursverlauf“ = heutiger Kurs bekannt, nur die Vergangenheit im Diagramm fehlt. „Ohne aktuellen Kurs“ = Coin fehlt im Gesamtwert, es zählt der Einkaufswert
 - Liste „ohne aktuellen Kurs“: Coin-Icons und Buttons haben wieder Abstand zum Rand
 
@@ -90,7 +95,7 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 - Wallet-Menü: „CSV-Import“ direkt am Wallet
 - Rechnen in Betragsfeldern (Haushalt und Krypto): „14+6,5“, „12*3“, „(20-5)/3“, auch bei Coin-Mengen „0,0006587+0,0007875“. Unter dem Feld steht live „= Ergebnis“. Enter oder Feld verlassen übernimmt, Esc verwirft
 
-**Besser**
+**Verbessert**
 - Bestehende Börsen-Wallets ohne eigenen Platz nutzen weiter den alten Schlüssel (das erste Wallet je Börse). Keine Umstellung nötig
 
 ## 4.111 (06.12.2026)
