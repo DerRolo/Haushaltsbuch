@@ -80,3 +80,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.108 HOTFIX: Prüfen in drei Schritten (Zusammen, Lücken, Stand), Bereinigen, keine automatischen Buchungen außer gleichem Hash.
 - Offen: Rohdaten (API/CSV/Chain) und eigene Korrekturen in getrennte Listen trennen (Schritt C), Quelle pro Buchung unveränderlich.
+
+- ✅ 4.109: Rohdaten-Schicht (rw0, Papierkorb), Rohdaten wiederherstellen, Korrekturen entfernen.
+- Offen: Verlauf-Markierung „umgedeutet“ pro Buchung mit Einzel-Zurücksetzen.

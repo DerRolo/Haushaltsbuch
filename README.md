@@ -396,3 +396,6 @@ Tutorial-Fenster: gemeinsame `www/tutorial.js` (`window.TUT`, Einträge in `ITEM
 
 ## Prüfen (ab 4.108)
 Drei Schritte: **1 Zusammen** (Doppelte, Transfers zwischen Börsen/Wallets/Storages, Storage-Rückkehr), **2 Lücken** (Herkunft, Tiefensuche, Lücke ergänzt), **3 Stand** (Abgleich mit Börse/Wallet/Chain, Ausgleich). **Bereinigen** räumt nur Sicheres auf. Nichts wird ohne Klick gebucht.
+
+## Rohdaten und Korrekturen (ab 4.109)
+Roh (API, CSV, Chain) · Korrekturen (Lücke ergänzt, Ausgleich, Zuordnung) · manuell. Umgedeutete oder gelöschte Rohbuchungen lassen sich unter Prüfen → „Rohdaten und Korrekturen“ wiederherstellen.

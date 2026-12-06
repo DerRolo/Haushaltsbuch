@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.109 (06.12.2026)
+
+**Neu**
+- Rohdaten-Schicht: Buchungen aus API, CSV und Chain werden nicht mehr still verändert. Wird eine umgedeutet (Transfer, Wallet, Menge, Hash …), merkt sich die App den Originalzustand
+- Gelöschte Rohbuchungen landen im Papierkorb (letzte 200) statt endgültig zu verschwinden
+- Prüfen → „Rohdaten und Korrekturen“: pro Wallet oder für alle „Rohdaten wiederherstellen“ (umgedeutete zurücksetzen, gelöschte zurückholen) und „Korrekturen entfernen“ (Ausgleiche, ergänzte Lücken, Zuordnungen), jeweils mit Rückgängig. Manuelle Buchungen bleiben immer unberührt
+- Dreischichten-Modell: Roh (API, CSV, Chain) · Korrekturen (Lücke ergänzt, Ausgleich, Zuordnung) · manuell
+
+**Verbessert**
+- Funktioniert für alle Wege gleichzeitig (Paar, Storage, Bereinigen, Doppelte, Bearbeiten), ohne dass jede Funktion einzeln angepasst werden muss
+
 ## 4.108 (06.12.2026)
 
 **Neu**
