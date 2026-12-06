@@ -2,6 +2,21 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.110 (06.12.2026)
+
+**Neu**
+- Verlauf: Aktionsmenü ⋮ als Icon-Kacheln mit Bearbeiten, Details, Ausblenden und Löschen (roter Mülleimer, mit Rückgängig)
+- Ausblenden: Die Buchung wird diagonal durchgestrichen und zählt nirgends mehr mit (Bestand, Gewinn, Steuer, Prüfen). Filter oben: alle, ohne Ausgeblendete, nur Ausgeblendete
+- Kompakte Kleinstzahlen wie bei Koinly: 0,00000865 wird 0,0₅865 (die Tiefzahl ist die Anzahl der Nullen nach dem Komma)
+- Menü (Raster-Symbol) als Icon-Kacheln in Gruppen Daten, Prüfen, Steuer, Hier, Mehr; Wallet-Menü ebenfalls als Kacheln
+- Tab-Leiste mit Icons
+
+**Verbessert**
+- Verlauf im Koinly-Stil: Tageskopf, Wallet über dem Betrag, Wert und Profit unter dem Betrag, Chips rechts
+- Von → Nach: Die Pfeile stehen jetzt in jeder Zeile an derselben Stelle, auch wenn eine Gebühr dabei ist
+- Mülleimer sind überall rot
+- Einstellungen mit weniger Text (Assistent-Karte entfällt, Schaubild eingeklappt)
+
 ## 4.109 (06.12.2026)
 
 **Neu**

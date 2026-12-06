@@ -83,3 +83,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.109: Rohdaten-Schicht (rw0, Papierkorb), Rohdaten wiederherstellen, Korrekturen entfernen.
 - Offen: Verlauf-Markierung „umgedeutet“ pro Buchung mit Einzel-Zurücksetzen.
+
+- ✅ 4.110: Ausblenden/Löschen im Verlauf, Kompaktzahlen, Icon-Menü, Koinly-Verlauf.
+- Offen: Kompaktzahlen auch in Bestände-Tabelle und Kursen pro Einheit, Bestände im Koinly-Stil (Sparkline, Einkaufskurs).

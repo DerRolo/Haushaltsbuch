@@ -399,3 +399,6 @@ Drei Schritte: **1 Zusammen** (Doppelte, Transfers zwischen Börsen/Wallets/Stor
 
 ## Rohdaten und Korrekturen (ab 4.109)
 Roh (API, CSV, Chain) · Korrekturen (Lücke ergänzt, Ausgleich, Zuordnung) · manuell. Umgedeutete oder gelöschte Rohbuchungen lassen sich unter Prüfen → „Rohdaten und Korrekturen“ wiederherstellen.
+
+## Verlauf (ab 4.110)
+Menü ⋮ je Buchung: Bearbeiten, Details, Ausblenden (zählt nirgends mit, diagonal durchgestrichen), Löschen. Filter für Ausgeblendete oben neben der Ansicht.
