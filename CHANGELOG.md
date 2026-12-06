@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.129 (06.12.2026)
+
+**Verbessert**
+- Chain-Wallets: Bewegungen, die älter sind als deine letzte Buchung im Wallet (z. B. aus dem Excel), werden nie mehr automatisch gebucht, sondern in einer eigenen eingeklappten Gruppe „Ältere Chain-Historie“ gezeigt, mit einem Knopf „Alle überspringen (schon gebucht)“
+- Neue Chain-Bewegungen werden bei eindeutigen Fällen jetzt bei allen Wallets automatisch gebucht (vorher nur bei Wallets mit Auto-Schalter)
+- Buchungsvorschläge: Abgänge und Überträge stehen oben, reine Gebühren unten; „Eindeutige buchen“ und die Zahl gelten nur für neue Vorschläge
+
 ## 4.128 (06.12.2026)
 
 **Behoben**

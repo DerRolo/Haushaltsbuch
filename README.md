@@ -453,3 +453,6 @@ Archiv/Neustart: 422-sha-Fehler behoben.
 
 ### 4.128
 Handy: Export/Sichern wieder möglich.
+
+### 4.129
+Chain-Sync: ältere Historie getrennt, neue eindeutige Fälle automatisch.
