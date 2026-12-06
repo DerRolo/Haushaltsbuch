@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.120 (06.12.2026)
+
+**Besser**
+- KREISLAUF BEIM AUSGLEICHEN BEHOBEN (an deiner Diagnose-Datei gefunden): Zwei Funktionen glichen Gate.io mit zwei verschiedenen Ständen ab. „Soll-Bestand“ nutzte den frischen API-Stand, „Abweichungen ausgleichen“ einen veralteten Sync-Stand vom 04.12. und buchte wieder genau das ab. Jetzt gilt für jedes Wallet immer der neueste Stand, ein API-Abruf aktualisiert auch den alten Sync-Stand
+- Ist der Stand der Quelle leer, wird nichts mehr abgebucht (vorher wurde der ganze Bestand als Verlust ausgeglichen)
+- „Ohne Wallet“ geklärt: Binance-Auszahlungen an fremde Adressen landeten in einem Phantom-Wallet ohne Namen und zählten im Bestand und Gesamtwert (bei dir 5.334 USDT). Sie stehen jetzt getrennt unter „Ausgezahlt an unbekannt“ und zählen nicht mehr mit
+
 ## 4.119 (06.12.2026)
 
 **Neu**

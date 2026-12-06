@@ -287,3 +287,7 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.118
 - Kurs-Lücken gibt es nur noch an einer Stelle: `kursScan()` (Übersicht-Zeile + Seite `coinz`). Ein zugeordneter Coin (S.cfg.cn[c].id) ohne Verlauf ist „load“, nicht „map“. CoinGecko-Fehler (429) nie als „nichts gefunden“ anzeigen.
+
+## 4.120
+- Stand einer Quelle immer über `effK(wid,CHK[wid])` lesen (frischester von bnStand/CHK). Nie `CHK[w].real` direkt zum Ausgleichen nutzen. Leerer Stand = nichts abbuchen.
+- Transfers mit w2 leer/unbekannt gehören nicht in den Bestand (`holdings().ext`).

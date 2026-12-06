@@ -106,3 +106,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Offen: Kursverlauf automatisch nachladen mit Pausen (CoinGecko-Limit), Coin-Zuordnung auch für Coins ohne Buchung per ID eintragen.
 
 - ✅ 4.119: Diagnose-Datei (Mehr → Fehlersuche). Nächster Schritt: Prüfen-Tab an den echten Daten nachstellen und die Kreisläufe beim Ausgleichen beheben.
+
+- ✅ 4.120: Ein Stand je Wallet (effK), leerer Stand bucht nichts ab, Auszahlungen an Unbekannt getrennt.
+- Offen: Auszahlungs-Transfers mit leerem Ziel (bnw:…) einem Wallet zuordnen oder Ziel anlegen; Gate.io-Euro-Ausgleich (Gate meldet kein EUR) nicht mehr automatisch vorschlagen.

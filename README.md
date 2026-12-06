@@ -426,3 +426,6 @@ Coin-Zuordnungen: Kurs und Kursverlauf zusammen, gruppiert nach Besitz/Vergangen
 
 ### 4.119
 Diagnose-Datei (Mehr → Fehlersuche), unverschlüsselt, ohne Schlüssel.
+
+### 4.120
+Stand-Quelle vereinheitlicht (frischester Stand gewinnt), Phantom-Wallet „Ohne Wallet“ → „Ausgezahlt an unbekannt“.
