@@ -294,3 +294,7 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.123 – Regeländerung
 - API- und CSV-Importe werden AUTOMATISCH gebucht (Wunsch des Nutzers). Keine Bestätigungs-Vorschau mehr, wenn das Ziel-Wallet eindeutig ist. Pflicht: Doppel-Check (sameTx), Rückgängig in der Meldung, Eintrag im Protokoll (plog). Mehrdeutiges wird nur als Hinweis gezeigt, nie automatisch zusammengeführt. Ausgleiche und Stand-Abgleich bleiben Entscheidungen des Nutzers.
+
+## 4.124
+- Navigation: Aktionen eines Wallets öffnen ein Fenster (Sheet) und lassen den Reiter stehen (z. B. CSV-Import `CIS`, API einbinden `APB`). Kein `go()` aus einem Wallet-Menü, außer es ist ausdrücklich ein Sprung zu einer Liste, dann direkt gefiltert (`AUFW`, `STG` setzen).
+- Auffälligkeiten je Wallet zählen über `wAufN(id)`, Sprungziel über `wAufStep(id)`.

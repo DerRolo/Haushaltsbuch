@@ -438,3 +438,6 @@ Erster API-Abruf nach Neustart immer vollständig.
 
 ### 4.123
 API- und CSV-Buchungen automatisch, Rückgängig in der Meldung.
+
+### 4.124
+CSV-Import als Fenster am Wallet, Auffälligkeiten direkt je Wallet.

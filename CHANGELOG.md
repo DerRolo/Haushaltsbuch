@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.124 (06.12.2026)
+
+**Neu**
+- CSV importieren direkt am Wallet (Wallet-Menü → CSV-Import): ein Fenster, mehrere Dateien oder ZIP wählen, sehen wie viele Buchungen neu sind, dann „Buchen“. Das Ziel-Wallet steht schon fest, du bleibst im Reiter Wallets (kein Wechsel zu Buchen → Import mehr)
+
+**Besser**
+- Auffälligkeiten: Die Zahl am Wallet (! 55) und die Zahl im Aufklapp-Bereich (59) kommen jetzt aus derselben Zählung
+- „Auffälligkeiten ansehen“ springt direkt zu diesem Wallet: richtiger Schritt in Prüfen, nur dieses Wallet gefiltert, Hinweisleiste „Nur <Wallet> · Alle anzeigen“
+- Prüfen → Zusammen/Lücken: Der CSV-Import auf der Seite Buchen → Import bucht nicht mehr sofort, damit du dort mehrere Dateien sammeln kannst (der schnelle Weg ist das Wallet-Fenster)
+
 ## 4.123 (06.12.2026)
 
 **Neu**
