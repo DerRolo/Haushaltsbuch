@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.127 (06.12.2026)
+
+**Behoben**
+- Archiv/Neustart: Fehler „HTTP 422 – sha wasn't supplied“ behoben. Die App holt die Datei-Kennung jetzt frisch (ohne Zwischenspeicher, notfalls über die Ordnerliste) und versucht es bei 422/409 einmal neu
+
 ## 4.126 (06.12.2026)
 
 **Verbessert**

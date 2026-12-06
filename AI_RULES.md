@@ -300,3 +300,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Auffälligkeiten je Wallet zählen über `wAufN(id)`, Sprungziel über `wAufStep(id)`.
 
 - Fehler bei GitHub-Aktionen nie verschlucken: immer den echten Grund (HTTP-Status/Meldung) anzeigen und, wenn möglich, einen Ausweg anbieten.
+- GitHub Contents-API: vor jedem PUT auf bestehende Datei die sha frisch holen (cache:no-store, Fallback Ordnerliste) und bei 422/409 einmal wiederholen.

@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.127",
+  "d": "06.12.2026",
+  "fix": [
+   "Archiv/Neustart: Fehler „HTTP 422 – sha wasn't supplied“ behoben. Die App holt die Datei-Kennung jetzt frisch (ohne Zwischenspeicher, notfalls über die Ordnerliste) und versucht es bei 422/409 einmal neu"
+  ]
+ },
+ {
   "v": "4.126",
   "d": "06.12.2026",
   "besser": [

@@ -447,3 +447,6 @@ Stand-Abgleich mit klaren Begriffen (Quelle/gebucht), Hinweis bei Wallets ohne B
 
 ### 4.126
 Neustart: Fehlergrund beim Archivieren sichtbar, Datei-Sicherung als Ausweg.
+
+### 4.127
+Archiv/Neustart: 422-sha-Fehler behoben.

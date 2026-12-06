@@ -146,21 +146,14 @@ function ghMake(cfg,onStatus){
     bk:(()=>{const P='k',REF=cfg.branch?'?ref='+encodeURIComponent(cfg.branch):'',HR=Object.assign({},H,{Accept:'application/vnd.github.raw+json'});
       const url=n=>API+'/contents/backup/'+P+'-'+n+'.json';
       async function rd(n){const r=await fetch(url(n)+REF,{headers:HR});if(r.status===404)return null;if(!r.ok)throw httpErr(r);return JSON.parse(await r.text())}
-      async function wr(n,obj){const g=await fetch(url(n)+REF,{headers:H});let sha;if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw httpErr(g);
-        const res=await fetch(url(n),{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Sicherung '+P+'-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}))});if(!res.ok){let m='';try{m=(await res.json()).message||''}catch(e){}const e=httpErr(res);if(m)e.message+=': '+m.slice(0,160);throw e}}
-      const list=async()=>(await rd('index'))||{slots:[]};
-      return{list,
-        async put(snap,count){const idx=await list();let n;if(idx.slots.length<5)n=idx.slots.length+1;else n=idx.slots.slice().sort((a,b)=>a.t<b.t?-1:1)[0].n;
-          await wr(n,snap);const t=new Date().toISOString();idx.slots=idx.slots.filter(x=>x.n!==n).concat([{n,t,c:count||0}]);await wr('index',idx);return idx},
-        get:n=>rd(n),
-        keyGet:id=>rd(id&&id!=='bn'?'key-'+id:'key'),keyPut:(id,o)=>wr(id&&id!=='bn'?'key-'+id:'key',o),prevGet:()=>rd('preview'),prevPut:o=>wr('preview',o)}})(),
-    /* Archive (v4.117): unbegrenzt viele Stände unter backup/a-<Zeit>.json, Index a-index.json. Nicht in data/, also nie im Sync. */
-    ar:(()=>{const REF=cfg.branch?'?ref='+encodeURIComponent(cfg.branch):'',HR=Object.assign({},H,{Accept:'application/vnd.github.raw+json'});
-      const url=n=>API+'/contents/backup/a-'+n+'.json';
-      async function rd(n){const r=await fetch(url(n)+REF,{headers:HR});if(r.status===404)return null;if(!r.ok)throw httpErr(r);return JSON.parse(await r.text())}
-      async function wr(n,obj){const g=await fetch(url(n)+REF,{headers:H});let sha;if(g.ok)sha=(await g.json()).sha;else if(g.status!==404)throw httpErr(g);
-        const res=await fetch(url(n),{method:'PUT',headers:H,body:JSON.stringify(Object.assign({message:'Archiv a-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}))});if(!res.ok){let m='';try{m=(await res.json()).message||''}catch(e){}const e=httpErr(res);if(m)e.message+=': '+m.slice(0,160);throw e}}
-      async function rm(n){const g=await fetch(url(n)+REF,{headers:H});if(g.status===404)return;if(!g.ok)throw httpErr(g);const sha=(await g.json()).sha;
+      const NC={cache:'no-store'};
+      async function shaOf(n){const q=(REF?REF+'&':'?')+'_='+Date.now();let g=await fetch(url(n)+q,Object.assign({headers:H},NC));if(g.ok){const j=await g.json();if(j&&j.sha)return j.sha}else if(g.status!==404)throw httpErr(g);
+        const d=await fetch(API+'/contents/backup'+q,Object.assign({headers:H},NC));if(d.ok){const L=await d.json();const f=Array.isArray(L)&&L.find(x=>x.name==='a-'+n+'.json');if(f)return f.sha}return undefined}
+      async function wr(n,obj){const body=sha=>JSON.stringify(Object.assign({message:'Archiv a-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}));
+        let sha=await shaOf(n),res=await fetch(url(n),{method:'PUT',headers:H,body:body(sha)});
+        if(res.status===422||res.status===409){sha=await shaOf(n);res=await fetch(url(n),{method:'PUT',headers:H,body:body(sha)})}
+        if(!res.ok){let m='';try{m=(await res.json()).message||''}catch(e){}const e=httpErr(res);if(m)e.message+=': '+m.slice(0,160);throw e}}
+      async function rm(n){const sha=await shaOf(n);if(!sha)return;
         const res=await fetch(url(n),{method:'DELETE',headers:H,body:JSON.stringify(Object.assign({message:'Archiv gelöscht a-'+n,sha},cfg.branch?{branch:cfg.branch}:{}))});if(!res.ok)throw httpErr(res)}
       const list=async()=>(await rd('index'))||{items:[]};
       return{list,get:rd,

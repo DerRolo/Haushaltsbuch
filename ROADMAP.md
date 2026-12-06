@@ -123,3 +123,4 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Offen (Wunsch 06.12.): API-Rohspeicher je Börse. Jeder Abruf wird komplett abgelegt; Prüfen vergleicht ihn mit den Buchungen, bucht Gelöschtes auf Wunsch neu und meldet Vermischtes. Heute holt der Folge-Abruf nur ab letzter Abruf minus 14 Tage.
 
 - ✅ 4.126: Archiv-Fehler zeigt den Grund, Ausweg „als Datei sichern".
+- ✅ 4.127: Archiv-Schreiben robust (sha frisch holen, Retry bei 422/409).
