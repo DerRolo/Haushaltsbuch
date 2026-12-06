@@ -275,3 +275,5 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Rohdaten-Schicht (ab 4.109): Rohbuchung = isRaw(t) (API, CSV, Chain, Sync). Änderungen an ihren Kernfeldern (RAWK) speichert rawTrack() beim save() als t.rw0, Löschungen landen in S.cfg.trash. Neue Funktionen müssen dafür nichts tun, dürfen aber rw0/trash nie selbst löschen. Neue Felder, die Rohdaten beschreiben, in RAWK aufnehmen. Korrekturen (isFix) nie als Rohdaten behandeln.
 
 - Ausgeblendete Buchung: t.hid=1 (und pairIgn=1, hpi merkt altes pairIgn). calc() filtert sie in whTx(); neue Rechenwege müssen whTx nutzen oder t.hid überspringen. Kleine Mengen mit qtyC() anzeigen (nie in Eingabefeldern). Mülleimer-Symbol immer IC.trash (rot). Menüs als Icon-Kacheln (.mt in .mgrid), kein langer Text.
+
+- Auto-Sync: syncAllRun(silent) ist der einzige Sync-Weg (Knopf und Timer). Kein Render, wenn der Nutzer gerade tippt (asyRender). Kompaktzahlen: qtyC/prC nur zur Anzeige, qtyH/prH liefern HTML mit Auflösung (data-act=czx), nie in Eingabefelder oder textContent-Zuweisungen. Vorschau-Abwahl: IM.off[imKey(t)].

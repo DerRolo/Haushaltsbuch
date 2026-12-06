@@ -86,3 +86,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.110: Ausblenden/Löschen im Verlauf, Kompaktzahlen, Icon-Menü, Koinly-Verlauf.
 - Offen: Kompaktzahlen auch in Bestände-Tabelle und Kursen pro Einheit, Bestände im Koinly-Stil (Sparkline, Einkaufskurs).
+
+- ✅ 4.111: Kompaktzahlen in Beständen (mit Auflösung), Staking-Rückkehr im Abweichungs-Dialog, Vorschau mit Suche/Abwählen, mehrere Vorschauen, Auto-Sync bei offener App.
+- Offen: Echter Hintergrund-Sync bei geschlossener App braucht ein natives Capacitor-Plugin (Background Runner) und sichere Schlüsselablage; in der Web-App/PWA nicht möglich.

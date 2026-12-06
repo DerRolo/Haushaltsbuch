@@ -1,5 +1,20 @@
 [
  {
+  "v": "4.111",
+  "d": "06.12.2026",
+  "neu": [
+   "Kompaktzahlen (0,0₅865) auch in der Bestände-Tabelle, bei Menge, Kurs und Ø Einkauf pro Einheit. Mit der Maus drüberfahren zeigt den vollen Wert, Antippen schaltet zwischen kompakt und voll um",
+   "Staking-Rückkehr direkt im Abweichungs-Dialog: Ist beim Sync mehr da als gebucht und ging vorher dieselbe Menge in ein Storage, bietet die App „↩ Aus <Storage> zurück“ an (Transfer zurück, Rest als Ertrag) statt einer Zubuchung. Gilt bei Wallets, Börsen-Stand und in der Glocke",
+   "Vorschau-Liste: Suche (Coin, Art, Notiz), Filter nach Art, Haken links zum Abwählen einzelner Buchungen, „Gezeigte abwählen“ und „Alle wählen“. Abgewählte werden nicht importiert und nicht wieder angeboten",
+   "Mehrere Börsen-Vorschauen: Chips oben (Binance 12, KuCoin 5) zum schnellen Wechseln, jede Vorschau bleibt erhalten",
+   "Auto-Sync (Einstellungen): Aus, 15, 30 Minuten oder 1 Stunde. Läuft, solange die App offen ist, und beim Zurückkehren in die App. Fragt nicht dazwischen, wenn du gerade etwas eingibst"
+  ],
+  "besser": [
+   "„Sync“ und Auto-Sync nutzen jetzt dieselbe Funktion"
+  ],
+  "fix": []
+ },
+ {
   "v": "4.110",
   "d": "06.12.2026",
   "neu": [

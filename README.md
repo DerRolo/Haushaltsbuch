@@ -402,3 +402,6 @@ Roh (API, CSV, Chain) · Korrekturen (Lücke ergänzt, Ausgleich, Zuordnung) · 
 
 ## Verlauf (ab 4.110)
 Menü ⋮ je Buchung: Bearbeiten, Details, Ausblenden (zählt nirgends mit, diagonal durchgestrichen), Löschen. Filter für Ausgeblendete oben neben der Ansicht.
+
+## Auto-Sync (ab 4.111)
+Einstellungen → Auto-Sync. Läuft nur bei offener App. Echter Hintergrund-Sync bei geschlossener App ist in der Web-App nicht möglich.
