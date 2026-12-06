@@ -1,5 +1,13 @@
 [
  {
+  "v": "4.128",
+  "d": "06.12.2026",
+  "fix": [
+   "Handy-App: Sichern, PDF- und CSV-Export gehen wieder (Fehler „registerPlugin is not a function“). Gilt für Krypto-Buch und Haushaltsbuch",
+   "Update-Suche in der App findet das Update-Plugin wieder"
+  ]
+ },
+ {
   "v": "4.127",
   "d": "06.12.2026",
   "fix": [

@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.128 (06.12.2026)
+
+**Behoben**
+- Handy-App: Sichern, PDF- und CSV-Export gehen wieder (Fehler „registerPlugin is not a function“). Gilt für Krypto-Buch und Haushaltsbuch
+- Update-Suche in der App findet das Update-Plugin wieder
+
 ## 4.127 (06.12.2026)
 
 **Behoben**

@@ -450,3 +450,6 @@ Neustart: Fehlergrund beim Archivieren sichtbar, Datei-Sicherung als Ausweg.
 
 ### 4.127
 Archiv/Neustart: 422-sha-Fehler behoben.
+
+### 4.128
+Handy: Export/Sichern wieder möglich.

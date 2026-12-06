@@ -124,3 +124,4 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.126: Archiv-Fehler zeigt den Grund, Ausweg „als Datei sichern".
 - ✅ 4.127: Archiv-Schreiben robust (sha frisch holen, Retry bei 422/409).
+- ✅ 4.128: Export am Handy (Capacitor.Plugins-Fallback).

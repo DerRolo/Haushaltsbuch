@@ -301,3 +301,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 - Fehler bei GitHub-Aktionen nie verschlucken: immer den echten Grund (HTTP-Status/Meldung) anzeigen und, wenn möglich, einen Ausweg anbieten.
 - GitHub Contents-API: vor jedem PUT auf bestehende Datei die sha frisch holen (cache:no-store, Fallback Ordnerliste) und bei 422/409 einmal wiederholen.
+- Capacitor im WebView ohne Bundler: Plugins über `Capacitor.registerPlugin` ODER `Capacitor.Plugins[Name]` holen (Fallback), nie nur registerPlugin annehmen. Am Handy testen, nicht nur im Browser.

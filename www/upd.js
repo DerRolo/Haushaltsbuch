@@ -44,7 +44,7 @@ U.check=async(manual)=>{if(!U.isApk())return U.webCheck();if(U.busy)return;const
     LS('upd-last',String(Date.now()));if(nw)U.banner()}
   catch(e){U.res={err:'Suche fehlgeschlagen: '+(e&&e.message||e)}}
   U.busy=false;U.patch()};
-U.native=()=>{try{const C=window.Capacitor;return(C&&C.Plugins&&C.Plugins.Updater)||(C&&C.registerPlugin&&U.isApk()?C.registerPlugin('Updater'):null)}catch(e){return null}};
+U.native=()=>{try{const C=window.Capacitor;return(C&&C.Plugins&&C.Plugins.Updater)||(C&&U.isApk()?(C.registerPlugin?C.registerPlugin('Updater'):(C.Plugins&&C.Plugins.Updater)||null):null)}catch(e){return null}};
 U.say=t=>{U.stat=t;const e=document.getElementById('upd-prog'),b=document.getElementById('upd-bt');if(e)e.textContent=t;if(b)b.textContent=t};
 U.install=async()=>{const r=U.res;if(!r||!r.url)return;const P=U.native();if(!P||!P.install){U.get();return}
   try{const c=await P.canInstall();if(c&&c.ok===false){U.say('Bitte erlaube dieser App einmalig „Apps installieren“ und komm dann zurück.');await P.openSettings();return}}catch(e){U.get();return}

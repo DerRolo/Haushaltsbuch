@@ -172,7 +172,7 @@ async function saveFile(name,data,toast){
     let bytes=typeof data==='string'?new TextEncoder().encode(data):data instanceof ArrayBuffer?new Uint8Array(data):data;
     if(isNative()){
       let bin='';for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode.apply(null,bytes.subarray(i,i+0x8000));
-      const FS=window.Capacitor.registerPlugin('Filesystem'),SH=window.Capacitor.registerPlugin('Share');
+      const CP=window.Capacitor,gp=n=>(CP.registerPlugin?CP.registerPlugin(n):(CP.Plugins&&CP.Plugins[n])),FS=gp('Filesystem'),SH=gp('Share');if(!FS||!SH)throw new Error('Datei-Plugin der App nicht gefunden');
       const r=await FS.writeFile({path:name,data:btoa(bin),directory:'CACHE'});
       await SH.share({title:name,url:r.uri,dialogTitle:'Speichern, öffnen oder drucken'});
     }else{
