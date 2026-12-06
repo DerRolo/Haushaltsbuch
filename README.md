@@ -411,3 +411,9 @@ API-Einbindung je Wallet (Wallet-Menü → API einbinden), CSV-Import im Wallet-
 
 ### 4.113
 Übersicht: „Kein Kursverlauf“ und „ohne aktuellen Kurs“ einheitlich mit ⓘ-Erklärung.
+
+### 4.114
+Fix: „Kein Kursverlauf“ in der Übersicht aufklappbar.
+
+### 4.116
+Verlauf-Tags (Sync/manuell) bereinigt, „Staking?“-Hinweis, „Ohne Wallet“ in Beständen.

@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.116 (06.12.2026)
+
+**Besser**
+- Verlauf: Der Tag „Sync“ steht nicht mehr doppelt neben „manuell“. Buchungen aus der Blockchain-Abfrage zeigen nur noch „Sync“ (vorher fälschlich zusätzlich „manuell“)
+- Verlauf: „Staking“ bei einem Transfer, bei dem weder Start noch Ziel ein Storage ist (z. B. OceanEx → Binance), erscheint als orange „Staking?“ mit Erklärung
+- Bestände: Käufe eines nicht mehr vorhandenen Wallets stehen unter „Ohne Wallet“ (statt „?“), mit ⓘ-Erklärung und Kennung
+
+## 4.114 (06.12.2026)
+
+**Besser**
+- Übersicht: „Kein Kursverlauf für … Coins“ lässt sich wieder aufklappen (der Klick wurde falsch ausgewertet und klappte immer zu)
+
 ## 4.113 (06.12.2026)
 
 **Besser**

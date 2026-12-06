@@ -94,3 +94,8 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Offen: Alte gemeinsame Schlüssel-Plätze optional je Wallet umziehen; Rechnen auch in Zahlenfeldern ohne Dezimal-Tastatur.
 
 - ✅ 4.113: Übersicht: Kurs-Hinweiszeilen vereinheitlicht und erklärt, Listenabstand.
+
+- ✅ 4.114: Fix Aufklappen „Kein Kursverlauf“.
+
+- ✅ 4.116: Tags Sync/manuell geklärt, „Staking?“-Hinweis, „Ohne Wallet“ in Beständen.
+- Offen: Buchungen ohne Wallet per Knopf einem Wallet zuweisen; „Staking?“ mit Ein-Klick-Korrektur.

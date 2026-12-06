@@ -1,5 +1,21 @@
 [
  {
+  "v": "4.116",
+  "d": "06.12.2026",
+  "besser": [
+   "Verlauf: Der Tag „Sync“ steht nicht mehr doppelt neben „manuell“. Buchungen aus der Blockchain-Abfrage zeigen nur noch „Sync“ (vorher fälschlich zusätzlich „manuell“)",
+   "Verlauf: „Staking“ bei einem Transfer, bei dem weder Start noch Ziel ein Storage ist (z. B. OceanEx → Binance), erscheint als orange „Staking?“ mit Erklärung",
+   "Bestände: Käufe eines nicht mehr vorhandenen Wallets stehen unter „Ohne Wallet“ (statt „?“), mit ⓘ-Erklärung und Kennung"
+  ]
+ },
+ {
+  "v": "4.114",
+  "d": "06.12.2026",
+  "besser": [
+   "Übersicht: „Kein Kursverlauf für … Coins“ lässt sich wieder aufklappen (der Klick wurde falsch ausgewertet und klappte immer zu)"
+  ]
+ },
+ {
   "v": "4.113",
   "d": "06.12.2026",
   "besser": [
