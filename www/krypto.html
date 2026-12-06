@@ -1140,7 +1140,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.122',APP_DATE='06.12.2026';
+const APP_VER='4.123',APP_DATE='06.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1247,7 +1247,7 @@ function bnForm(){const c=BNK(),X=EXI[EXC],has=!!(c.k&&c.s&&(!X.pass||c.pp)),P=c
   <div class="field"><label for="bn-px" style="display:flex;align-items:center;justify-content:space-between;gap:8px">Proxy (Web/iOS) ${inf('px','<p>Im Browser blockieren die Börsen den direkten Abruf. Mit einem eigenen kostenlosen Cloudflare-Worker (Code: tools/binance-proxy.js, gilt für Binance, KuCoin und Gate.io) klappt es auch im Web und auf iOS. Dein <b>Secret verlässt das Gerät nie</b>, signiert wird hier. Der Proxy sieht nur den öffentlichen Schlüssel-Teil und die Signatur. Die Adresse kommt in die verschlüsselte Sicherung mit.</p>')}</label><input id="bn-px" autocapitalize="off" spellcheck="false" placeholder="https://mein-proxy.workers.dev" value="${esc(c.px||'')}"></div>
   ${EXC==='bn'?'':'<div hidden>'}<div class="field"><label for="bn-x">Weitere Coins (optional)</label><input id="bn-x" autocapitalize="characters" placeholder="z. B. DOGE, SHIB" value="${esc(c.x||'')}"></div>
   ${ck('bn-p-money',P.money!==false,'Ein- und Auszahlungen')}${ck('bn-p-trades',P.trades!==false,'Trades')}${ck('bn-p-convert',P.convert!==false,'Convert & Kleinstbeträge')}${ck('bn-p-earn',P.earn!==false,'Earn & Rewards')}
-  ${ck('bn-deep',!!c.deep,'Gründlich (dauert länger)')}${EXC==='bn'?'':'</div>'}${ck('bn-auto',S.cfg.autoImp!==false,'Neue Buchungen beim Abruf automatisch eintragen (nach dem ersten Import)')}
+  ${ck('bn-deep',!!c.deep,'Gründlich (dauert länger)')}${EXC==='bn'?'':'</div>'}${ck('bn-auto',S.cfg.autoImp!==false,'API- und CSV-Buchungen automatisch eintragen (Doppelte werden übersprungen)')}
   <div class="btns"><button class="btn pri" data-act="bnRun">Abrufen</button>${has?'<button class="btn ghost" data-act="bnDel">Schlüssel löschen</button>':''}</div>${bnKeyCard()}`}
 /* Schlüssel verschlüsselt sichern: PBKDF2 (250000) + AES-256-GCM, Datei backup/k-key.json im Krypto-Daten-Repo */
 const b64u=u=>btoa(String.fromCharCode(...new Uint8Array(u))),u64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -1315,11 +1315,11 @@ async function bnRun(){const XID=EXC,X=EXI[EXC],MOD=X.mod();if(!MOD)return toast
   catch(e){const m=String(e&&e.message||e);ST.err=e&&e.stopped?'Abgebrochen.':/400302|unavailable in the U\.?S|restricted country/i.test(m)?X.n+' sperrt den Zugriff aus den USA. Der Proxy (Cloudflare) wird als US-Adresse erkannt. Nutze die Android-App (Abruf direkt von deinem Gerät) oder einen Proxy in Europa.':m}
   try{ST.wl&&ST.wl.release()}catch(e){}ST.busy=false;try{BNSx(XID,Object.assign(BNKx(XID),{fail:ST.err&&!/Abgebrochen/.test(ST.err)?ST.err.slice(0,200):''}))}catch(e){}if(ST.err)IMX[XID]=null;else try{BNSx(XID,Object.assign(BNKx(XID),{last:Date.now()}));{const nnL=im.tx.filter(x=>!S.tx.some(y=>sameTx(y,x)));let rest=nnL;
       /* Automatisch eintragen: nur bei Folge-Abrufen (nicht beim ersten Import), nur Buchungen mit bekanntem Kurs */
-      if(nnL.length&&S.cfg.autoImp!==false&&!im.all){const aw=(IMW&&S.wallets.find(x=>x.id===IMW&&EXN(x)===XID))?IMW:(S.wallets.find(x=>x.st==='aktiv'&&EXN(x)===XID)||{}).id;
-        if(aw){const good=nnL.filter(t=>t.est!==2),snap=JSON.stringify(S.tx);rest=nnL.filter(t=>t.est===2);
-          if(good.length){const n=applyImport(good,aw,false);try{autoLinkRun(true)}catch(e){}
+      if(nnL.length&&S.cfg.autoImp!==false){const aw=(IMW&&S.wallets.find(x=>x.id===IMW&&EXN(x)===XID))?IMW:(S.wallets.find(x=>x.st==='aktiv'&&EXN(x)===XID)||{}).id;
+        if(aw){const good=nnL,snap=JSON.stringify(S.tx);rest=[];const nEst=nnL.filter(t=>t.est===2).length;
+          if(good.length){const n=applyImport(good,aw,!!im.all);try{autoLinkRun(true)}catch(e){}
             try{const hold=holdOf(aw),k={real:im.real,meta:{},cov:[...new Set([...Object.keys(im.real||{}),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};k.nd=difOf(S.wallets.find(x=>x.id===aw),k,hold).dif.length;CHK[aw]=k}catch(e){}
-            if(n){plog(X.n+': '+n+' neue Buchungen automatisch eingetragen');save();syncSave();toast(X.n+': '+n+' neue Buchungen automatisch eingetragen',()=>{S.tx=JSON.parse(snap);plogUndo();save();syncSave();render()})}}}}
+            if(n){plog(X.n+': '+n+' Buchungen automatisch eingetragen'+(nEst?' ('+nEst+' ohne Wert)':''));save();syncSave();toast(X.n+': '+n+' Buchungen automatisch eingetragen'+(nEst?', bei '+nEst+' fehlt der Wert':''),()=>{S.tx=JSON.parse(snap);plogUndo();save();syncSave();render()})}}}}
       if(rest.length===0)exCurCommit(XID,im);if(rest.length>0){IMX[XID]=Object.assign({},im,{tx:rest});ntAdd({id:'bn'+XID+Date.now(),k:'bn',ex:XID,bm:'import',text:X.n+': '+rest.length+' neue Buchungen warten auf deine Prüfung',v:'buchen'});ntSave()}else{IMX[XID]=null;if(!nnL.length)toast(im.tx.length?X.n+': nichts Neues, alle '+im.tx.length+' abgerufenen Buchungen sind schon gebucht.':X.n+': die Börse hat im Zeitraum ab '+d+' nichts geliefert (Abruf lief ohne Fehler). Startdatum prüfen oder „Alles neu laden“.')}}}catch(e){}if(EXC===XID)IM=IMX[XID]||null;render()}
 /* ---------- Regelmäßige Buchungen ---------- */
 const IVS={d:'täglich',w:'wöchentlich',w2:'alle 2 Wochen',m:'monatlich',q:'vierteljährlich',y:'jährlich'};
@@ -2351,7 +2351,8 @@ document.addEventListener('change',e=>{if(e.target&&e.target.id==='f-w2'&&e.targ
       else if(!L.length)return toast('Keine CSV-Dateien gefunden (auch nicht in der ZIP)');
       if(!sr.multi&&IMPV!=='atomic')use=use.slice(0,1);
       const txt=use.map((x,i)=>i?x.text.replace(/^\ufeff/,'').replace(/^[^\n]*\n/,''):x.text).join('\n'),r=sr.parse(txt);
-      if(r.err)toast(r.err);else{IM=Object.assign(r,{name:(use.length>1?use.length+' Dateien':use[0].name)+note});render()}})}
+      if(r.err)toast(r.err);else{IM=Object.assign(r,{name:(use.length>1?use.length+' Dateien':use[0].name)+note});render();
+        try{const w0=imSelId(sr,S.wallets);if(S.cfg.autoImp!==false&&w0&&S.wallets.some(x=>x.id===w0)&&IM.tx&&IM.tx.length&&IMPV!=='bnapi'){const bt=document.createElement('button');bt.dataset.act='imGo';bt.style.display='none';document.body.appendChild(bt);setTimeout(()=>{bt.click();bt.remove()},60)}}catch(e){}}})}
   if(e.target.id==='imp'){const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{RAWI=false;S=Object.assign({wallets:[],tx:[],cfg:{meth:'FIFO',price:{}}},JSON.parse(t));if(db&&!ready)return toast('Noch nicht verbunden, bitte kurz warten');save();toast('Wiederhergestellt');render()}catch(x){toast('Datei ungültig')}})}});
 /* Fenster (Sheets): Zurück-Taste schließt nur das oberste Fenster; jedes Fenster hat oben einen Einklapp-Balken */
 const shOpen=()=>[TUTO,KURS,NOTI,QOFF,NETP!==null,BKA!==null,CGP,INFOK,KILL,ADJ,SPAR,BNSH,ASH,WMN,TXMN,CMS,LVH,MENU,WARNW].filter(Boolean).length;

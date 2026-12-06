@@ -1,5 +1,14 @@
 [
  {
+  "v": "4.123",
+  "d": "06.12.2026",
+  "neu": [
+   "API- und CSV-Buchungen werden automatisch eingetragen, ohne Bestätigung und ohne Glocken-Eintrag „warten auf deine Prüfung“. Das gilt auch für den ersten Import und für Buchungen ohne Kurs (dort steht dann „Wert fehlt“). Die Meldung hat „Rückgängig“",
+   "CSV: Ist das Ziel-Wallet eindeutig (Name passt), wird sofort gebucht. Nur wenn kein passendes Wallet da ist, bleibt die Vorschau zur Auswahl",
+   "Doppelte werden weiterhin übersprungen (gleiche Quelle oder gleiche Buchung im selben Zeitfenster). Mehrdeutiges (z. B. gleiche Menge bei zwei Börsen ohne gleichen Hash) erscheint wie bisher als Hinweis in Prüfen, wird aber nicht automatisch verbunden. Eindeutiges (gleicher Hash) verbindet die App selbst"
+  ]
+ },
+ {
   "v": "4.122",
   "d": "06.12.2026",
   "besser": [

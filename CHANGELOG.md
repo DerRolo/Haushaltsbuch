@@ -2,6 +2,13 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.123 (06.12.2026)
+
+**Neu**
+- API- und CSV-Buchungen werden automatisch eingetragen, ohne Bestätigung und ohne Glocken-Eintrag „warten auf deine Prüfung“. Das gilt auch für den ersten Import und für Buchungen ohne Kurs (dort steht dann „Wert fehlt“). Die Meldung hat „Rückgängig“
+- CSV: Ist das Ziel-Wallet eindeutig (Name passt), wird sofort gebucht. Nur wenn kein passendes Wallet da ist, bleibt die Vorschau zur Auswahl
+- Doppelte werden weiterhin übersprungen (gleiche Quelle oder gleiche Buchung im selben Zeitfenster). Mehrdeutiges (z. B. gleiche Menge bei zwei Börsen ohne gleichen Hash) erscheint wie bisher als Hinweis in Prüfen, wird aber nicht automatisch verbunden. Eindeutiges (gleicher Hash) verbindet die App selbst
+
 ## 4.122 (06.12.2026)
 
 **Besser**

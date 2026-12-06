@@ -435,3 +435,6 @@ API-Import wird bei falschem Börsen-Wallet hart abgebrochen.
 
 ### 4.122
 Erster API-Abruf nach Neustart immer vollständig.
+
+### 4.123
+API- und CSV-Buchungen automatisch, Rückgängig in der Meldung.

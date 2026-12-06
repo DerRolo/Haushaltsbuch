@@ -113,3 +113,5 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - ✅ 4.121: Harter Import-Schutz gegen falsches Börsen-Wallet. Offen: Werkzeug „Buchungen im falschen Börsen-Wallet“ mit Vorschau und einzelnem Verschieben (automatisches Verschieben bricht Binance, siehe Test 06.12.).
 
 - ✅ 4.122: Erster Abruf nach Neustart lädt alles, klarere Meldung bei leerem Abruf. Offen: prüfen, ob Neustart (leere Monate) im Daten-Repo sicher ankommt und nicht per Merge zurückkommt.
+
+- ✅ 4.123: API/CSV automatisch buchen. Offen: Einstellung „Immer fragen“ als Gegenschalter in Einstellungen (nur über die API-Karte), Automatik für Chain-Buchungen (Chain liefert derzeit nur den Stand).

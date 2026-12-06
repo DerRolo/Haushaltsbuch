@@ -291,3 +291,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 ## 4.120
 - Stand einer Quelle immer über `effK(wid,CHK[wid])` lesen (frischester von bnStand/CHK). Nie `CHK[w].real` direkt zum Ausgleichen nutzen. Leerer Stand = nichts abbuchen.
 - Transfers mit w2 leer/unbekannt gehören nicht in den Bestand (`holdings().ext`).
+
+## 4.123 – Regeländerung
+- API- und CSV-Importe werden AUTOMATISCH gebucht (Wunsch des Nutzers). Keine Bestätigungs-Vorschau mehr, wenn das Ziel-Wallet eindeutig ist. Pflicht: Doppel-Check (sameTx), Rückgängig in der Meldung, Eintrag im Protokoll (plog). Mehrdeutiges wird nur als Hinweis gezeigt, nie automatisch zusammengeführt. Ausgleiche und Stand-Abgleich bleiben Entscheidungen des Nutzers.
