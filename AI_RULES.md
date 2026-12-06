@@ -284,3 +284,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.117
 - Archive liegen unter `backup/a-*.json` (db.ar in ghk.js), nie in `data/` (kein Sync). Neustart löscht erst, nachdem das Archiv erfolgreich geschrieben ist. Wallets, Adressen und API-Schlüssel bleiben immer.
+
+## 4.118
+- Kurs-Lücken gibt es nur noch an einer Stelle: `kursScan()` (Übersicht-Zeile + Seite `coinz`). Ein zugeordneter Coin (S.cfg.cn[c].id) ohne Verlauf ist „load“, nicht „map“. CoinGecko-Fehler (429) nie als „nichts gefunden“ anzeigen.

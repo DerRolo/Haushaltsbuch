@@ -420,3 +420,6 @@ Verlauf-Tags (Sync/manuell) bereinigt, „Staking?“-Hinweis, „Ohne Wallet“
 
 ### 4.117
 Archiv & Neustart: Stand mit Zeitstempel archivieren und leeren, zurückholen, endgültig löschen. Neue Datei im Repo: `backup/a-<Zeit>.json` + `backup/a-index.json`.
+
+### 4.118
+Coin-Zuordnungen: Kurs und Kursverlauf zusammen, gruppiert nach Besitz/Vergangenheit, alle Zuordnungen mit ID, robuste Suche.

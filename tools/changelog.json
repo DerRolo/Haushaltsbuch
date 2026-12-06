@@ -1,5 +1,17 @@
 [
  {
+  "v": "4.118",
+  "d": "06.12.2026",
+  "neu": [
+   "Eine Kurs-Ansicht statt zwei: In der Übersicht steht nur noch eine Zeile („3 im Besitz · 9 nur Vergangenheit · Kurs fehlt“). Sie öffnet die Seite Coin-Zuordnungen, dort sind die Coins gruppiert in „Aktuell im Besitz“ und „Nur Vergangenheit“, jeweils mit dem Grund",
+   "Schon zugeordnete Coins (z. B. HOT) werden nicht mehr als „unzugeordnet“ behandelt: Fehlt nur der Kursverlauf, steht dort „Zugeordnet, Kursverlauf noch nicht geladen“ mit Knopf „Verlauf laden“",
+   "Coin-Zuordnungen: Liste aller Zuordnungen mit CoinGecko-ID (auch für Coins, die du nicht mehr hast), Suchfeld, „Ändern“ und Mülleimer zum Entfernen (mit Rückgängig)"
+  ],
+  "besser": [
+   "Coin-Suche: Bei Überlastung oder fehlender Verbindung versucht die App bis zu 3-mal automatisch und zeigt sonst eine klare Meldung, statt fälschlich „Nichts gefunden“ (das war der Grund für BUSD/LUNA „gibt es nicht“)"
+  ]
+ },
+ {
   "v": "4.117",
   "d": "06.12.2026",
   "neu": [

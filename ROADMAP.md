@@ -101,3 +101,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Offen: Buchungen ohne Wallet per Knopf einem Wallet zuweisen; „Staking?“ mit Ein-Klick-Korrektur.
 
 - ✅ 4.117: Archiv & Neustart (Mehr → Archiv). Offen: Archive ohne GitHub (nur lokal als Datei), Archiv-Namen vergeben, nur einzelne Wallets archivieren.
+
+- ✅ 4.118: Kurs und Kursverlauf in einer Ansicht (Coin-Zuordnungen), Liste aller Zuordnungen mit ID, Suche mit Wiederholung.
+- Offen: Kursverlauf automatisch nachladen mit Pausen (CoinGecko-Limit), Coin-Zuordnung auch für Coins ohne Buchung per ID eintragen.
