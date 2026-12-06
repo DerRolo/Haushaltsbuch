@@ -277,3 +277,7 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Ausgeblendete Buchung: t.hid=1 (und pairIgn=1, hpi merkt altes pairIgn). calc() filtert sie in whTx(); neue Rechenwege müssen whTx nutzen oder t.hid überspringen. Kleine Mengen mit qtyC() anzeigen (nie in Eingabefeldern). Mülleimer-Symbol immer IC.trash (rot). Menüs als Icon-Kacheln (.mt in .mgrid), kein langer Text.
 
 - Auto-Sync: syncAllRun(silent) ist der einzige Sync-Weg (Knopf und Timer). Kein Render, wenn der Nutzer gerade tippt (asyRender). Kompaktzahlen: qtyC/prC nur zur Anzeige, qtyH/prH liefern HTML mit Auflösung (data-act=czx), nie in Eingabefelder oder textContent-Zuweisungen. Vorschau-Abwahl: IM.off[imKey(t)].
+
+## 4.112
+- Börsen-API ist pro Wallet: `w.xk` = Börsentyp, Registry `EXB` (Typen) und `EXI` (Instanzen, Schlüssel `typ_walletId`, wird per `exRegAll()` aufgebaut). Wallets ohne `xk` nutzen den Alt-Platz (erstes passendes Wallet). Neue Börsen-Logik immer über `EXI[EXC]`, nie über feste Typ-Kürzel.
+- Betragsfelder: `calcin.js` (kein eval) wertet Rechnungen bei Enter/Blur aus; gilt für `<input inputmode="decimal">`, Opt-out `data-nocalc`. Neue Felder bitte mit `inputmode="decimal"` anlegen. Beide Apps laden calcin.js und sw.js listet es.

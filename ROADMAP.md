@@ -89,3 +89,6 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.111: Kompaktzahlen in Beständen (mit Auflösung), Staking-Rückkehr im Abweichungs-Dialog, Vorschau mit Suche/Abwählen, mehrere Vorschauen, Auto-Sync bei offener App.
 - Offen: Echter Hintergrund-Sync bei geschlossener App braucht ein natives Capacitor-Plugin (Background Runner) und sichere Schlüsselablage; in der Web-App/PWA nicht möglich.
+
+- ✅ 4.112: API pro Wallet (zwei Konten je Börse), CSV-Import im Wallet-Menü, Rechnen in Betragsfeldern.
+- Offen: Alte gemeinsame Schlüssel-Plätze optional je Wallet umziehen; Rechnen auch in Zahlenfeldern ohne Dezimal-Tastatur.

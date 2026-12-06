@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.112 (06.12.2026)
+
+**Neu**
+- API pro Wallet: Wallets → Aktionsmenü → „API einbinden“, dann Börse wählen. Schlüssel, Verlauf und Stand gehören nur zu diesem Wallet. Zwei Gate.io-Konten (oder zwei Binance-Konten) laufen nebeneinander, ohne sich zu stören
+- Wallet-Menü: „CSV-Import“ direkt am Wallet
+- Rechnen in Betragsfeldern (Haushalt und Krypto): „14+6,5“, „12*3“, „(20-5)/3“, auch bei Coin-Mengen „0,0006587+0,0007875“. Unter dem Feld steht live „= Ergebnis“. Enter oder Feld verlassen übernimmt, Esc verwirft
+
+**Besser**
+- Bestehende Börsen-Wallets ohne eigenen Platz nutzen weiter den alten Schlüssel (das erste Wallet je Börse). Keine Umstellung nötig
+
 ## 4.111 (06.12.2026)
 
 **Neu**
