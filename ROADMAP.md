@@ -104,3 +104,5 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.118: Kurs und Kursverlauf in einer Ansicht (Coin-Zuordnungen), Liste aller Zuordnungen mit ID, Suche mit Wiederholung.
 - Offen: Kursverlauf automatisch nachladen mit Pausen (CoinGecko-Limit), Coin-Zuordnung auch für Coins ohne Buchung per ID eintragen.
+
+- ✅ 4.119: Diagnose-Datei (Mehr → Fehlersuche). Nächster Schritt: Prüfen-Tab an den echten Daten nachstellen und die Kreisläufe beim Ausgleichen beheben.

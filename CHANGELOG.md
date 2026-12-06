@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.119 (06.12.2026)
+
+**Neu**
+- Mehr → Fehlersuche: „Diagnose-Datei erstellen“ speichert Wallets, Buchungen, Bestände und Prüf-Ergebnisse als lesbare Datei, ohne API-Schlüssel und ohne Passwörter. So lassen sich Fehler an deinen echten Daten finden
+
 ## 4.118 (06.12.2026)
 
 **Neu**

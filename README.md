@@ -423,3 +423,6 @@ Archiv & Neustart: Stand mit Zeitstempel archivieren und leeren, zurückholen, e
 
 ### 4.118
 Coin-Zuordnungen: Kurs und Kursverlauf zusammen, gruppiert nach Besitz/Vergangenheit, alle Zuordnungen mit ID, robuste Suche.
+
+### 4.119
+Diagnose-Datei (Mehr → Fehlersuche), unverschlüsselt, ohne Schlüssel.

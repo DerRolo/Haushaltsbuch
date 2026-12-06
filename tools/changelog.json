@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.119",
+  "d": "06.12.2026",
+  "neu": [
+   "Mehr → Fehlersuche: „Diagnose-Datei erstellen“ speichert Wallets, Buchungen, Bestände und Prüf-Ergebnisse als lesbare Datei, ohne API-Schlüssel und ohne Passwörter. So lassen sich Fehler an deinen echten Daten finden"
+  ]
+ },
+ {
   "v": "4.118",
   "d": "06.12.2026",
   "neu": [
