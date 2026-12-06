@@ -432,3 +432,6 @@ Stand-Quelle vereinheitlicht (frischester Stand gewinnt), Phantom-Wallet „Ohne
 
 ### 4.121
 API-Import wird bei falschem Börsen-Wallet hart abgebrochen.
+
+### 4.122
+Erster API-Abruf nach Neustart immer vollständig.

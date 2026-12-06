@@ -1140,7 +1140,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.121',APP_DATE='06.12.2026';
+const APP_VER='4.122',APP_DATE='06.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1300,7 +1300,7 @@ async function bnRun(){const XID=EXC,X=EXI[EXC],MOD=X.mod();if(!MOD)return toast
     parts={money:on('bn-p-money',P0.money!==false),trades:on('bn-p-trades',P0.trades!==false),convert:on('bn-p-convert',P0.convert!==false),earn:on('bn-p-earn',P0.earn!==false)},deep=on('bn-deep',!!c.deep),nopx=false;
   const px=(gv('bn-px')!==null?gv('bn-px'):(c.px||'')).trim();BNS({k,s,pp,d,x:x.join(', '),parts,deep,nopx,last:c.last,ok:c.ok,px});const ST=BNSTX[XID]={busy:true,prog:'Verbinde mit '+X.n+' …',err:'',stop:false,ex:XID};IMX[XID]=null;if(EXC===XID)IM=null;render();try{if(navigator.wakeLock)navigator.wakeLock.request('screen').then(l=>{ST.wl=l}).catch(()=>{})}catch(e){}
   const T0=Date.now();let im=null;try{const cl=MOD.create({key:k,secret:s,pass:pp,proxy:px,subtle:window.crypto&&crypto.subtle,onProg:p=>{ST.prog=p;bnTick()},stop:()=>ST.stop});
-    const all=on('bn-all',false),f0=Date.parse(d+'T00:00:00Z'),from=(!all&&c.ok)?Math.max(f0,c.ok-14*864e5):f0;
+    const all=on('bn-all',false),f0=Date.parse(d+'T00:00:00Z'),noTx=!S.tx.some(t=>t.sq==='api'&&exOfSrc(t.src)===(X.base||XID)),from=(!all&&c.ok&&!noTx)?Math.max(f0,c.ok-14*864e5):f0;
     const ec=(S.cfg.exCur||{})[XID]||{},R=await cl.run({from,from0:f0,parts,extra:x,deep,full:all,cur:all?{}:(ec.cur||{}),known:all?[]:(ec.known||[])}),D=BNAPI.toDrafts(R,binAgg,{p:X.p,n:X.n}),tx=D.tx;
     if(!nopx)await bnPrice(tx,ST);
     const fees={};let feeEst=0,feeMiss=0;tx.forEach(t=>{if(t.fc&&t.fs>0){fees[t.fc]=(fees[t.fc]||0)+t.fs;if(t.fest===1)feeEst++;else if(t.fest===2)feeMiss++}});
@@ -1310,7 +1310,7 @@ async function bnRun(){const XID=EXC,X=EXI[EXC],MOD=X.mod();if(!MOD)return toast
     if(ST.stop)wn.push('Abgebrochen: Die Liste ist unvollständig.');
     im={tx,st:{orders:tx.length,fills:R.fills.length,exact:tx.length-est-miss,est,miss,fees,feeEst,feeMiss,lbl:tx.length+' Buchungen · '+R.fills.length+' Trades'},name:X.n+' API',ex:XID,real:R.bal,warn:wn,t0:T0,cur:R.cur,knownAll:[...R.coins],curFull:all,
       sum:'Einzahlungen '+cnt(t=>(X.p+'d:')===(t.src||'').slice(0,3))+' · Auszahlungen '+cnt(t=>(X.p+'w:')===(t.src||'').slice(0,3))+' · Euro/Karte '+cnt(t=>new RegExp('^'+X.p+'[fp]:').test(t.src))+' · Trades '+cnt(t=>(X.p+':')===(t.src||'').slice(0,3))+' · Convert/Dust '+cnt(t=>new RegExp('^'+X.p+'[cx]:').test(t.src))+' · Rewards '+cnt(t=>t.t==='reward')+' · Earn-Ein/Auszahlungen '+cnt(t=>(X.p+'e:')===(t.src||'').slice(0,3))+' · '+R.syms+' Handelspaare geprüft · Abruf ab '+new Date(from).toISOString().slice(0,10)+' bis jetzt · neueste Buchung '+(tx.length?tx[tx.length-1].d.slice(0,10):'keine')};bnStandSave(R.bal,XID);
-    if(im&&!c.ok)im.all=true;
+    if(im&&(!c.ok||noTx))im.all=true;
     if(!tx.length&&(all||!c.ok))ST.err='Nichts gefunden. Prüfe das Startdatum und ob der Schlüssel Leserechte hat.'}
   catch(e){const m=String(e&&e.message||e);ST.err=e&&e.stopped?'Abgebrochen.':/400302|unavailable in the U\.?S|restricted country/i.test(m)?X.n+' sperrt den Zugriff aus den USA. Der Proxy (Cloudflare) wird als US-Adresse erkannt. Nutze die Android-App (Abruf direkt von deinem Gerät) oder einen Proxy in Europa.':m}
   try{ST.wl&&ST.wl.release()}catch(e){}ST.busy=false;try{BNSx(XID,Object.assign(BNKx(XID),{fail:ST.err&&!/Abgebrochen/.test(ST.err)?ST.err.slice(0,200):''}))}catch(e){}if(ST.err)IMX[XID]=null;else try{BNSx(XID,Object.assign(BNKx(XID),{last:Date.now()}));{const nnL=im.tx.filter(x=>!S.tx.some(y=>sameTx(y,x)));let rest=nnL;
@@ -1320,7 +1320,7 @@ async function bnRun(){const XID=EXC,X=EXI[EXC],MOD=X.mod();if(!MOD)return toast
           if(good.length){const n=applyImport(good,aw,false);try{autoLinkRun(true)}catch(e){}
             try{const hold=holdOf(aw),k={real:im.real,meta:{},cov:[...new Set([...Object.keys(im.real||{}),...Object.keys(hold)])],errs:[],warn:[],ev:[],t:new Date().toISOString().slice(0,19)};k.nd=difOf(S.wallets.find(x=>x.id===aw),k,hold).dif.length;CHK[aw]=k}catch(e){}
             if(n){plog(X.n+': '+n+' neue Buchungen automatisch eingetragen');save();syncSave();toast(X.n+': '+n+' neue Buchungen automatisch eingetragen',()=>{S.tx=JSON.parse(snap);plogUndo();save();syncSave();render()})}}}}
-      if(rest.length===0)exCurCommit(XID,im);if(rest.length>0){IMX[XID]=Object.assign({},im,{tx:rest});ntAdd({id:'bn'+XID+Date.now(),k:'bn',ex:XID,bm:'import',text:X.n+': '+rest.length+' neue Buchungen warten auf deine Prüfung',v:'buchen'});ntSave()}else{IMX[XID]=null;if(!nnL.length)toast(X.n+': nichts Neues, alles ist schon gebucht. Bestandscheck ist aktuell.')}}}catch(e){}if(EXC===XID)IM=IMX[XID]||null;render()}
+      if(rest.length===0)exCurCommit(XID,im);if(rest.length>0){IMX[XID]=Object.assign({},im,{tx:rest});ntAdd({id:'bn'+XID+Date.now(),k:'bn',ex:XID,bm:'import',text:X.n+': '+rest.length+' neue Buchungen warten auf deine Prüfung',v:'buchen'});ntSave()}else{IMX[XID]=null;if(!nnL.length)toast(im.tx.length?X.n+': nichts Neues, alle '+im.tx.length+' abgerufenen Buchungen sind schon gebucht.':X.n+': die Börse hat im Zeitraum ab '+d+' nichts geliefert (Abruf lief ohne Fehler). Startdatum prüfen oder „Alles neu laden“.')}}}catch(e){}if(EXC===XID)IM=IMX[XID]||null;render()}
 /* ---------- Regelmäßige Buchungen ---------- */
 const IVS={d:'täglich',w:'wöchentlich',w2:'alle 2 Wochen',m:'monatlich',q:'vierteljährlich',y:'jährlich'};
 function addIv(iso,iv,d0){const D=new Date(iso+'Z');

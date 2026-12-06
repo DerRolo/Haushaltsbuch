@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.122 (06.12.2026)
+
+**Besser**
+- Nach einem Neustart lädt der erste API-Abruf je Börse immer alles neu (ab dem Startdatum), auch wenn noch ein alter „zuletzt abgerufen“-Stand gemerkt war
+- Klare Meldung statt „nichts Neues“: Hat die Börse im Zeitraum gar nichts geliefert, steht das mit dem Startdatum da. „Nichts Neues“ erscheint nur noch, wenn wirklich alle abgerufenen Buchungen schon vorhanden sind (mit Anzahl)
+
 ## 4.121 (06.12.2026)
 
 **Besser**

@@ -1,5 +1,13 @@
 [
  {
+  "v": "4.122",
+  "d": "06.12.2026",
+  "besser": [
+   "Nach einem Neustart lädt der erste API-Abruf je Börse immer alles neu (ab dem Startdatum), auch wenn noch ein alter „zuletzt abgerufen“-Stand gemerkt war",
+   "Klare Meldung statt „nichts Neues“: Hat die Börse im Zeitraum gar nichts geliefert, steht das mit dem Startdatum da. „Nichts Neues“ erscheint nur noch, wenn wirklich alle abgerufenen Buchungen schon vorhanden sind (mit Anzahl)"
+  ]
+ },
+ {
   "v": "4.121",
   "d": "06.12.2026",
   "besser": [

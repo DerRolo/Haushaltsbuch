@@ -111,3 +111,5 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Offen: Auszahlungs-Transfers mit leerem Ziel (bnw:…) einem Wallet zuordnen oder Ziel anlegen; Gate.io-Euro-Ausgleich (Gate meldet kein EUR) nicht mehr automatisch vorschlagen.
 
 - ✅ 4.121: Harter Import-Schutz gegen falsches Börsen-Wallet. Offen: Werkzeug „Buchungen im falschen Börsen-Wallet“ mit Vorschau und einzelnem Verschieben (automatisches Verschieben bricht Binance, siehe Test 06.12.).
+
+- ✅ 4.122: Erster Abruf nach Neustart lädt alles, klarere Meldung bei leerem Abruf. Offen: prüfen, ob Neustart (leere Monate) im Daten-Repo sicher ankommt und nicht per Merge zurückkommt.
