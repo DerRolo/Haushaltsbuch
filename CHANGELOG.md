@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.113 (06.12.2026)
+
+**Besser**
+- Übersicht: Die zwei Hinweiszeilen sind jetzt gleich aufgebaut (Pfeil, ⓘ) und erklären den Unterschied: „Kein Kursverlauf“ = heutiger Kurs bekannt, nur die Vergangenheit im Diagramm fehlt. „Ohne aktuellen Kurs“ = Coin fehlt im Gesamtwert, es zählt der Einkaufswert
+- Liste „ohne aktuellen Kurs“: Coin-Icons und Buttons haben wieder Abstand zum Rand
+
 ## 4.112 (06.12.2026)
 
 **Neu**

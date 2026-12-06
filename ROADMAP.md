@@ -92,3 +92,5 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - ✅ 4.112: API pro Wallet (zwei Konten je Börse), CSV-Import im Wallet-Menü, Rechnen in Betragsfeldern.
 - Offen: Alte gemeinsame Schlüssel-Plätze optional je Wallet umziehen; Rechnen auch in Zahlenfeldern ohne Dezimal-Tastatur.
+
+- ✅ 4.113: Übersicht: Kurs-Hinweiszeilen vereinheitlicht und erklärt, Listenabstand.

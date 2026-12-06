@@ -408,3 +408,6 @@ Einstellungen → Auto-Sync. Läuft nur bei offener App. Echter Hintergrund-Sync
 
 ### 4.112
 API-Einbindung je Wallet (Wallet-Menü → API einbinden), CSV-Import im Wallet-Menü, Rechnen in Betragsfeldern (`calcin.js`).
+
+### 4.113
+Übersicht: „Kein Kursverlauf“ und „ohne aktuellen Kurs“ einheitlich mit ⓘ-Erklärung.

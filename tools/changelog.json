@@ -1,5 +1,13 @@
 [
  {
+  "v": "4.113",
+  "d": "06.12.2026",
+  "besser": [
+   "Übersicht: Die zwei Hinweiszeilen sind jetzt gleich aufgebaut (Pfeil, ⓘ) und erklären den Unterschied: „Kein Kursverlauf“ = heutiger Kurs bekannt, nur die Vergangenheit im Diagramm fehlt. „Ohne aktuellen Kurs“ = Coin fehlt im Gesamtwert, es zählt der Einkaufswert",
+   "Liste „ohne aktuellen Kurs“: Coin-Icons und Buttons haben wieder Abstand zum Rand"
+  ]
+ },
+ {
   "v": "4.112",
   "d": "06.12.2026",
   "neu": [
