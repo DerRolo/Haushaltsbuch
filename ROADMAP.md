@@ -143,3 +143,4 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 
 - 4.138: Storage-Rückkehr für Lücken, „Sieht doppelt aus“ als Hinweis, Liste „Passt so“ mit Wieder zeigen, Stand-„Passt so“ dauerhaft, Dreiwege-Merge für config (beide Apps), eine Toleranz für Stand-Vergleiche.
 - Offen: Lücken in archivierten Wallets werden nicht geprüft (z. B. Atomic Wallet ADA 16,75, das im Atomic Stake liegt). Binance Stake: 54 ADA sind ein Excel-Rest ohne Herkunft, frei verfügbar sind nur 0,18 ADA. Prüfen ist bei vielen offenen Lücken langsam (ca. 0,5 s).
+- 4.139: Automatische Coin-Zuordnung (Warteschlange mit Warten bei CoinGecko-Limit), Verläufe gesammelt laden. Offen: Vorschläge liegen nur auf dem Gerät (`kb-czs`); Zuordnung über Contract-Adresse für Token statt Kürzel.

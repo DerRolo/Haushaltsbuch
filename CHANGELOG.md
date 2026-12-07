@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.139 (07.12.2026)
+
+**Neu**
+- Coin-Zuordnungen: „Automatisch suchen“ fragt CoinGecko für alle Coins ohne Zuordnung langsam nacheinander ab. Bei Überlastung wartet die App eine Minute und macht von selbst weiter, Stopp jederzeit. Ergebnis sind Vorschläge (sicher, wahrscheinlich, unsicher) mit Alternativen; zugeordnet wird erst mit ✓ oder „Alle sicheren und wahrscheinlichen übernehmen“
+- „Alle fehlenden Verläufe laden“ lädt die Kursverläufe zugeordneter Coins in einer Warteschlange, ebenfalls mit Warten statt Abbruch. Nach dem Übernehmen startet das automatisch
+
 ## 4.138 (07.12.2026)
 
 **Neu**

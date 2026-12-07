@@ -309,3 +309,4 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - **Zähler = Ansicht:** Reiter-Zahl Prüfen = Summe der drei Schritte; Stand-Zahlen werden bei jeder Anzeige frisch gerechnet (`standAll`), nie gemerkt.
 - **Bereinigen** entfernt nur, was sicher überflüssig ist (Doppelklick ≤ 10 Min, gleicher Hash) und nie, wenn dadurch eine Lücke aufgeht (`rmSafe`), und nie vor einem Stichtag. Alles Unsichere ist ein Hinweis zum Bestätigen.
 - **Sync von config und anderen Nicht-Monats-Dokumenten:** Dreiwege-Merge (`merge3`, Basis `bd`) in `gh.js` und `ghk.js` gleich; Test `tests/tmerge.js`.
+- **CoinGecko-Abfragen in Mengen** laufen nur über die Warteschlange (`czRun`): Pause zwischen Anfragen, bei 429 warten und weitermachen, Stopp-Knopf, Fortschritt sichtbar. Automatische Suche liefert nur Vorschläge, zugeordnet wird erst nach Bestätigung.
