@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.141",
+  "d": "07.12.2026",
+  "besser": [
+   "Krypto, Wallets: „Löschen“ jetzt direkt im Wallet-Menü (⋮). Ohne Buchungen sofort mit Rückgängig, mit Buchungen nach Rückfrage. Gespeicherte Stände und Einstellungen des Wallets werden mit entfernt"
+  ]
+ },
+ {
   "v": "4.140",
   "d": "07.12.2026",
   "neu": [

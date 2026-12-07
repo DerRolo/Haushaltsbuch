@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.141 (07.12.2026)
+
+**Verbessert**
+- Krypto, Wallets: „Löschen“ jetzt direkt im Wallet-Menü (⋮). Ohne Buchungen sofort mit Rückgängig, mit Buchungen nach Rückfrage. Gespeicherte Stände und Einstellungen des Wallets werden mit entfernt
+
 ## 4.140 (07.12.2026)
 
 **Neu**
