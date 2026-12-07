@@ -2,6 +2,12 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.140 (07.12.2026)
+
+**Neu**
+- Haushaltsbuch, Konten: Anlagekonten (Gruppe wie Anlagen, Investieren, Depot, ETF, Krypto oder Haken beim Konto). Du trägst den aktuellen Wert ein, ohne dass gebucht wird. Die Konten-Ansicht zeigt Wert, eingezahlt und Plus/Minus in € und %, je Konto, je Gruppe und für alle Anlagen zusammen
+- Gesamtvermögen (Kopfzeile, Konten, Vermögensverlauf) rechnet bei Anlagekonten mit dem eingetragenen Wert. Einzahlungen nach der letzten Eingabe werden dazugerechnet
+
 ## 4.139 (07.12.2026)
 
 **Neu**

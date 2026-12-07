@@ -215,6 +215,7 @@ window.tr=tr;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+I18N.add({"Anlagen: Wert {} · eingezahlt {} · ": "Investments: value {} · paid in {} · ", "eingezahlt {}": "paid in {}", " · Wert noch nicht eingetragen": " · value not entered yet", "Aktueller Wert": "Current value", "Aktueller Wert (eingetragen am {})": "Current value (entered on {})", "Aktueller Wert (eingetragen am {}, mit Buchungen danach)": "Current value (entered on {}, plus entries since)", "Eingezahlt {}": "Paid in {}", "Eingezahlt {} · ": "Paid in {} · ", "Aktuellen Wert eintragen": "Enter current value", "Was ist das ganze Depot heute wert (laut App der Bank oder Börse)? Wird ": "What is the whole portfolio worth today (per your bank or broker app)? It is ", "nicht gebucht": "not booked", ". Es zählt nur fürs Vermögen und zeigt dir Plus oder Minus gegenüber dem Eingezahlten.": ". It only counts towards your net worth and shows the gain or loss against what you paid in.", "Wert in €": "Value in €", "Wert speichern": "Save value", "Zuletzt eingetragen": "Recently entered", "Stattdessen eingezahlten Stand korrigieren (wird gebucht)": "Correct the paid-in balance instead (gets booked)", "Anlagekonto: aktuellen Wert eintragen, Plus/Minus zeigen": "Investment account: enter current value, show gain/loss", "Wert gespeichert: {} gegenüber eingezahlt": "Value saved: {} against paid in", "Wert gelöscht": "Value deleted", "Bitte den Wert eintragen": "Please enter the value", "Datum liegt in der Zukunft": "Date is in the future", "Gegenüber eingezahlt ({}): {}": "Against paid in ({}): {}", "Stand heute, Anlagen mit ihrem aktuellen Wert. Antippen eines Kontos: Wert eintragen, Kontostand abgleichen, bearbeiten oder archivieren.": "As of today, investments at their current value. Tap an account: enter value, reconcile balance, edit or archive."});
 I18N.add({
 "Das Daten-Repository ist öffentlich. Bitte auf „Private“ stellen, sonst kann jeder deine Finanzdaten lesen.":"The data repository is public. Please set it to “Private”, otherwise anyone can read your financial data.","Das ist kein gültiger Kopplungscode.":"This is not a valid pairing code.","Der Kopplungscode ist unvollständig.":"The pairing code is incomplete.","Der Token ist ungültig oder abgelaufen.":"The token is invalid or has expired.","Repository nicht gefunden. Name oder Token-Zugriff prüfen.":"Repository not found. Check the name or the token's access.","GitHub antwortet mit Fehler {}.":"GitHub responded with error {}.","Der Token darf in diesem Repository nicht schreiben („Contents: Read and write“ fehlt).":"The token is not allowed to write to this repository (“Contents: Read and write” is missing).","Token ungültig oder ohne Rechte":"Token invalid or without permissions","Lokaler Speicher ist voll":"Local storage is full","synchronisiere …":"syncing …","synchron":"in sync","{} Änderungen warten auf Internet":"{} changes waiting for internet","Änderungen warten auf Internet":"Changes waiting for internet","Änderungen noch nicht hochgeladen":"Changes not uploaded yet","GitHub-Fehler":"GitHub error","Speichern nicht möglich:":"Cannot save:","Speichern, öffnen oder drucken":"Save, open or print","offline":"offline"
 });
@@ -376,7 +377,8 @@ st:{t:'Steuer-Kategorien',h:`<p>Das sind die Rubriken deiner Steuererklärung (z
 konten:{t:'Konten',h:`<p>Ein <b>Konto</b> ist ein Ort, an dem Geld liegt: Girokonto, Bargeld, PayPal, Depot. Der Stand ist die Summe aller Buchungen. Negative Stände sind erlaubt.</p>
 <p>Auf ein Konto tippen: <b>Kontostand abgleichen</b> (du gibst den echten Stand ein, die Differenz wird als „Ausgleich“ gebucht), <b>umbenennen</b> (alle alten Buchungen werden mit angepasst), <b>archivieren</b> oder <b>löschen</b> (nur wenn es keine Buchungen hat).</p>
 <p><b>Archiv</b> heißt: Das Konto wird nicht mehr benutzt (zum Beispiel ein altes Studentenkonto). Es verschwindet aus Auswahl und Gesamtvermögen, die alten Buchungen bleiben erhalten. Archiviere, statt zu löschen, wenn schon Buchungen existieren.</p>
-<p><b>Gruppen</b> (zum Beispiel Alltag, Sparen) fassen Konten in der Übersicht zusammen.</p>`},
+<p><b>Gruppen</b> (zum Beispiel Alltag, Sparen) fassen Konten in der Übersicht zusammen.</p>
+<p><b>Anlagekonten</b> (Gruppe wie Anlagen, Investieren, Depot, ETF, Krypto, oder Haken beim Konto): Hier trägst du ab und zu den <b>aktuellen Wert</b> ein, wie ihn die Bank oder Börse zeigt. Das wird nicht gebucht. Die App zeigt dann Wert, <b>eingezahlt</b> (Summe deiner Buchungen) und dein <b>Plus oder Minus</b>. Ins Gesamtvermögen zählt der Wert. Zahlst du danach noch etwas ein, rechnet die App das zum letzten Wert dazu, bis du einen neuen einträgst.</p>`},
 regelmaessig:{t:'Regelmäßige Zahlungen',h:`<p>Hier legst du Dinge an, die sich wiederholen: Miete, Handyvertrag, Abos, Versicherungen, aber auch feste Einnahmen wie Gehalt.</p>
 <p>Gib Name, Betrag, Konto, Rhythmus (monatlich, vierteljährlich, jährlich …) und das Startdatum an. Die App bucht jede fällige Zahlung <b>beim Öffnen automatisch</b> in deine Buchungen. Mit „manuell bestätigen“ erscheint sie stattdessen als Hinweis auf dem Eintragen-Tab, und du bestätigst oder überspringst sie.</p>
 <p>Oben siehst du, wie viel Fixkosten und feste Einnahmen pro Monat anfallen. Zum Pausieren (zum Beispiel gekündigtes Abo) die Zahlung öffnen und deaktivieren. Vergessene Zahlungen aus der Vergangenheit trägst du mit „Serie nachtragen“ im Eintragen-Tab nach.</p>`},
@@ -474,6 +476,15 @@ function balances(until){
   for(const e of S.asc){if(e.d<=st||e.d>t)continue;const n=lc(e.n),v=lc(e.v);if(m.has(n))bal[n]+=e.b;if(m.has(v))bal[v]-=e.b}
   return bal;
 }
+/* v4.140: Anlagekonten (Depot, ETF, Krypto …). Neben dem gebuchten Stand („eingezahlt“) gibt es den aktuellen Wert.
+   Der Wert wird NICHT gebucht. Er zählt ins Vermögen; Ein- und Auszahlungen nach der letzten Eingabe werden dazugerechnet. */
+const ANL_RE=/anlag|invest|depot|aktie|etf|fond|krypto|crypto|wertpap|portfolio|börse|boerse|broker/i;
+const isAnl=k=>!!k&&(k.anl===true||(k.anl!==false&&ANL_RE.test(k.g||'')));
+const mwLast=(k,until)=>{const l=(k.mw||[]).filter(x=>x.d<=(until||today()));return l.length?l[l.length-1]:null};
+/* Wert heute je Konto (Name klein): normale Konten = Kontostand, Anlagekonten = letzter Wert + Buchungen danach */
+function worths(bal,until){bal=bal||balances(until);const w=Object.assign({},bal);konten().forEach(k=>{if(!isAnl(k))return;const m=mwLast(k,until);if(!m)return;const at=balances(m.d)[lc(k.n)];w[lc(k.n)]=m.v+(bal[lc(k.n)]-at)});return w}
+const anlInfo=(k,bal,wv)=>{const e=bal[lc(k.n)],v=wv[lc(k.n)],m=mwLast(k);return{ein:e,wert:v,gv:v-e,pct:e>0.005?(v-e)/e*100:null,m}};
+const pctTxt=p=>p==null?'':' ('+(p>=0?'+':'−')+nf.format(Math.abs(Math.round(p*10)/10)).replace(/,?0+$/,'')+' %)';
 function totals(list){
   let ein=0,aus=0,rue=0;const cats=new Map();
   for(const e of list){const ty=typOf(e);if(ty==='int'||ty==='none')continue;const c=eff(e);const o=cats.get(c)||{sum:0,n:0,typ:ty};
@@ -481,7 +492,8 @@ function totals(list){
   return{ein,aus:aus-rue,rue,cats};
 }
 function histData(){
-  const st=stEff(),t=today(),ks=konten(),m=kMap(),cum={};
+  const st=stEff(),t=today(),ks=konten(),m=kMap(),cum={},AW={};
+  ks.forEach(k=>{if(isAnl(k)&&(k.mw||[]).length)AW[lc(k.n)]=k.mw.filter(x=>x.d<=t).map(x=>({d:x.d,v:x.v,at:balances(x.d)[lc(k.n)]}))});
   ks.forEach(k=>cum[lc(k.n)]=+k.start||0);
   const groups=[...new Set(ks.map(k=>k.g||'Sonstige'))];
   const out=[];let i=0;const asc=S.asc.filter(e=>e.d>st&&e.d<=t);
@@ -489,8 +501,8 @@ function histData(){
   while(y<ey||(y===ey&&mo<=em)){
     const key=y+'-'+pad(mo);
     while(i<asc.length&&asc[i].d.slice(0,7)<=key){const e=asc[i++],n=lc(e.n),v=lc(e.v);if(m.has(n))cum[n]+=e.b;if(m.has(v))cum[v]-=e.b}
-    const g={};groups.forEach(x=>g[x]=0);let tot=0;
-    ks.forEach(k=>{const b=cum[lc(k.n)];g[k.g||'Sonstige']+=b;tot+=b});
+    const g={};groups.forEach(x=>g[x]=0);let tot=0;const me=key+'-31';
+    ks.forEach(k=>{let b=cum[lc(k.n)];if(AW[lc(k.n)]){const mm=AW[lc(k.n)].filter(x=>x.d<=me);if(mm.length){const x=mm[mm.length-1];b=x.v+(b-x.at)}}g[k.g||'Sonstige']+=b;tot+=b});
     out.push({m:key,tot,g});mo++;if(mo>12){mo=1;y++}
   }
   return{pts:out,groups};
@@ -624,7 +636,7 @@ function refresh(){
 function updateHeader(){
   bellUpdate();
   if(!S.cfg&&!S.asc.length){return}
-  const bal=balances();let tot=0;konten().forEach(k=>{if(k.a!==false)tot+=bal[lc(k.n)]});
+  const bal=worths();let tot=0;konten().forEach(k=>{if(k.a!==false)tot+=bal[lc(k.n)]});
   $('#hsum').innerHTML='<span data-act="go" data-v="konten" role="button" tabindex="0" style="cursor:pointer">Vermögen aktive Konten <b>'+eur(tot)+'</b></span>';
 }
 function updateLists(){
@@ -890,20 +902,23 @@ function entwicklung(){
 }
 
 /* --- Konten --- */
-function kontoRow(k,bal,arch){
+function kontoRow(k,bal,arch,wv){
+  wv=wv||bal;if(isAnl(k)){const a=anlInfo(k,bal,wv);
+    return `<button class="kv" data-act="kEdit" data-n="${esc(k.n)}"><span><b>${esc(k.n)}</b>${k.g?` <span class="muted small">${esc(k.g)}</span>`:''}<br><span class="small muted">eingezahlt ${eur(a.ein)}${a.m?'':' · Wert noch nicht eingetragen'}</span></span><span style="text-align:right"><span class="num" style="font-weight:600">${eur(a.wert)}</span>${a.m?`<br><span class="small num ${a.gv<0?'neg':'pos'}">${sgn(a.gv,true)}${pctTxt(a.pct)}</span>`:''}</span></button>`}
   const b=bal[lc(k.n)];
   return `<button class="kv" data-act="kEdit" data-n="${esc(k.n)}"><span><b>${esc(k.n)}</b>${k.g?` <span class="muted small">${esc(k.g)}</span>`:''}</span><span class="num" style="font-weight:600;${b<0&&!arch?'color:var(--neg)':''}">${eur(b)}</span></button>`;
 }
 V.konten=()=>{
-  const bal=balances(),act=konten().filter(k=>k.a!==false),arch=konten().filter(k=>k.a===false);
-  const groups=[...new Set(act.map(k=>k.g||'Sonstige'))];let tot=0;act.forEach(k=>tot+=bal[lc(k.n)]);
-  const archSum=arch.reduce((s,k)=>s+bal[lc(k.n)],0);
-  let h=`<div class="card"><h3>Gesamt (aktive Konten)</h3><div class="big">${eur(tot)}</div><div class="small muted">Stand heute. Antippen eines Kontos: Kontostand abgleichen, bearbeiten oder archivieren.</div></div>`;
-  for(const g of groups){const l=act.filter(k=>(k.g||'Sonstige')===g);const s=l.reduce((a,k)=>a+bal[lc(k.n)],0);
-    h+=`<div class="card flat"><div style="padding:12px 14px;display:flex;justify-content:space-between"><h3>${esc(g)}</h3><span class="num small muted">${eur(s)}</span></div><div class="list">${l.map(k=>kontoRow(k,bal)).join('')}</div></div>`}
+  const bal=balances(),wv=worths(bal),act=konten().filter(k=>k.a!==false),arch=konten().filter(k=>k.a===false);
+  const groups=[...new Set(act.map(k=>k.g||'Sonstige'))];let tot=0;act.forEach(k=>tot+=wv[lc(k.n)]);
+  const archSum=arch.reduce((s,k)=>s+wv[lc(k.n)],0);
+  const an=act.filter(k=>isAnl(k)&&mwLast(k)),ae=an.reduce((s,k)=>s+bal[lc(k.n)],0),aw=an.reduce((s,k)=>s+wv[lc(k.n)],0);
+  let h=`<div class="card"><h3>Gesamt (aktive Konten)</h3><div class="big">${eur(tot)}</div>${an.length?`<div class="small" style="margin:2px 0 4px">Anlagen: Wert ${eur(aw)} · eingezahlt ${eur(ae)} · <b class="${aw-ae<0?'neg':'pos'}">${sgn(aw-ae,true)}${pctTxt(ae>0.005?(aw-ae)/ae*100:null)}</b></div>`:''}<div class="small muted">Stand heute${an.length?', Anlagen mit ihrem aktuellen Wert':''}. Antippen eines Kontos: ${an.length?'Wert eintragen, ':''}Kontostand abgleichen, bearbeiten oder archivieren.</div></div>`;
+  for(const g of groups){const l=act.filter(k=>(k.g||'Sonstige')===g);const s=l.reduce((a,k)=>a+wv[lc(k.n)],0),la=l.filter(k=>isAnl(k)&&mwLast(k)),gd=la.reduce((a,k)=>a+wv[lc(k.n)]-bal[lc(k.n)],0);
+    h+=`<div class="card flat"><div style="padding:12px 14px;display:flex;justify-content:space-between;gap:8px"><h3>${esc(g)}</h3><span class="num small muted" style="text-align:right">${eur(s)}${la.length?`<br><span class="${gd<0?'neg':'pos'}">${sgn(gd,true)}</span>`:''}</span></div><div class="list">${l.map(k=>kontoRow(k,bal,false,wv)).join('')}</div></div>`}
   h+=`<div class="btns"><button class="btn pri" data-act="kNew">Neues Konto</button></div>`;
-  h+=`<div class="card flat"><button class="kv" data-act="kArch"><span><b>Archiv</b> <span class="muted small">${arch.length} Konten, Buchungen bleiben erhalten</span></span><span>${S.kArch?'−':'+'}</span></button>${S.kArch?`<div class="list">${arch.map(k=>kontoRow(k,bal,true)).join('')||'<div class="empty">Nichts archiviert.</div>'}</div>`:''}</div>`;
-  if(arch.some(k=>Math.abs(bal[lc(k.n)])>0.005)&&S.kArch)h+=`<div class="small muted">Archivierte Konten mit Restsaldo zählen nicht zum Gesamtvermögen (Summe ${eur(archSum)}).</div>`;
+  h+=`<div class="card flat"><button class="kv" data-act="kArch"><span><b>Archiv</b> <span class="muted small">${arch.length} Konten, Buchungen bleiben erhalten</span></span><span>${S.kArch?'−':'+'}</span></button>${S.kArch?`<div class="list">${arch.map(k=>kontoRow(k,bal,true,wv)).join('')||'<div class="empty">Nichts archiviert.</div>'}</div>`:''}</div>`;
+  if(arch.some(k=>Math.abs(wv[lc(k.n)])>0.005)&&S.kArch)h+=`<div class="small muted">Archivierte Konten mit Restsaldo zählen nicht zum Gesamtvermögen (Summe ${eur(archSum)}).</div>`;
   return h;
 };
 function ausgleichEntry(konto,ist,soll,d){
@@ -1092,7 +1107,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.139',APP_DATE='07.12.2026';
+const APP_VER='4.140',APP_DATE='07.12.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1131,13 +1146,20 @@ function modalRule(id,typ){
 function modalKonto(name){
   const k=name?konten().find(x=>x.n===name):null;const bal=k?balances()[lc(k.n)]:0;
   if(k){
-    openModal(`<h2>${esc(k.n)}</h2><div class="small muted">Rechnerischer Kontostand</div><div class="big">${eur(bal)}</div>
+    const anl=isAnl(k),bb=balances(),ai=anl?anlInfo(k,bb,worths(bb)):null,mw=(k.mw||[]).slice(-6).reverse();
+    const top=anl?`<h2>${esc(k.n)}</h2><div class="small muted">Aktueller Wert${ai.m?' (eingetragen am '+pd(ai.m.d)+(ai.wert!==ai.m.v?', mit Buchungen danach':'')+')':''}</div><div class="big">${eur(ai.wert)}</div><div class="small">Eingezahlt ${eur(ai.ein)}${ai.m?` · <b class="${ai.gv<0?'neg':'pos'}">${sgn(ai.gv,true)}${pctTxt(ai.pct)}</b>`:''}</div>
+    <form data-form="anlWert" data-n="${esc(k.n)}" style="display:flex;flex-direction:column;gap:12px" class="card"><h3>Aktuellen Wert eintragen</h3><div class="small muted">Was ist das ganze Depot heute wert (laut App der Bank oder Börse)? Wird <b>nicht gebucht</b>. Es zählt nur fürs Vermögen und zeigt dir Plus oder Minus gegenüber dem Eingezahlten.</div>
+    <div class="row2">${fld('aw-v','Wert in €','','inputmode="decimal" placeholder="'+numIn(ai.wert)+'" required')}${fld('aw-d','Datum',today(),'type="date"')}</div><div id="aw-diff" class="small muted"></div><button class="btn pri" type="submit">Wert speichern</button>
+    ${mw.length?`<div class="grp">Zuletzt eingetragen</div>${mw.map(x=>`<div class="kv"><span class="small">${pd(x.d)}</span><span class="num small">${eur(x.v)}</span><button class="btn sm ghost" type="button" data-act="awDel" data-n="${esc(k.n)}" data-d="${x.d}">✕</button></div>`).join('')}`:''}</form>
+    <details class="small"><summary class="muted">Stattdessen eingezahlten Stand korrigieren (wird gebucht)</summary>`:'';
+    openModal((anl?top:`<h2>${esc(k.n)}</h2><div class="small muted">Rechnerischer Kontostand</div><div class="big">${eur(bal)}</div>`)+`
     <form data-form="abgleich" data-n="${esc(k.n)}" style="display:flex;flex-direction:column;gap:12px" class="card"><h3>Kontostand abgleichen</h3><div class="small muted">Tatsächlichen Stand eintragen. Die Differenz wird als Ausgleichsbuchung gespeichert, du musst sie nicht erklären.</div>
     <div class="row2">${fld('ab-ist','Tatsächlicher Stand in €','','inputmode="decimal" placeholder="'+numIn(bal)+'" required')}${fld('ab-d','Datum',today(),'type="date"')}</div><div id="ab-diff" class="small muted"></div>
-    <button class="btn pri" type="submit">Ausgleich buchen</button></form>
+    <button class="btn pri" type="submit">Ausgleich buchen</button></form>${anl?'</details>':''}
     <form data-form="kontoSave" data-n="${esc(k.n)}" style="display:flex;flex-direction:column;gap:12px"><h3>Konto bearbeiten</h3>
     ${fld('ko-name','Name',k.n,'autocomplete="off"')}<div class="small muted" id="ko-warn">Beim Umbenennen werden alle bisherigen Buchungen und Regeln mit angepasst – nichts geht verloren.</div>
     <div class="row2">${fld('ko-g','Gruppe',k.g||'','list="dl-groups"')}${isFrei()?'':fld('ko-s','Startsaldo am '+pd(CFG().stichtag),numIn(k.start||0),'inputmode="decimal"')}</div>
+    <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="ko-anl" ${isAnl(k)?'checked':''}> Anlagekonto: aktuellen Wert eintragen, Plus/Minus zeigen</label>
     <div class="btns"><button class="btn" type="submit">Speichern</button><button class="btn" type="button" data-act="kTog" data-n="${esc(k.n)}">${k.a===false?'Wieder aktivieren':'Archivieren'}</button><button class="btn dng" type="button" data-act="kDel" data-confirm="1" data-n="${esc(k.n)}">Löschen</button><button class="btn ghost" type="button" data-act="close">Schließen</button></div><div class="small muted">Löschen geht nur, wenn das Konto keine Buchungen hat.</div>${k.a!==false&&Math.abs(bal)>0.005?'<div class="small muted">Archivierte Konten zählen nicht mehr zum Gesamtvermögen. Der Saldo bleibt gespeichert.</div>':''}</form>`);
   }else{
     openModal(`<h2>Neues Konto</h2>${konten().length?'':'<div class="small muted">Tipp: Lege zuerst die Konten an, die du hast (zum Beispiel Girokonto und Bargeld). Der Stand, den du eingibst, ist dein Startsaldo und zählt nicht als Einnahme.</div>'}<form data-form="kontoNew" style="display:flex;flex-direction:column;gap:12px">${fld('ko-n','Name','','required')}<div class="row2">${fld('ko-g','Gruppe','Alltag','list="dl-groups"')}${fld('ko-s','Aktueller Stand in €','0','inputmode="decimal"')}</div><div class="small muted">Der Stand wird als Ausgleichsbuchung von heute angelegt.</div>${btnRow()}</form>`);
@@ -1403,6 +1425,7 @@ const A={
   aCat:t=>{const r=rangeOf();S.bf={from:r.from.length===10?r.from:'',to:r.to.length===10?r.to.replace(/-31$/,'-'+pad(new Date(+r.to.slice(0,4),+r.to.slice(5,7),0).getDate())):'',q:'',konto:'',cat:t.dataset.c,st:false,lim:150};go('buchungen')},
   aYear:t=>{S.av.yy=+t.dataset.y;render()},
   kEdit:t=>modalKonto(t.dataset.n),kNew:()=>modalKonto(null),kArch:()=>{S.kArch=!S.kArch;render()},
+  awDel:t=>{const k=konten().find(x=>x.n===t.dataset.n);if(!k||!k.mw)return;const old=k.mw.slice();k.mw=k.mw.filter(x=>x.d!==t.dataset.d);if(!k.mw.length)delete k.mw;saveCfg();modalKonto(k.n);refresh();toast('Wert gelöscht',{label:'Rückgängig',fn:()=>{k.mw=old;saveCfg();refresh()}})},
   kTog:t=>{const k=konten().find(x=>x.n===t.dataset.n);k.a=k.a===false?true:false;saveCfg();closeModal();refresh()},
   rEdit:t=>modalRule(t.dataset.id),rNew:t=>modalRule(null,t.dataset.t),
   ruleDel:t=>{if(t.dataset.confirm==='1'){t.dataset.confirm='2';t.textContent='Wirklich löschen?';return}const id=$('[data-form=ruleSave]').dataset.id;CFG().regeln=CFG().regeln.filter(r=>r.id!==id);saveCfg();closeModal();refresh()},
@@ -1496,6 +1519,9 @@ const FORMS={
       CFG().regeln.push(r)}else CFG().regeln[CFG().regeln.indexOf(old)]=r;
     saveCfg();closeModal();refresh();
   },
+  anlWert:f=>{const k=konten().find(x=>x.n===f.dataset.n);if(!k)return;const v=parseNum($('#aw-v').value),d=$('#aw-d').value||today();if(isNaN(v)){toast('Bitte den Wert eintragen');return}
+    if(d>today()){toast('Datum liegt in der Zukunft');return}const old=(k.mw||[]).slice();k.mw=(k.mw||[]).filter(x=>x.d!==d);k.mw.push({d,v:r2(v)});k.mw.sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);if(k.mw.length>400)k.mw=k.mw.slice(-400);
+    saveCfg();closeModal();refresh();const e=balances(d)[lc(k.n)];toast('Wert gespeichert: '+sgn(v-e,true)+' gegenüber eingezahlt',{label:'Rückgängig',fn:()=>{k.mw=old;if(!k.mw.length)delete k.mw;saveCfg();refresh()}})},
   abgleich:f=>{
     const n=f.dataset.n,ist=parseNum($('#ab-ist').value);if(isNaN(ist)){toast('Bitte den Kontostand eintragen');return}
     const soll=balances()[lc(n)];const e=ausgleichEntry(n,ist,soll,$('#ab-d').value||today());
@@ -1510,7 +1536,7 @@ const FORMS={
       if(f.dataset.ren!==nn){f.dataset.ren=nn;$('#ko-warn').innerHTML='<b>„'+esc(k.n)+'“ → „'+esc(nn)+'“:</b> '+cnt+' Buchungen werden angepasst. Zum Bestätigen noch einmal auf Speichern tippen.';return}
       renameKonto(k.n,nn);
     }
-    k.g=$('#ko-g').value.trim();const s=$('#ko-s')?parseNum($('#ko-s').value):NaN;if(!isNaN(s))k.start=s;saveCfg();closeModal();refresh()},
+    k.g=$('#ko-g').value.trim();const s=$('#ko-s')?parseNum($('#ko-s').value):NaN;if(!isNaN(s))k.start=s;const an=!!($('#ko-anl')&&$('#ko-anl').checked);if(an!==ANL_RE.test(k.g||''))k.anl=an;else delete k.anl;saveCfg();closeModal();refresh()},
   kontoNew:()=>{
     const n=$('#ko-n').value.trim();if(!n)return;if(isKonto(n)){toast('Dieses Konto gibt es schon');return}
     const s=parseNum($('#ko-s').value)||0;konten().push({n,start:0,g:$('#ko-g').value.trim()||'Sonstige',a:true});saveCfg();
@@ -1566,6 +1592,7 @@ document.addEventListener('input',ev=>{
   if(/^[fms]-(amt|von|nach)$/.test(t.id))updPrev(t.id[0]);if(/^[su]-amt$/.test(t.id))serPrev();
   if(t.id==='t-p'||t.id==='t-ppl')tankPrev();
   if(t.id==='b-q'){S.bf.q=t.value;S.bf.lim=150;fillBuchungen()}
+  if(t.id==='aw-v'){const f=$('[data-form=anlWert]');if(!f)return;const k=konten().find(x=>x.n===f.dataset.n),v=parseNum(t.value),e=balances(($('#aw-d')||{}).value||today())[lc(k.n)];$('#aw-diff').textContent=isNaN(v)?'':'Gegenüber eingezahlt ('+eur(e)+'): '+sgn(v-e,true)+pctTxt(e>0.005?(v-e)/e*100:null);return}
   if(t.id==='ab-ist'){const k=$('[data-form=abgleich]');if(!k)return;const ist=parseNum(t.value),soll=balances()[lc(k.dataset.n)];$('#ab-diff').textContent=isNaN(ist)?'':'Differenz: '+sgn(ist-soll,true)}
 });
 document.addEventListener('keydown',ev=>{if(ev.defaultPrevented)return;if(ev.key==='Escape'&&!acOpen()){closeModal();return}eKey(ev)},true);
