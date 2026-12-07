@@ -1159,7 +1159,7 @@ const introK=()=>{const noW=!S.wallets.length,noT=!S.tx.length;if(!(noW||noT)||U
   <div class="small muted">Wallets lassen sich jederzeit umbenennen, archivieren (ausgeblendet, Buchungen bleiben für die Steuer) oder zusammenführen.</div>
   <div class="btns">${noW?'<button class="btn pri" data-act="wNew">Erstes Wallet anlegen</button>':'<button class="btn pri" data-act="impOpen">Buchungen importieren</button><button class="btn" data-act="go" data-v="buchen">Von Hand buchen</button>'}<button class="btn ghost" data-act="introX">Ausblenden</button></div></div>`};
 const _vb0=V.buchen;V.buchen=()=>`<div class="seg ic">${[['form',PEN,'Eintragen'],['quick','⚡','Schnell'+(QM.size?' ('+QM.size+')':'')],['rec','🔁','Regel'],['import','⤓','Import']].map(([k,ic,l])=>`<button class="${BM===k?'on':''}" data-act="bm" data-v="${k}"><i>${ic}</i>${l}</button>`).join('')}</div>`+(BM==='import'?V.import():BM==='rec'?recCard():BM==='quick'?quickK():(QID?`<div class="hint" style="margin:0 2px 8px">Aus dem Zwischenspeicher. Nach dem Speichern wird der Eintrag dort entfernt. <button type="button" class="lnk" data-act="qBack">Zurück zu Schnell</button></div>`:'')+_vb0());
-const APP_VER='4.132',APP_DATE='06.12.2026';
+const APP_VER='4.134',APP_DATE='06.12.2026';
 const _ue=V.uebersicht;V.uebersicht=()=>introK()+_ue();
 
 
@@ -1923,7 +1923,9 @@ function pm(){const key=PMV+'|'+Object.keys(PR).map(k=>PR[k].length).join(',');i
     if(rl!=null){const ab=ap-rl;if(ab>Math.max(1e-8,rl*0.001))g.ab=ab}});
   let SL=[];try{SL=stoList(new Set([...usedF,...uf,...PL.map(p=>p.o.i)]))}catch(e){}
   PMC={key,R,EG,sg,ed,PL,SL,L2,T3,G4,n:[n1+SL.length,L2.length,T3.length,G4.length],nS:(()=>{let k=0;try{prClean();for(const id in PR)k+=(PR[id]||[]).length;for(const id in CHK){const c=CHK[id];if(c&&!c.busy)k+=c.nd||0}}catch(e){}return k})()};return PMC}
-function gapActs(gs,both){const acts=[];gs.forEach((g,n)=>{if(both&&g.ab)acts.push(...lossActs(g.w,g.cur,g.ab,'Abschreibung (echter Stand niedriger, Abgang ohne Buchung)'));const d=new Date(orTm(g.d)-60000).toISOString().slice(0,19),i=uid()+n+Math.random().toString(36).slice(2,5);
+function gapActs(gs,both){const acts=[],seen=new Set();
+  /* v4.134: jede Lücke bleibt eine eigene Zubuchung zu ihrem Zeitpunkt; die Abschreibung (Stand-Abgleich) aber nur EINMAL je Wallet+Coin */
+  gs.forEach((g,n)=>{const k=g.w+'|'+g.cur;if(both&&g.ab&&!seen.has(k)){seen.add(k);acts.push(...lossActs(g.w,g.cur,g.ab,'Abschreibung (echter Stand niedriger, Abgang ohne Buchung)'))}const d=new Date(orTm(g.d)-60000).toISOString().slice(0,19),i=uid()+n+Math.random().toString(36).slice(2,5);
   acts.push({op:'add',tx:g.cur==='€'?{i,t:'ein',d,w:g.w,as:g.s,eur:g.s,tag:'Ausgleich',ak:'luecke',note:'Lücke ergänzt: Euro fehlte (Herkunft unbekannt)'}:{i,t:'bestand',d,w:g.w,b:g.cur,bs:g.s,eur:0,tag:'Ausgleich',ak:'luecke',note:'Lücke ergänzt (Herkunft unbekannt, Einkaufswert unbekannt)'}})});
   return acts}
 function fixGaps(gs,both){doActions(gapActs(gs,both),gs.length+(gs.length>1?' Ausgleiche':' Ausgleich')+' gebucht')}
