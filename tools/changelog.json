@@ -1,5 +1,13 @@
 [
  {
+  "v": "4.134",
+  "d": "07.12.2026",
+  "fix": [
+   "Stand-Abgleich: Eine Abschreibung wird je Wallet und Coin nur noch einmal gebucht. Vorher wurde dieselbe Differenz je Lücke erneut abgeschrieben (z. B. USDT 43 mal, BUSD und ADA je 4 mal) und erzeugte immer neue Meldungen und falsche Verluste",
+   "Lücken bleiben einzelne Zubuchungen zu ihrem jeweiligen Zeitpunkt (das Zusammenfassen aus 4.133 ist zurückgenommen, weil es Haltefrist und Einkaufsdatum verfälschen würde)"
+  ]
+ },
+ {
   "v": "4.132",
   "d": "06.12.2026",
   "fix": [
