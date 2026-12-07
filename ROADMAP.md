@@ -137,3 +137,9 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - 4.135: Coin-Verlauf aus Prüfen, kompaktere Buttons. Offen: Binance-Euro-Auszahlungen ab 2024 fehlen (Saldo +6.110 €), Alle-buchen-Button auch in Stufe 2 oben anheften.
 
 - 4.136: Stichtag nicht mehr automatisch. Offen: ADA 54,18 doppelt (Binance Stake-Rest aus Excel).
+
+- 4.137: Stand-Zähler frisch gerechnet (keine Geister-Zahlen mehr), Euro unter 1 Cent ignoriert, Bereinigen ohne Kreislauf (Zeitfenster 10 Min + Lücken-Schutz), Stichtag schützt vor Bereinigen, Stichtage mit Mehrfachauswahl (Prüfen), Chain-Stand im Repo und im Soll-Bestand.
+- Offen (aus Diagnose 07.12.): drei Excel-Buchungen mit Wallet-Namen als Coin (xl1035 „PeakDefi Wallet BSC“ vermutlich NAFT, xl924 „BSC Wallet 2“ vermutlich BNB, xl965 „Phantom Wallet“ unklar); zwei ETH-Lückenfüllungen gleicher Menge am 26.05.2021 prüfen.
+
+- 4.138: Storage-Rückkehr für Lücken, „Sieht doppelt aus“ als Hinweis, Liste „Passt so“ mit Wieder zeigen, Stand-„Passt so“ dauerhaft, Dreiwege-Merge für config (beide Apps), eine Toleranz für Stand-Vergleiche.
+- Offen: Lücken in archivierten Wallets werden nicht geprüft (z. B. Atomic Wallet ADA 16,75, das im Atomic Stake liegt). Binance Stake: 54 ADA sind ein Excel-Rest ohne Herkunft, frei verfügbar sind nur 0,18 ADA. Prüfen ist bei vielen offenen Lücken langsam (ca. 0,5 s).

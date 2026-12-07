@@ -1,5 +1,33 @@
 [
  {
+  "v": "4.138",
+  "d": "07.12.2026",
+  "neu": [
+   "Prüfen, Schritt 2: „Aus Storage zurück“. Fehlt in einem Wallet ein Coin, den du vorher aus genau diesem Wallet in ein Storage geschickt hast und der dort noch liegt, schlägt die App einen Rücktransfer vor (Kaufdatum und Einstandspreis bleiben). Auch archivierte Storages zählen",
+   "Prüfen, Schritt 1: „Sieht doppelt aus“. Gleiche Ausgleiche mit mehr als 10 Minuten Abstand werden nur noch gezeigt, nie automatisch entfernt, und nur, wenn beim Löschen keine Lücke aufgeht",
+   "Prüfen: Liste „Passt so“ mit allem, was du weggeklickt hast, und „Wieder zeigen“"
+  ],
+  "fix": [
+   "„Passt so“ bei Stand-Abweichungen (vorher „Ignorieren“) ging beim nächsten Sync oder Neustart verloren. Jetzt im Repo gespeichert; es kommt nur wieder, wenn sich die Differenz ändert",
+   "Einstellungen und Listen (Stichtage, Passt so, Ignoriert) konnten von einem anderen Gerät mit älterem Stand überschrieben werden. Jetzt werden beide Stände zusammengeführt (beide Apps, mit Test)",
+   "Eine Toleranz für alle Stand-Vergleiche (Prüfen, Soll-Bestand, Wallet): Euro 1 Cent, Coins 1 Millionstel. Vorher meldete der Soll-Bestand Abweichungen, die Prüfen verschwieg"
+  ]
+ },
+ {
+  "v": "4.137",
+  "d": "07.12.2026",
+  "neu": [
+   "Prüfen: Karte „Stichtage“ mit Mehrfachauswahl. Wallets anhaken (oder „Alle auswählen“) und mit einem Tippen den Stichtag setzen oder entfernen, mit Rückgängig",
+   "Soll-Bestand prüft jetzt auch Wallets mit öffentlicher Adresse automatisch (letzter Sync-Stand). Der Stand wird im Repo gemerkt und gilt damit auf allen Geräten"
+  ],
+  "fix": [
+   "Prüfen: Die Zahlen bei „Stand“, am Reiter und bei den Wallet-Filtern (z. B. Binance 14, Gate.IO 8) wurden nur beim Sync gemerkt und nie neu gerechnet. Jetzt werden sie bei jeder Anzeige frisch gerechnet. Reiter-Zahl = Summe der drei Schritte",
+   "Euro-Abweichungen unter 1 Cent werden nicht mehr gemeldet (vorher: Meldung, aber „Als Einzahlung“ sagte „Stimmt schon“)",
+   "Bereinigen löschte gleich große Lückenfüllungen zu verschiedenen Zeitpunkten als „überflüssig“ (z. B. 9 mal 1 USDT bei Binance). Danach gingen die Lücken wieder auf, der Kreislauf begann von vorn. Jetzt gilt nur als doppelt, was höchstens 10 Minuten auseinanderliegt, und nichts wird entfernt, wenn dadurch eine Lücke aufgeht",
+   "Bereinigen ändert nichts mehr vor dem Stichtag eines beteiligten Wallets; Euro-Lücken vor dem Stichtag werden nicht mehr gemeldet"
+  ]
+ },
+ {
   "v": "4.136",
   "d": "07.12.2026",
   "fix": [

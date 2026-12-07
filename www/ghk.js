@@ -55,6 +55,19 @@ function mergeMonth(local,remote,base){
   (remote&&remote.e||[]).forEach(e=>{if(bs&&bs.has(e.i)&&!lo.has(e.i))return;m.set(e.i,e)});(local&&local.e||[]).forEach(e=>m.set(e.i,e));
   return{e:[...m.values()].sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0)};
 }
+/* v4.137: Dreiwege-Zusammenführung für Dokumente ohne eigenen Merge (z. B. config/main).
+   l = dieses Gerät, r = GitHub, b = Stand beim letzten Abgleich. Unverändertes übernimmt die andere Seite,
+   Listen mit id/i werden je Eintrag zusammengeführt, einfache Listen als Menge (Gelöschtes bleibt gelöscht). Echter Konflikt: dieses Gerät gewinnt. */
+function jEq(a,b){return JSON.stringify(a)===JSON.stringify(b)}
+function merge3(l,r,b){const hb=b!==undefined;if(jEq(l,r))return l;if(hb&&jEq(l,b))return r;if(hb&&jEq(r,b))return l;
+  const isO=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+  if(Array.isArray(l)&&Array.isArray(r)){const bb=Array.isArray(b)?b:[],all=l.concat(r),k=all.length&&all.every(x=>isO(x)&&x.id!==undefined)?'id':all.length&&all.every(x=>isO(x)&&x.i!==undefined)?'i':null;
+    if(k){const bm=new Map(bb.filter(x=>isO(x)).map(x=>[x[k],x])),lm=new Map(l.map(x=>[x[k],x])),rm=new Map(r.map(x=>[x[k],x])),out=[];
+      [...l.map(x=>x[k]),...r.map(x=>x[k]).filter(id=>!lm.has(id))].forEach(id=>{const L=lm.get(id),R=rm.get(id),B=bm.get(id);if(L&&R)out.push(merge3(L,R,B));else if(L){if(!(B&&jEq(L,B)))out.push(L)}else if(!B)out.push(R)});return out}
+    const s=x=>JSON.stringify(x),bs=new Set(bb.map(s)),ls=new Set(l.map(s)),rs=new Set(r.map(s)),seen=new Set(),out=[];
+    all.forEach(x=>{const q=s(x);if(seen.has(q))return;seen.add(q);if(bs.has(q)&&(!ls.has(q)||!rs.has(q)))return;out.push(x)});return out}
+  if(isO(l)&&isO(r)){const bo=isO(b)?b:{},o={};new Set([...Object.keys(l),...Object.keys(r)]).forEach(k=>{const inL=k in l,inR=k in r,inB=hb&&isO(b)&&(k in bo);if(inL&&inR)o[k]=merge3(l[k],r[k],inB?bo[k]:undefined);else if(inL){if(!(inB&&jEq(l[k],bo[k])))o[k]=l[k]}else if(!inB)o[k]=r[k]});return o}
+  return l}
 function ghMake(cfg,onStatus){
   const API='https://api.github.com/repos/'+cfg.owner+'/'+cfg.repo;
   const H={Authorization:'Bearer '+cfg.token,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
@@ -92,12 +105,12 @@ function ghMake(cfg,onStatus){
       if(res.status===409||res.status===422){
         const rem=await remoteDoc(p);
         r=docs.get(p)||r;                       /* jüngster lokaler Stand, falls du zwischendurch etwas geändert hast */
-        if(rem){if(p.startsWith('orders/')){r.d=mergeMonth(r.d,rem.d,r.b);merged=true}r.s=rem.s}else r.s=null;
+        if(rem){if(p.startsWith('orders/')){r.d=mergeMonth(r.d,rem.d,r.b);merged=true}else{r.d=merge3(r.d,rem.d,r.bd);merged=true}r.s=rem.s}else r.s=null;
         if(merged)r.v=(r.v||0)+1;v=r.v;
         res=await put();
       }
       if(!res.ok)throw httpErr(res);
-      const j=await res.json(),cur=docs.get(p)||r;cur.s=j.content.sha;if(cur.v===v){cur.x=0;cur.pt=Date.now();cur.b=idsOf(cur.d)}persist(p);n++;
+      const j=await res.json(),cur=docs.get(p)||r;cur.s=j.content.sha;if(cur.v===v){cur.x=0;cur.pt=Date.now();cur.b=idsOf(cur.d);cur.bd=p.startsWith('orders/')?undefined:clone(cur.d)}persist(p);n++;
       if(merged)notify([p],'modified');
     }
     return n;
@@ -110,7 +123,7 @@ function ghMake(cfg,onStatus){
     const todo=(t.tree||[]).filter(x=>x.type==='blob'&&/^data\/.+\.json$/.test(x.path)).map(x=>({p:x.path.slice(5,-5),sha:x.sha})).filter(x=>{const l=docs.get(x.p);return !(l&&(l.x||l.s===x.sha||(l.pt&&Date.now()-l.pt<30000)))});
     const changed=[];
     for(let i=0;i<todo.length;i+=6){
-      await Promise.all(todo.slice(i,i+6).map(async x=>{const rd=await remoteDoc(x.p,cfg.branch);if(!rd)return;const l=docs.get(x.p);if(l&&l.x)return;docs.set(x.p,{d:rd.d,s:rd.s,x:0,v:(l&&l.v||0),b:idsOf(rd.d)});persist(x.p);changed.push(x.p)}));
+      await Promise.all(todo.slice(i,i+6).map(async x=>{const rd=await remoteDoc(x.p,cfg.branch);if(!rd)return;const l=docs.get(x.p);if(l&&l.x)return;docs.set(x.p,{d:rd.d,s:rd.s,x:0,v:(l&&l.v||0),b:idsOf(rd.d),bd:x.p.startsWith('orders/')?undefined:clone(rd.d)});persist(x.p);changed.push(x.p)}));
     }
     return changed;
   }
@@ -136,7 +149,7 @@ function ghMake(cfg,onStatus){
   const db={
     doc:p=>({
       get:async()=>mkDoc(p),
-      set:async d=>{const o=docs.get(p);docs.set(p,{d:clone(d),s:o?o.s:null,x:1,v:(o?o.v:0)+1,b:o?o.b:undefined,pt:o?o.pt:undefined});persist(p);notify([p],'modified');status('dirty','wird gespeichert …');scheduleFlush()},
+      set:async d=>{const o=docs.get(p);docs.set(p,{d:clone(d),s:o?o.s:null,x:1,v:(o?o.v:0)+1,b:o?o.b:undefined,bd:o?o.bd:undefined,pt:o?o.pt:undefined});persist(p);notify([p],'modified');status('dirty','wird gespeichert …');scheduleFlush()},
       onSnapshot:fn=>{const s={kind:'doc',p,fn};subs.push(s);if(hasCache||firstDone)setTimeout(()=>fn(mkDoc(p)),0);return()=>{const i=subs.indexOf(s);if(i>=0)subs.splice(i,1)}}
     }),
     collection:c=>({
@@ -180,5 +193,5 @@ async function saveFile(name,data,toast){
     }
   }catch(e){if(!(e&&/cancel/i.test(String(e.message||e))))toast&&toast('Speichern nicht möglich: '+((e&&e.message)||e))}
 }
-window.KBX={isNative,ghLoad,ghSave,ghClear,ghConnect,ghMake,makeCode,parseCode,saveFile,mergeMonth,b64e,b64d};
+window.KBX={isNative,ghLoad,ghSave,ghClear,ghConnect,ghMake,makeCode,parseCode,saveFile,mergeMonth,merge3,b64e,b64d};
 })();

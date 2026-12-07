@@ -304,3 +304,8 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - Capacitor im WebView ohne Bundler: Plugins über `Capacitor.registerPlugin` ODER `Capacitor.Plugins[Name]` holen (Fallback), nie nur registerPlugin annehmen. Am Handy testen, nicht nur im Browser.
 - Chain-Sync: Bewegungen vor der letzten eigenen Buchung eines Wallets (`it.old`) werden nie automatisch gebucht, sondern getrennt gezeigt (Schutz vor Doppelbuchung mit Excel/CSV-Daten).
 - Staking-Erkennung (Tiefenprüfung): nie für Transfers zwischen verschiedenen Börsen; innerhalb derselben Börse ist Staking (Earn) möglich. Wallet-Zuordnung von API-Transfers nur für die Seite der Börse korrigieren, nie die Gegenseite.
+
+- **„Passt so“, „Nein“, „Ignorieren“** werden immer in `S.cfg` gespeichert (nie nur in `CHK` oder auf dem Gerät) und erscheinen in der Liste „Passt so“ im Reiter Prüfen mit „Wieder zeigen“. Stand-Abweichungen (`cfg.stIgn`) bleiben ausgeblendet, solange die Differenz gleich ist.
+- **Zähler = Ansicht:** Reiter-Zahl Prüfen = Summe der drei Schritte; Stand-Zahlen werden bei jeder Anzeige frisch gerechnet (`standAll`), nie gemerkt.
+- **Bereinigen** entfernt nur, was sicher überflüssig ist (Doppelklick ≤ 10 Min, gleicher Hash) und nie, wenn dadurch eine Lücke aufgeht (`rmSafe`), und nie vor einem Stichtag. Alles Unsichere ist ein Hinweis zum Bestätigen.
+- **Sync von config und anderen Nicht-Monats-Dokumenten:** Dreiwege-Merge (`merge3`, Basis `bd`) in `gh.js` und `ghk.js` gleich; Test `tests/tmerge.js`.

@@ -1,24 +1,52 @@
 # Änderungen
 
-Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
+Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
+
+## 4.138 (07.12.2026)
+
+**Neu**
+- Prüfen, Schritt 2: „Aus Storage zurück“. Fehlt in einem Wallet ein Coin, den du vorher aus genau diesem Wallet in ein Storage geschickt hast und der dort noch liegt, schlägt die App einen Rücktransfer vor (Kaufdatum und Einstandspreis bleiben). Auch archivierte Storages zählen
+- Prüfen, Schritt 1: „Sieht doppelt aus“. Gleiche Ausgleiche mit mehr als 10 Minuten Abstand werden nur noch gezeigt, nie automatisch entfernt, und nur, wenn beim Löschen keine Lücke aufgeht
+- Prüfen: Liste „Passt so“ mit allem, was du weggeklickt hast, und „Wieder zeigen“
+
+**Behoben**
+- „Passt so“ bei Stand-Abweichungen (vorher „Ignorieren“) ging beim nächsten Sync oder Neustart verloren. Jetzt im Repo gespeichert; es kommt nur wieder, wenn sich die Differenz ändert
+- Einstellungen und Listen (Stichtage, Passt so, Ignoriert) konnten von einem anderen Gerät mit älterem Stand überschrieben werden. Jetzt werden beide Stände zusammengeführt (beide Apps, mit Test)
+- Eine Toleranz für alle Stand-Vergleiche (Prüfen, Soll-Bestand, Wallet): Euro 1 Cent, Coins 1 Millionstel. Vorher meldete der Soll-Bestand Abweichungen, die Prüfen verschwieg
+
+## 4.137 (07.12.2026)
+
+**Neu**
+- Prüfen: Karte „Stichtage“ mit Mehrfachauswahl. Wallets anhaken (oder „Alle auswählen“) und mit einem Tippen den Stichtag setzen oder entfernen, mit Rückgängig
+- Soll-Bestand prüft jetzt auch Wallets mit öffentlicher Adresse automatisch (letzter Sync-Stand). Der Stand wird im Repo gemerkt und gilt damit auf allen Geräten
+
+**Behoben**
+- Prüfen: Die Zahlen bei „Stand“, am Reiter und bei den Wallet-Filtern (z. B. Binance 14, Gate.IO 8) wurden nur beim Sync gemerkt und nie neu gerechnet. Jetzt werden sie bei jeder Anzeige frisch gerechnet. Reiter-Zahl = Summe der drei Schritte
+- Euro-Abweichungen unter 1 Cent werden nicht mehr gemeldet (vorher: Meldung, aber „Als Einzahlung“ sagte „Stimmt schon“)
+- Bereinigen löschte gleich große Lückenfüllungen zu verschiedenen Zeitpunkten als „überflüssig“ (z. B. 9 mal 1 USDT bei Binance). Danach gingen die Lücken wieder auf, der Kreislauf begann von vorn. Jetzt gilt nur als doppelt, was höchstens 10 Minuten auseinanderliegt, und nichts wird entfernt, wenn dadurch eine Lücke aufgeht
+- Bereinigen ändert nichts mehr vor dem Stichtag eines beteiligten Wallets; Euro-Lücken vor dem Stichtag werden nicht mehr gemeldet
 
 ## 4.136 (07.12.2026)
 
+**Behoben**
 - „Lücken füllen“ setzt keinen Stichtag mehr. Der Stichtag blendet alle Meldungen davor aus (Lücken, Tiefenprüfung, Chain-Vorschläge) und war bei dir auf allen Wallets automatisch gesetzt worden, sodass echte Fehler unsichtbar blieben. Bestände verändert er nicht
 
 ## 4.135 (07.12.2026)
 
+**Behoben**
 - Prüfen, Quelle ≠ Buchungen: Auf den Coin-Namen tippen zeigt sofort alle Buchungen dieses Coins in diesem Wallet im Verlauf, alle bereits aufgeklappt (bei Euro: alle Euro-Buchungen)
 - Buttons deutlich kleiner und kürzer (Zubuchen, Abschreiben, Ausblenden); bei Euro heißt es „Als Auszahlung“ bzw. „Als Einzahlung“, weil das keine Abschreibung (Verlust) ist
 - „Alle Abweichungen ausgleichen“ bleibt beim Scrollen oben stehen
 
 ## 4.134 (07.12.2026)
 
+**Behoben**
 - Stand-Abgleich: Eine Abschreibung wird je Wallet und Coin nur noch einmal gebucht. Vorher wurde dieselbe Differenz je Lücke erneut abgeschrieben (z. B. USDT 43 mal, BUSD und ADA je 4 mal) und erzeugte immer neue Meldungen und falsche Verluste
 - Lücken bleiben einzelne Zubuchungen zu ihrem jeweiligen Zeitpunkt (das Zusammenfassen aus 4.133 ist zurückgenommen, weil es Haltefrist und Einkaufsdatum verfälschen würde)
 
 ## 4.132 (06.12.2026)
 
+**Behoben**
 - Solana-Adresse, Cardano- und Blockfrost-Schlüssel stehen jetzt auch in der Datensicherung und im Repo. Vorher lagen sie nur im Browserspeicher des jeweiligen Geräts und waren nach Gerätewechsel oder Neuinstallation weg
 
 ## 4.131 (06.12.2026)
