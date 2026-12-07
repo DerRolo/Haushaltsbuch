@@ -133,3 +133,7 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - 4.132: Zugänge (Solana/Cardano) in Sicherung+Repo.
 
 - 4.134: Abschreibung nur einmal je Wallet+Coin; Lücken nach Coin gruppiert anzeigen (Idee). Offen: Zusammen-Vorschläge mit Kleinstbeträgen prüfen.
+
+- 4.135: Coin-Verlauf aus Prüfen, kompaktere Buttons. Offen: Binance-Euro-Auszahlungen ab 2024 fehlen (Saldo +6.110 €), Alle-buchen-Button auch in Stufe 2 oben anheften.
+
+- 4.136: Stichtag nicht mehr automatisch. Offen: ADA 54,18 doppelt (Binance Stake-Rest aus Excel).

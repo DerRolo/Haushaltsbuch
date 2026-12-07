@@ -2,6 +2,16 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.136 (07.12.2026)
+
+- „Lücken füllen“ setzt keinen Stichtag mehr. Der Stichtag blendet alle Meldungen davor aus (Lücken, Tiefenprüfung, Chain-Vorschläge) und war bei dir auf allen Wallets automatisch gesetzt worden, sodass echte Fehler unsichtbar blieben. Bestände verändert er nicht
+
+## 4.135 (07.12.2026)
+
+- Prüfen, Quelle ≠ Buchungen: Auf den Coin-Namen tippen zeigt sofort alle Buchungen dieses Coins in diesem Wallet im Verlauf, alle bereits aufgeklappt (bei Euro: alle Euro-Buchungen)
+- Buttons deutlich kleiner und kürzer (Zubuchen, Abschreiben, Ausblenden); bei Euro heißt es „Als Auszahlung“ bzw. „Als Einzahlung“, weil das keine Abschreibung (Verlust) ist
+- „Alle Abweichungen ausgleichen“ bleibt beim Scrollen oben stehen
+
 ## 4.134 (07.12.2026)
 
 - Stand-Abgleich: Eine Abschreibung wird je Wallet und Coin nur noch einmal gebucht. Vorher wurde dieselbe Differenz je Lücke erneut abgeschrieben (z. B. USDT 43 mal, BUSD und ADA je 4 mal) und erzeugte immer neue Meldungen und falsche Verluste
