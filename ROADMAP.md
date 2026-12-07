@@ -131,3 +131,5 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - ✅ 4.131: Same-Börse-Transfers wieder als Staking-Kandidat.
 
 - 4.132: Zugänge (Solana/Cardano) in Sicherung+Repo.
+
+- 4.134: Abschreibung nur einmal je Wallet+Coin; Lücken nach Coin gruppiert anzeigen (Idee). Offen: Zusammen-Vorschläge mit Kleinstbeträgen prüfen.

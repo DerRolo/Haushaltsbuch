@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei.
 
+## 4.134 (07.12.2026)
+
+- Stand-Abgleich: Eine Abschreibung wird je Wallet und Coin nur noch einmal gebucht. Vorher wurde dieselbe Differenz je Lücke erneut abgeschrieben (z. B. USDT 43 mal, BUSD und ADA je 4 mal) und erzeugte immer neue Meldungen und falsche Verluste
+- Lücken bleiben einzelne Zubuchungen zu ihrem jeweiligen Zeitpunkt (das Zusammenfassen aus 4.133 ist zurückgenommen, weil es Haltefrist und Einkaufsdatum verfälschen würde)
+
 ## 4.132 (06.12.2026)
 
 - Solana-Adresse, Cardano- und Blockfrost-Schlüssel stehen jetzt auch in der Datensicherung und im Repo. Vorher lagen sie nur im Browserspeicher des jeweiligen Geräts und waren nach Gerätewechsel oder Neuinstallation weg
