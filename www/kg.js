@@ -1,6 +1,6 @@
 /* KuCoin- und Gate.io-Anbindung: nur lesende Abfragen, Schlüssel bleibt auf dem Gerät.
    Gibt Rohdaten im gleichen Format wie bn.js zurück (deposits, withdrawals, fills, bal), damit
-   BNAPI.toDrafts sie in Buchungen umwandeln kann. Im Web braucht es den Proxy (siehe binance-proxy.js). */
+   BNAPI.toDrafts sie in Buchungen umwandeln kann. Im Web braucht es den Proxy (siehe crypto-proxy.js). */
 (function(root){
 'use strict';
 const DAY=864e5,iso=ms=>new Date(ms).toISOString().slice(0,19),sleep=ms=>new Promise(r=>setTimeout(r,ms));

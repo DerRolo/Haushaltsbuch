@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.146",
+  "d": "10.12.2026",
+  "neu": [
+   "Proxy für Börsen: Knopf „Worker prüfen“ zeigt, ob dein Cloudflare-Worker den aktuellen Code hat (Abfrage nur auf Tipp, nur an deinen eigenen Worker). Dazu ein Knopf „Cloudflare öffnen“ und ein Hinweis, was nach einem App-Update zu tun ist",
+   "Der Worker-Code heißt jetzt überall tools/crypto-proxy.js (Version 4, meldet seine Version unter /version)"
+  ],
+  "fix": [
+   "Offline-Liste (Service Worker) enthielt calcin.js nicht, die Rechenfelder im Krypto-Buch fehlten dadurch ohne Netz"
+  ]
+ },
+ {
   "v": "4.145",
   "d": "10.12.2026",
   "fix": [
