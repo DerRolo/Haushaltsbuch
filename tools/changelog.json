@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.144",
+  "d": "10.12.2026",
+  "fix": [
+   "Gate.io EU: Der Abruf scheiterte mit „Missing required header: Timestamp“, weil Gate EU schon die öffentliche Zeitabfrage ohne Zeitstempel ablehnt. Die App sendet ihn jetzt mit, und die Zeitabfrage ist bei Gate.io (EU und international) optional: Schlägt sie fehl, geht der Abruf trotzdem weiter"
+  ]
+ },
+ {
   "v": "4.143",
   "d": "10.12.2026",
   "neu": [

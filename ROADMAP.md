@@ -24,7 +24,9 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Weitere Börsen-CSV-Importe
 - Bezeichnungen „Airdrop“ und „Spende“ bei Buchungen
 
+- ✅ 4.144: Gate.io EU: Zeitstempel auch bei der Zeitabfrage, Zeitabfrage optional.
 - ✅ 4.143: Gate.io EU als eigene Börse (api.gateeu.com), Proxy-Pfad /ge/.
+- Offen: Link zum Cloudflare-Dashboard in „Mehr → Proxy für Börsen“ (und im Info-Text), dazu ein kurzer Hinweis, dass der Worker nach einem App-Update mit neuem Proxy-Code neu bereitgestellt werden muss (sonst antwortet er für neue Börsen mit 403). Idee: Der Worker meldet seine Code-Version, die App erkennt einen veralteten Worker und warnt.
 - ✅ 4.142: Börse beim Anlegen per API verbinden, Proxy global unter Mehr, Schutz vor falschem Schlüssel-Platz (zweite Gate.io-Börse).
 - Offen: Gate.io und Gate.io EU mit echtem Konto prüfen (Signatur und Proxy-Pfad sind mit simulierten Antworten korrekt, die Antworten der echten Börse fehlen noch). Seed-/Passphrase-Eingabe gibt es bewusst nicht.
 

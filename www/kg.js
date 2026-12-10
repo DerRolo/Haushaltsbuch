@@ -64,12 +64,13 @@ function createGT(o,eu){
   const key=String(o.key||'').trim(),sec=String(o.secret||'').trim(),E=setup(o,eu?'https://api.gateeu.com':'https://api.gateio.ws',eu?'/ge':'/gt',eu?'Gate.io EU':'Gate.io');let off=0,kp=null;
   const mac=async s=>{if(!kp)kp=E.subtle.importKey('raw',enc(sec),{name:'HMAC',hash:'SHA-512'},false,['sign']);return hex(await E.subtle.sign('HMAC',await kp,enc(s)))};
   async function call(path,p,signed){const q=qs(p||{}),full='/api/v4'+path,hd={Accept:'application/json'};
+    if(!signed&&eu)hd.Timestamp=String(Math.round(E.now()/1000)); /* Gate EU rejects even public calls without a Timestamp header */
     if(signed){const ts=String(Math.round((E.now()+off)/1000)),bh=hex(await E.subtle.digest('SHA-512',enc('')));Object.assign(hd,{KEY:key,Timestamp:ts,SIGN:await mac('GET\n'+full+'\n'+q+'\n'+bh+'\n'+ts)})}
     const r=await E.get('/api/v4'+path,q,hd),j=r.j;
     if(j&&!Array.isArray(j)&&typeof j==='object'&&j.label){const e=new Error(GTM[j.label]?GTM[j.label]+(j.message?' (Antwort der Börse: '+String(j.message).slice(0,160)+')':''):('Gate.io: '+(j.message||j.label)+' ('+j.label+')'));e.api=true;e.code=j.label;if(GTM[j.label])e.fatal=true;throw e}
     if(r.status>=400)throw Object.assign(new Error('Gate.io antwortet mit Status '+r.status),{status:r.status,fatal:r.status===401||r.status===403});
     return j}
-  async function sync(){const t0=E.now(),j=await call('/spot/time',{},false);if(j&&j.server_time)off=+j.server_time-(t0+E.now())/2}
+  async function sync(){try{const t0=E.now(),j=await call('/spot/time',{},false);if(j&&j.server_time)off=+j.server_time-(t0+E.now())/2}catch(e){if(e&&e.stopped)throw e;off=0}} /* time sync is optional: continue with offset 0, the signed calls report real errors */
   async function list(path,p,lim,maxp){const out=[];for(let pg=0;pg<(maxp||60);pg++){const a=await call(path,Object.assign({},p,{limit:lim,offset:pg*lim}),true);if(!Array.isArray(a))break;out.push(...a);if(a.length<lim)break}return out}
   async function run(op){const from=op.from||Date.parse('2021-01-01T00:00:00Z'),to=E.now(),warn=[],pt=part(warn,E.prog),R={deposits:[],withdrawals:[],fiat:[],pay:[],convert:[],dust:[],rewards:[],fills:[],bal:{},warn,coins:new Set(),syms:0},sec1=ms=>Math.floor(ms/1000);
     if(!key||!sec)throw Object.assign(new Error('Gate.io braucht Schlüssel und Secret.'),{fatal:true});
