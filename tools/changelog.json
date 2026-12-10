@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.145",
+  "d": "10.12.2026",
+  "fix": [
+   "Euro-Abgleich mit der Börse: Die Einbuchung („Euro-Guthaben mit Börse abgeglichen“) bekam das Datum von jetzt und stand damit hinter allen Käufen. Darum meldete die Lückenprüfung jeden Kauf als „fehlt in …“. Jetzt wird die Einzahlung kurz vor den Zeitpunkt gesetzt, an dem das Euro-Guthaben erstmals ins Minus rutscht. Gilt auch für „Euro-Guthaben abgleichen“ von Hand und für „Alle von der Börse übernehmen“. Bereits gebuchte Ausgleiche lassen sich über Bearbeiten auf das richtige Datum setzen"
+  ]
+ },
+ {
   "v": "4.144",
   "d": "10.12.2026",
   "fix": [
