@@ -63,6 +63,13 @@ Für den Alltag: schnell buchen, übersichtlich auswerten, nichts doppelt pflege
 
 Ein vollständiges Buch für deine Coins, gebaut für die deutsche Steuer, aber auch einfach als Übersicht nutzbar.
 
+### Börse oder Wallet anlegen, Proxy für alle Börsen (ab 4.142)
+- **Börse anlegen:** Art „Börse“ wählen, dann „Anbindung per API (optional)“: Börse antippen (Binance, KuCoin, Gate.io, Crypto.com), Schlüssel und Secret eintragen (KuCoin zusätzlich die Passphrase). Nach dem Speichern öffnet sich die API-Einstellung, abgerufen wird erst auf Knopfdruck. Unvollständige Angaben werden nicht gespeichert. Der Schlüssel liegt nur auf dem Gerät, nicht in den Wallet-Daten, nicht in GitHub und nicht in der JSON-Sicherung.
+- **Wallet anlegen:** Die Zeile für die öffentliche Adresse steht sofort bereit (Netzwerk wählen, Adresse einfügen).
+- **Proxy für Börsen:** Mehr → „Proxy für Börsen“. Eine Adresse gilt für alle Börsen und alle Konten. Das Feld im API-Formular entfällt, dort steht nur noch die aktuelle Adresse mit „Ändern“. Alte Einträge je Börse werden beim ersten Abruf übernommen. In der Android-App braucht es keinen Proxy.
+- **Mehrere Konten bei derselben Börse (zum Beispiel zwei Gate.io):** Jedes Konto hat seinen eigenen Schlüssel-Platz. Ein Eintrag ohne Zuordnung fragt jetzt zuerst „Welche Börse ist es?“. Bis 4.141 konnte stattdessen das Fenster eines anderen Eintrags erscheinen, und der neue Schlüssel überschrieb den der ersten Börse. Wer das erlebt hat, trägt den Schlüssel der betroffenen Börse einmal neu ein.
+- **Gate.io:** Lehnt Gate einen Schlüssel ab, steht in der Meldung jetzt auch die Begründung der Börse.
+
 ### Design
 In den Einstellungen beider Apps wählst du **Hell, Dunkel oder System** und ein **Farbschema**: Standard, Ozean, Wald, Sonnenuntergang, Lavendel, Rosé, Graphit, Sepia oder AMOLED-Schwarz. Jedes Schema gibt es in hell und dunkel. Die Wahl gilt für beide Apps zusammen.
 
@@ -278,7 +285,7 @@ Die verbindlichen Arbeitsregeln stehen in [`AI_RULES.md`](AI_RULES.md). Kurzfass
 - Binance blockiert Abrufe aus dem Browser (CORS). Im Web erscheint dazu eine klare Meldung, der Web-Sync überspringt Binance. Abrufen nur in der Android-App; Schlüssel wiederherstellen geht auch im Web.
 
 ## 4.38 Binance im Web/iOS über eigenen Proxy
-- Im Binance-Formular „Proxy für Web/iOS (optional)“. Einrichtung: bei Cloudflare (kostenlos) einen Worker anlegen, Inhalt von `tools/binance-proxy.js` einfügen, deployen, die Adresse (https://….workers.dev) eintragen. Das Secret verlässt das Gerät nie (Signatur lokal). Der Proxy leitet nur GET auf /api/ und /sapi/ weiter. Grenzen: Binance kann Cloudflare-IPs je nach Region ablehnen; ist der API-Schlüssel auf feste IPs beschränkt, passt der Proxy nicht.
+- Seit 4.142 unter Mehr → „Proxy für Börsen“ (gilt für alle Börsen; vorher im Binance-Formular). Einrichtung: bei Cloudflare (kostenlos) einen Worker anlegen, Inhalt von `tools/binance-proxy.js` einfügen, deployen, die Adresse (https://….workers.dev) eintragen. Das Secret verlässt das Gerät nie (Signatur lokal). Der Proxy leitet nur GET auf /api/ und /sapi/ weiter. Grenzen: Binance kann Cloudflare-IPs je nach Region ablehnen; ist der API-Schlüssel auf feste IPs beschränkt, passt der Proxy nicht.
 
 ## 4.41 API-Schiebemenü, Solana, BEP2
 - „API“-Tag am Binance-Wallet öffnet ein Menü von unten (Formular, Sichern, Abrufen). Danach „Vorschau prüfen ›“.
@@ -462,3 +469,6 @@ Bereinigen und Tiefenprüfung: Börsen-Transfers nicht mehr verfälscht.
 
 ### 4.131
 Tiefenprüfung: Same-Börse-Transfers wieder Staking-Kandidat.
+
+### 4.142
+Börse beim Anlegen per API verbinden, Proxy global unter Mehr, Schutz vor falschem Schlüssel-Platz (zweite Gate.io-Börse), Gate.io-Fehler mit Begründung der Börse.

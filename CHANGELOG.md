@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.142 (10.12.2026)
+
+**Neu**
+- Krypto, Börse anlegen: API gleich mit verbinden. Börse wählen (Binance, KuCoin, Gate.io, Crypto.com), Schlüssel und Secret eintragen, bei KuCoin die Passphrase. Nach dem Speichern öffnet sich die API-Einstellung, abgerufen wird erst auf Knopfdruck
+- Krypto, Wallet anlegen: Die Zeile für die öffentliche Adresse steht sofort bereit
+- Einstellungen: „Proxy für Börsen“. Die Proxy-Adresse gilt jetzt für alle Börsen und wird nur einmal eingetragen. Bisherige Einträge je Börse werden automatisch übernommen
+
+**Behoben**
+- Börsen-API: Hatte ein Eintrag noch keine eigene API-Zuordnung (zum Beispiel eine zweite Gate.io-Börse), konnte „Per API abrufen“ den Schlüssel einer anderen Börse zeigen und überschreiben. Jetzt fragt die App zuerst, welche Börse es ist, und speichert nichts ohne Zuordnung
+- Gate.io: Wird der Schlüssel abgelehnt, steht in der Meldung zusätzlich der Grund der Börse
+
 ## 4.141 (07.12.2026)
 
 **Verbessert**

@@ -310,3 +310,10 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - **Bereinigen** entfernt nur, was sicher überflüssig ist (Doppelklick ≤ 10 Min, gleicher Hash) und nie, wenn dadurch eine Lücke aufgeht (`rmSafe`), und nie vor einem Stichtag. Alles Unsichere ist ein Hinweis zum Bestätigen.
 - **Sync von config und anderen Nicht-Monats-Dokumenten:** Dreiwege-Merge (`merge3`, Basis `bd`) in `gh.js` und `ghk.js` gleich; Test `tests/tmerge.js`.
 - **CoinGecko-Abfragen in Mengen** laufen nur über die Warteschlange (`czRun`): Pause zwischen Anfragen, bei 429 warten und weitermachen, Stopp-Knopf, Fortschritt sichtbar. Automatische Suche liefert nur Vorschläge, zugeordnet wird erst nach Bestätigung.
+
+## 4.142
+- **Der Proxy ist global:** `PXG()` (localStorage `kb-px`), Karte `pxCard` unter Mehr. Nie wieder je Börse oder Wallet speichern oder abfragen. Alte Werte im Schlüssel-Platz (`px`) übernimmt `PXG()` und `pxSet()` entfernt sie. Adapter bekommen immer `proxy: PXG()`.
+- **Kein Schlüssel-Platz ohne Zuordnung:** `exSet` lässt `EXC` unverändert, wenn `EXN(w)` leer ist. Darum öffnen `bnOpen` und `bnSh` für eine Börse ohne Zuordnung zuerst „API einbinden“ (`APB`), `bnSheet` zeigt dann die Börsen-Auswahl, und `bnRun` bricht ab, wenn `EXN(Wallet von IMW)!==EXC`. Neue Wege, die `bnRun` starten, setzen vorher `IMW` und rufen `exSet` auf.
+- **Börse anlegen mit API:** `wApiNew`. Schlüssel liegen nur in `WKEY` (Speicher) und gehen beim Speichern in den Platz `kb-<typ>-<id>`. Nie in `W` oder `S`. Unvollständige Eingabe wird nicht gespeichert. Danach öffnet sich die API-Einstellung, abgerufen wird nichts von selbst.
+- Ein neues Wallet startet mit einer leeren Adresszeile (`wsync` entfernt leere Zeilen beim Speichern).
+- Gate.io-Fehler zeigen zusätzlich die Antwort der Börse (`message`).

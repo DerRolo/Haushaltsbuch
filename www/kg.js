@@ -19,11 +19,11 @@ function setup(o,def,pfx,name){
   const px=String(o.proxy||'').trim(),base=px?(/^https?:\/\//i.test(px)?'':'https://')+px.replace(/\/+$/,'')+pfx:def;
   const web=()=>!(root.Capacitor&&root.Capacitor.isNativePlatform&&root.Capacitor.isNativePlatform());
   async function get(path,q,hd,tries){tries=tries||0;if(stop())throw Object.assign(new Error('Abgebrochen'),{stopped:true});
-    let r;try{r=await transport(F,base+path+(q?'?'+q:''),'GET',hd)}catch(e){throw new Error(px?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem neuen Proxy-Code (Version mit '+name+') deployt ist.':(web()?name+' lässt im Browser keine direkte Abfrage zu. Nutze die App (APK) oder trage unten einen Proxy ein.':'Keine Verbindung zu '+name+' ('+(e&&e.message||e)+').'))}
+    let r;try{r=await transport(F,base+path+(q?'?'+q:''),'GET',hd)}catch(e){throw new Error(px?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem neuen Proxy-Code (Version mit '+name+') deployt ist.':(web()?name+' lässt im Browser keine direkte Abfrage zu. Nutze die App (APK) oder trage in den Einstellungen unter „Proxy für Börsen“ einen Proxy ein.':'Keine Verbindung zu '+name+' ('+(e&&e.message||e)+').'))}
     if(r.status===429){if(tries>=3)throw new Error(name+': zu viele Abfragen. Bitte in ein paar Minuten nochmal.');await sleep(Math.min(Math.max(parseInt(r.h['retry-after']||'0',10)*1000,4000),30000));return get(path,q,hd,tries+1)}
     await sleep(o.pace===undefined?120:o.pace);return r}
   async function post(path,body,hd,tries){tries=tries||0;if(stop())throw Object.assign(new Error('Abgebrochen'),{stopped:true});
-    let r;try{r=await transport(F,base+path,'POST',Object.assign({'Content-Type':'application/json',Accept:'application/json'},hd||{}),JSON.stringify(body))}catch(e){throw new Error(px?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem neuen Proxy-Code (Version mit '+name+') deployt ist.':(web()?name+' lässt im Browser keine direkte Abfrage zu. Nutze die App (APK) oder trage unten einen Proxy ein.':'Keine Verbindung zu '+name+' ('+(e&&e.message||e)+').'))}
+    let r;try{r=await transport(F,base+path,'POST',Object.assign({'Content-Type':'application/json',Accept:'application/json'},hd||{}),JSON.stringify(body))}catch(e){throw new Error(px?'Proxy nicht erreichbar. Prüfe die Adresse und ob der Worker mit dem neuen Proxy-Code (Version mit '+name+') deployt ist.':(web()?name+' lässt im Browser keine direkte Abfrage zu. Nutze die App (APK) oder trage in den Einstellungen unter „Proxy für Börsen“ einen Proxy ein.':'Keine Verbindung zu '+name+' ('+(e&&e.message||e)+').'))}
     if(r.status===429||(r.j&&r.j.code===10006)){if(tries>=4)throw new Error(name+': zu viele Abfragen. Bitte in ein paar Minuten nochmal.');await sleep(2500*(tries+1));return post(path,Object.assign({},body,{nonce:Date.now()}),hd,tries+1)}
     await sleep(o.pace===undefined?120:o.pace);return r}
   return{subtle,now,prog,get,post,base}}
@@ -65,7 +65,7 @@ function createGT(o){
   async function call(path,p,signed){const q=qs(p||{}),full='/api/v4'+path,hd={Accept:'application/json'};
     if(signed){const ts=String(Math.round((E.now()+off)/1000)),bh=hex(await E.subtle.digest('SHA-512',enc('')));Object.assign(hd,{KEY:key,Timestamp:ts,SIGN:await mac('GET\n'+full+'\n'+q+'\n'+bh+'\n'+ts)})}
     const r=await E.get('/api/v4'+path,q,hd),j=r.j;
-    if(j&&!Array.isArray(j)&&typeof j==='object'&&j.label){const e=new Error(GTM[j.label]||('Gate.io: '+(j.message||j.label)+' ('+j.label+')'));e.api=true;e.code=j.label;if(GTM[j.label])e.fatal=true;throw e}
+    if(j&&!Array.isArray(j)&&typeof j==='object'&&j.label){const e=new Error(GTM[j.label]?GTM[j.label]+(j.message?' (Antwort der Börse: '+String(j.message).slice(0,160)+')':''):('Gate.io: '+(j.message||j.label)+' ('+j.label+')'));e.api=true;e.code=j.label;if(GTM[j.label])e.fatal=true;throw e}
     if(r.status>=400)throw Object.assign(new Error('Gate.io antwortet mit Status '+r.status),{status:r.status,fatal:r.status===401||r.status===403});
     return j}
   async function sync(){const t0=E.now(),j=await call('/spot/time',{},false);if(j&&j.server_time)off=+j.server_time-(t0+E.now())/2}
