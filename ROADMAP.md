@@ -24,8 +24,9 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Weitere Börsen-CSV-Importe
 - Bezeichnungen „Airdrop“ und „Spende“ bei Buchungen
 
+- ✅ 4.143: Gate.io EU als eigene Börse (api.gateeu.com), Proxy-Pfad /ge/.
 - ✅ 4.142: Börse beim Anlegen per API verbinden, Proxy global unter Mehr, Schutz vor falschem Schlüssel-Platz (zweite Gate.io-Börse).
-- Offen: Gate.io mit echtem Konto prüfen (Signatur und Proxy-Pfad sind mit simulierten Antworten korrekt, die Antworten der echten Börse fehlen noch). Seed-/Passphrase-Eingabe gibt es bewusst nicht.
+- Offen: Gate.io und Gate.io EU mit echtem Konto prüfen (Signatur und Proxy-Pfad sind mit simulierten Antworten korrekt, die Antworten der echten Börse fehlen noch). Seed-/Passphrase-Eingabe gibt es bewusst nicht.
 
 ## Ideen / offen
 - Ein gemeinsames Daten-Repository mit Unterordnern (großer Umbau, bisher bewusst zwei getrennte Repositories)

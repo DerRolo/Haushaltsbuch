@@ -69,6 +69,7 @@ Ein vollständiges Buch für deine Coins, gebaut für die deutsche Steuer, aber 
 - **Proxy für Börsen:** Mehr → „Proxy für Börsen“. Eine Adresse gilt für alle Börsen und alle Konten. Das Feld im API-Formular entfällt, dort steht nur noch die aktuelle Adresse mit „Ändern“. Alte Einträge je Börse werden beim ersten Abruf übernommen. In der Android-App braucht es keinen Proxy.
 - **Mehrere Konten bei derselben Börse (zum Beispiel zwei Gate.io):** Jedes Konto hat seinen eigenen Schlüssel-Platz. Ein Eintrag ohne Zuordnung fragt jetzt zuerst „Welche Börse ist es?“. Bis 4.141 konnte stattdessen das Fenster eines anderen Eintrags erscheinen, und der neue Schlüssel überschrieb den der ersten Börse. Wer das erlebt hat, trägt den Schlüssel der betroffenen Börse einmal neu ein.
 - **Gate.io:** Lehnt Gate einen Schlüssel ab, steht in der Meldung jetzt auch die Begründung der Börse.
+- **Gate.io EU (ab 4.143):** Eigene Börse in der Auswahl. Gate.io EU hat eigene Konten, eigene Schlüssel und die Adresse `api.gateeu.com`; Schlüssel von Gate.io international funktionieren dort nicht (und umgekehrt). Wer den Web-Proxy nutzt, muss den Worker mit `tools/binance-proxy.js` neu deployen (neuer Pfad `/ge/`). Die APK braucht keinen Proxy.
 
 ### Design
 In den Einstellungen beider Apps wählst du **Hell, Dunkel oder System** und ein **Farbschema**: Standard, Ozean, Wald, Sonnenuntergang, Lavendel, Rosé, Graphit, Sepia oder AMOLED-Schwarz. Jedes Schema gibt es in hell und dunkel. Die Wahl gilt für beide Apps zusammen.
@@ -469,6 +470,9 @@ Bereinigen und Tiefenprüfung: Börsen-Transfers nicht mehr verfälscht.
 
 ### 4.131
 Tiefenprüfung: Same-Börse-Transfers wieder Staking-Kandidat.
+
+### 4.143
+Neue Börse „Gate.io EU“ (eigene Adresse api.gateeu.com, eigener Schlüssel-Platz, Proxy-Pfad /ge/).
 
 ### 4.142
 Börse beim Anlegen per API verbinden, Proxy global unter Mehr, Schutz vor falschem Schlüssel-Platz (zweite Gate.io-Börse), Gate.io-Fehler mit Begründung der Börse.

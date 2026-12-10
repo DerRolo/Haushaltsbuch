@@ -59,8 +59,9 @@ function createKC(o){
 
 /* ---------- Gate.io ---------- */
 const GTM={INVALID_KEY:'Gate.io: Der API-Schlüssel ist ungültig.',INVALID_SIGNATURE:'Gate.io: Die Signatur stimmt nicht. Prüfe das Secret.',REQUEST_EXPIRED:'Gate.io: Zeitstempel abgelaufen. Prüfe die Uhrzeit des Geräts.',FORBIDDEN:'Gate.io: Dem Schlüssel fehlen Rechte (Lesen) oder die IP ist nicht freigegeben.',IP_FORBIDDEN:'Gate.io: Die IP-Adresse ist beim Schlüssel nicht freigegeben.',READ_ONLY:'Gate.io: Schlüssel ist nur zum Lesen (das ist richtig).'};
-function createGT(o){
-  const key=String(o.key||'').trim(),sec=String(o.secret||'').trim(),E=setup(o,'https://api.gateio.ws','/gt','Gate.io');let off=0,kp=null;
+function createGT(o,eu){
+  /* eu=true: Gate.io EU is a separate entity with its own host, accounts and keys (keys of one do not work on the other) */
+  const key=String(o.key||'').trim(),sec=String(o.secret||'').trim(),E=setup(o,eu?'https://api.gateeu.com':'https://api.gateio.ws',eu?'/ge':'/gt',eu?'Gate.io EU':'Gate.io');let off=0,kp=null;
   const mac=async s=>{if(!kp)kp=E.subtle.importKey('raw',enc(sec),{name:'HMAC',hash:'SHA-512'},false,['sign']);return hex(await E.subtle.sign('HMAC',await kp,enc(s)))};
   async function call(path,p,signed){const q=qs(p||{}),full='/api/v4'+path,hd={Accept:'application/json'};
     if(signed){const ts=String(Math.round((E.now()+off)/1000)),bh=hex(await E.subtle.digest('SHA-512',enc('')));Object.assign(hd,{KEY:key,Timestamp:ts,SIGN:await mac('GET\n'+full+'\n'+q+'\n'+bh+'\n'+ts)})}
@@ -110,6 +111,7 @@ function createCD(o){
     warn.push('Crypto.com: Gilt nur für das Exchange-Konto (die Crypto.com App hat keine API). Earn, Staking, Rewards, Karte und Futures werden nicht abgefragt.');return R}
   return{run,call}}
 
-const API={createKC,createGT,createCD};
-if(typeof module!=='undefined'&&module.exports)module.exports=API;else{root.KCAPI={create:createKC};root.GTAPI={create:createGT};root.CDAPI={create:createCD}}
+const createGE=o=>createGT(o,true);
+const API={createKC,createGT,createGE,createCD};
+if(typeof module!=='undefined'&&module.exports)module.exports=API;else{root.KCAPI={create:createKC};root.GTAPI={create:createGT};root.GEAPI={create:createGE};root.CDAPI={create:createCD}}
 })(typeof window!=='undefined'?window:globalThis);

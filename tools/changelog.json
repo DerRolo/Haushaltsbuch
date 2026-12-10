@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.143",
+  "d": "10.12.2026",
+  "neu": [
+   "Krypto, Börsen-API: Neue Börse „Gate.io EU“. Gate.io EU ist ein eigenes Unternehmen mit eigenen Konten, eigenen API-Schlüsseln und eigener Adresse (api.gateeu.com). Ein Schlüssel von Gate.io international wird dort abgelehnt und umgekehrt. Beim Anlegen oder unter „API einbinden“ also je nach Konto „Gate.io“ oder „Gate.io EU“ wählen"
+  ],
+  "fix": [
+   "Gate.io EU: Ein Schlüssel aus dem EU-Konto meldete bei „Gate.io“ immer „ungültig“, weil die App nur den internationalen Server fragte"
+  ]
+ },
+ {
   "v": "4.142",
   "d": "10.12.2026",
   "neu": [

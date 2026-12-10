@@ -1,8 +1,8 @@
 // Eigener Mini-Proxy für den Börsen-Abruf im Web/iOS (Cloudflare Worker, kostenlos).
 // Er leitet nur lesende (GET) Anfragen weiter und speichert nichts. Das Secret verlässt dein Gerät nie:
-// signiert wird in der App. Version 3: Binance (/api, /sapi), KuCoin (/kc/...), Gate.io (/gt/...), Crypto.com (/cd/..., nur lesende private/get-* und private/user-balance per POST).
+// signiert wird in der App. Version 3: Binance (/api, /sapi), KuCoin (/kc/...), Gate.io (/gt/...), Gate.io EU (/ge/...), Crypto.com (/cd/..., nur lesende private/get-* und private/user-balance per POST).
 const BINANCE = ['api-gcp.binance.com', 'api.binance.com', 'api1.binance.com', 'api2.binance.com', 'api3.binance.com', 'api4.binance.com'];
-const OTHER = { '/kc/': 'api.kucoin.com', '/gt/': 'api.gateio.ws', '/cd/': 'api.crypto.com' };
+const OTHER = { '/kc/': 'api.kucoin.com', '/gt/': 'api.gateio.ws', '/ge/': 'api.gateeu.com', '/cd/': 'api.crypto.com' };
 const PASS = ['X-MBX-APIKEY', 'KC-API-KEY', 'KC-API-SIGN', 'KC-API-TIMESTAMP', 'KC-API-PASSPHRASE', 'KC-API-KEY-VERSION', 'KEY', 'Timestamp', 'SIGN'];
 export default {
   async fetch(req) {
