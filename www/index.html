@@ -215,6 +215,7 @@ window.tr=tr;
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
 })();
 
+I18N.add({"Laufende Kosten": "Running costs", "Ø pro Jahr (laufend)": "Avg. per year (running)", "Ø pro Monat (laufend)": "Avg. per month (running)", "Anschaffung": "Acquisition", "Gesamt inkl. Anschaffung": "Total incl. acquisition", "Laufend": "Running", "neueste zuerst": "newest first", "Tanken": "Fueling", "Liter": "liters", "Kaufpreis": "Purchase price", "Anschaffungsnebenkosten": "Acquisition side costs", "Umbau/Investition": "Conversion/investment", "Außergewöhnliche Einmalzahlung": "Extraordinary one-off payment", "Anschaffung (zählt nicht zu den laufenden Kosten)": "Acquisition (not part of running costs)", "Keine Buchungen.": "No entries.", "Durchschnitt der laufenden Kosten über {} Monate seit der ersten Kostenbuchung.": "Average of the running costs over {} months since the first cost entry."});
 I18N.add({"Anlagen: Wert {} · eingezahlt {} · ": "Investments: value {} · paid in {} · ", "eingezahlt {}": "paid in {}", " · Wert noch nicht eingetragen": " · value not entered yet", "Aktueller Wert": "Current value", "Aktueller Wert (eingetragen am {})": "Current value (entered on {})", "Aktueller Wert (eingetragen am {}, mit Buchungen danach)": "Current value (entered on {}, plus entries since)", "Eingezahlt {}": "Paid in {}", "Eingezahlt {} · ": "Paid in {} · ", "Aktuellen Wert eintragen": "Enter current value", "Was ist das ganze Depot heute wert (laut App der Bank oder Börse)? Wird ": "What is the whole portfolio worth today (per your bank or broker app)? It is ", "nicht gebucht": "not booked", ". Es zählt nur fürs Vermögen und zeigt dir Plus oder Minus gegenüber dem Eingezahlten.": ". It only counts towards your net worth and shows the gain or loss against what you paid in.", "Wert in €": "Value in €", "Wert speichern": "Save value", "Zuletzt eingetragen": "Recently entered", "Stattdessen eingezahlten Stand korrigieren (wird gebucht)": "Correct the paid-in balance instead (gets booked)", "Anlagekonto: aktuellen Wert eintragen, Plus/Minus zeigen": "Investment account: enter current value, show gain/loss", "Wert gespeichert: {} gegenüber eingezahlt": "Value saved: {} against paid in", "Wert gelöscht": "Value deleted", "Bitte den Wert eintragen": "Please enter the value", "Datum liegt in der Zukunft": "Date is in the future", "Gegenüber eingezahlt ({}): {}": "Against paid in ({}): {}", "Stand heute, Anlagen mit ihrem aktuellen Wert. Antippen eines Kontos: Wert eintragen, Kontostand abgleichen, bearbeiten oder archivieren.": "As of today, investments at their current value. Tap an account: enter value, reconcile balance, edit or archive."});
 I18N.add({
 "Das Daten-Repository ist öffentlich. Bitte auf „Private“ stellen, sonst kann jeder deine Finanzdaten lesen.":"The data repository is public. Please set it to “Private”, otherwise anyone can read your financial data.","Das ist kein gültiger Kopplungscode.":"This is not a valid pairing code.","Der Kopplungscode ist unvollständig.":"The pairing code is incomplete.","Der Token ist ungültig oder abgelaufen.":"The token is invalid or has expired.","Repository nicht gefunden. Name oder Token-Zugriff prüfen.":"Repository not found. Check the name or the token's access.","GitHub antwortet mit Fehler {}.":"GitHub responded with error {}.","Der Token darf in diesem Repository nicht schreiben („Contents: Read and write“ fehlt).":"The token is not allowed to write to this repository (“Contents: Read and write” is missing).","Token ungültig oder ohne Rechte":"Token invalid or without permissions","Lokaler Speicher ist voll":"Local storage is full","synchronisiere …":"syncing …","synchron":"in sync","{} Änderungen warten auf Internet":"{} changes waiting for internet","Änderungen warten auf Internet":"Changes waiting for internet","Änderungen noch nicht hochgeladen":"Changes not uploaded yet","GitHub-Fehler":"GitHub error","Speichern nicht möglich:":"Cannot save:","Speichern, öffnen oder drucken":"Save, open or print","offline":"offline"
@@ -540,7 +541,7 @@ function entryFields(p,e){
   <div class="hint" id="${p}-prev"></div>
   <details id="${p}-ad" data-keep="ad" ${e.fz||e.ak||keepOpen('ad')?'open':''}><summary>Auto / Scheckheft<span class="dsum" id="${p}-adsum"></span></summary>
     <div class="row2"><div class="field"><label for="${p}-fz">Fahrzeug</label><select id="${p}-fz"><option value="">– keins –</option>${vehicles().filter(v=>v.a!==false||v.id===e.fz).map(v=>`<option value="${v.id}" ${v.id===e.fz?'selected':''}>${esc(v.n)}</option>`).join('')}</select></div>
-    <div class="field"><label for="${p}-ak">Art</label><select id="${p}-ak"><option value="">– keine –</option>${[...AK,...(e.ak==='Sprit'?['Sprit']:[])].map(a=>`<option ${a===e.ak?'selected':''}>${esc(a)}</option>`).join('')}</select></div></div>
+    <div class="field"><label for="${p}-ak">Art</label><select id="${p}-ak"><option value="">– keine –</option>${[...AK,...(e.ak==='Sprit'?['Sprit']:[])].map(a=>`<option ${a===e.ak?'selected':''}>${esc(a)}</option>`).join('')}<optgroup label="Anschaffung (zählt nicht zu den laufenden Kosten)">${ANS.map(a=>`<option value="${esc(a)}" ${a===e.ak?'selected':''}>${esc(a)}</option>`).join('')}</optgroup></select></div></div>
     <div class="field"><label for="${p}-km">Kilometerstand (optional)</label><input id="${p}-km" inputmode="numeric" autocomplete="off" value="${e.km!=null?e.km:''}"></div></details>
   <div class="field"><label>Kategorie</label><div id="${p}-kc">${chipsK(p)}</div></div>
   <details id="${p}-mo" data-keep="mo" ${(e.z&&e.z.length)||e.st||e.bl||keepOpen('mo')?'open':''}><summary>Zusatz, Steuer, Beleg<span class="dsum" id="${p}-mosum"></span></summary>
@@ -930,6 +931,9 @@ function ausgleichEntry(konto,ist,soll,d){
 
 /* --- Regelmäßig --- */
 const AK=['Inspektion','HU/TÜV','Reparatur','Reifen','Versicherung','Kfz-Steuer','Zubehör/Pflege','Parken/Maut','Sonstiges'];
+/* Anschaffung: zählt nicht zu den laufenden Kosten, wird in der Fahrzeugübersicht getrennt gezeigt (Phase 2) */
+const ANS=['Kaufpreis','Anschaffungsnebenkosten','Umbau/Investition','Außergewöhnliche Einmalzahlung'];
+const isAns=a=>ANS.includes(a);
 const SERVICE=['Inspektion','HU/TÜV','Reparatur','Reifen'];
 const IV={1:'monatlich',3:'vierteljährlich',6:'halbjährlich',12:'jährlich'};
 function ruleRow(r){
@@ -983,9 +987,12 @@ function spritCalc(vid){
     out.push({...x,liter,dk,days,l100:dk?liter/dk*100:null,ekm:dk?x.p/dk:null})});
   return out;
 }
+/* Reine Hilfen (Test: tests/tveh.js): laufende Kosten und Anschaffung trennen, Detailauswahl je Kostenart */
+function vehSplit(list){const sum=l=>l.reduce((t,i)=>t+i.b,0),run=list.filter(i=>!isAns(i.art)),ans=list.filter(i=>isAns(i.art));return{run,ans,tRun:sum(run),tAns:sum(ans),tAll:sum(list)}}
+function vehPick(items,d){return items.filter(i=>i.art===d.a&&(!d.y||i.d.startsWith(d.y))&&(!d.m||+i.d.slice(5,7)===d.m)).sort((a,b)=>a.d<b.d?1:a.d>b.d?-1:0)}
 function vehItems(v){
-  const items=[];(S.sprit.get(v.id)||[]).forEach(f=>items.push({d:f.d,art:'Sprit',b:f.p}));
-  S.asc.forEach(e=>{if(e.fz===v.id&&e.ak!=='Sprit'&&typOf(e)==='aus')items.push({d:e.d,art:e.ak||'Sonstiges',b:e.b})});
+  const items=[];(S.sprit.get(v.id)||[]).forEach(f=>items.push({d:f.d,art:'Sprit',b:f.p,sp:1,l:f.ppl?f.p/f.ppl:null,km:f.km}));
+  S.asc.forEach(e=>{if(e.fz===v.id&&e.ak!=='Sprit'&&typOf(e)==='aus'){const art=e.ak||'Sonstiges';items.push({d:e.d,art,b:e.b,i:e.i})}});
   return items;
 }
 const svEntries=v=>S.asc.filter(e=>e.fz===v.id&&e.ak!=='Sprit'&&typOf(e)==='aus');
@@ -1010,33 +1017,55 @@ V.auto=()=>{
 function autoUeb(v,items){
   const sv=S.sv,sel=sv.year,mode=sv.mode;
   const inY=items.filter(i=>sel==='all'||i.d.startsWith(sel));
-  const order=['Sprit',...AK],tot=inY.reduce((s,i)=>s+i.b,0);
+  const sp=vehSplit(inY),tot=sp.tRun;
+  const known=new Set(['Sprit',...AK,...ANS]),extra=[...new Set(items.map(i=>i.art))].filter(a=>!known.has(a));
+  const order=['Sprit',...AK,...extra];
   const sumBy=l=>{const m=new Map();l.forEach(i=>m.set(i.art,(m.get(i.art)||0)+i.b));return m};
   const km=spritCalc(v.id).filter(r=>(sel==='all'||r.d.startsWith(sel))&&r.dk).reduce((s,r)=>s+r.dk,0);
-  const months=monthsSpan(inY,sel),nYears=sel==='all'?Math.max(1,new Set(inY.map(i=>i.d.slice(0,4))).size):1;
-  const big=mode==='ges'?['Kosten gesamt',tot]:mode==='jaehr'?['Ø pro Jahr',tot/nYears]:['Ø pro Monat',tot/months];
+  const months=monthsSpan(sp.run,sel),nYears=sel==='all'?Math.max(1,new Set(sp.run.map(i=>i.d.slice(0,4))).size):1;
+  const big=mode==='ges'?['Laufende Kosten',tot]:mode==='jaehr'?['Ø pro Jahr (laufend)',tot/nYears]:['Ø pro Monat (laufend)',tot/months];
   const vt=v.typ||'Auto';
   const unassigned=S.asc.filter(e=>!e.fz&&(e.z||[]).includes(vt)&&typOf(e)==='aus'&&!(e.z||[]).includes('Fahrtkosten')&&lc(e.n)!=='tankstelle').length;
   let h=`<div class="card"><div class="seg" style="align-self:flex-start"><button class="${mode==='ges'?'on':''}" data-act="vMode" data-v="ges">Gesamt</button><button class="${mode==='jaehr'?'on':''}" data-act="vMode" data-v="jaehr">Jährlich</button><button class="${mode==='mon'?'on':''}" data-act="vMode" data-v="mon">Monatlich</button></div>
-  <div class="grid"><div><h3>${big[0]}</h3><div class="big">${eur(big[1])}</div></div><div><h3>Pro Kilometer</h3><div class="big">${km?nf.format(tot/km)+' €':'–'}</div><div class="small muted">${km?nf0.format(km)+' km laut Tankbuch':'Kilometerstände im Tankbuch fehlen'}</div></div></div></div>`;
-  const arts=order.filter(a=>items.some(i=>i.art===a));
+  <div class="grid"><div><h3>${big[0]}</h3><div class="big">${eur(big[1])}</div></div><div><h3>Pro Kilometer</h3><div class="big">${km?nf.format(tot/km)+' €':'–'}</div><div class="small muted">${km?nf0.format(km)+' km laut Tankbuch':'Kilometerstände im Tankbuch fehlen'}</div></div></div>${sp.ans.length?`<div class="list"><div class="kv"><span>Anschaffung</span><span class="num">${eur(sp.tAns)}</span></div><div class="kv"><span><b>Gesamt inkl. Anschaffung</b></span><span class="num" style="font-weight:600">${eur(sp.tAll)}</span></div></div>`:''}</div>`;
+  const runArts=order.filter(a=>items.some(i=>i.art===a)),ansArts=ANS.filter(a=>items.some(i=>i.art===a));
   if(!items.length)return h+'<div class="card empty">Noch keine Kosten für dieses Fahrzeug. Tankvorgänge kommen aus dem Tankbuch, alles andere aus Buchungen mit Fahrzeug und Art (Feld „Auto / Scheckheft“ beim Buchen).</div>';
+  const cell=(a,y,m,txt)=>`<td class="click" data-act="vCat" data-a="${esc(a)}"${y?` data-y="${y}"`:''}${m?` data-m="${m}"`:''}>${txt}</td>`;
   if(mode==='ges'){
-    const m=sumBy(inY),mx=Math.max(...m.values(),1),cnt=a=>inY.filter(i=>i.art===a).length;
-    h+=`<div class="card flat"><div class="list">${order.filter(a=>m.has(a)).map(a=>`<div class="kv"><span style="min-width:0"><b>${esc(a)}</b> <span class="muted small">${cnt(a)}×</span><span class="bar" style="display:block"><i style="display:block;width:${m.get(a)/mx*100}%"></i></span></span><span class="num" style="font-weight:600">${eur(m.get(a))} <span class="muted small">${tot?Math.round(m.get(a)/tot*100):0}%</span></span></div>`).join('')||'<div class="empty">Nichts im Zeitraum.</div>'}</div></div>`;
+    const m=sumBy(sp.run),ma=sumBy(sp.ans),mx=Math.max(...m.values(),1),cnt=(l,a)=>l.filter(i=>i.art===a).length;
+    h+=`<div class="card flat"><div class="list">${order.filter(a=>m.has(a)).map(a=>`<button class="kv" data-act="vCat" data-a="${esc(a)}"><span style="min-width:0"><b>${esc(a)}</b> <span class="muted small">${cnt(sp.run,a)}×</span><span class="bar" style="display:block"><i style="display:block;width:${m.get(a)/mx*100}%"></i></span></span><span class="num" style="font-weight:600">${eur(m.get(a))} <span class="muted small">${tot?Math.round(m.get(a)/tot*100):0}%</span></span></button>`).join('')||'<div class="empty">Nichts im Zeitraum.</div>'}</div></div>`;
+    if(sp.ans.length)h+=`<div class="card flat"><div style="padding:12px 14px"><h3>Anschaffung</h3></div><div class="list">${ANS.filter(a=>ma.has(a)).map(a=>`<button class="kv" data-act="vCat" data-a="${esc(a)}"><span style="min-width:0"><b>${esc(a)}</b> <span class="muted small">${cnt(sp.ans,a)}×</span></span><span class="num" style="font-weight:600">${eur(ma.get(a))}</span></button>`).join('')}</div></div>`;
   }else if(mode==='jaehr'){
     const ys=[...new Set(items.map(i=>i.d.slice(0,4)))].sort().reverse().slice(0,8).reverse();
     const by=new Map(ys.map(y=>[y,sumBy(items.filter(i=>i.d.startsWith(y)))]));
-    h+=`<div class="card flat"><div class="tbl"><table><thead><tr><th>Art</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${arts.map(a=>`<tr><td>${esc(a)}</td>${ys.map(y=>`<td>${by.get(y).has(a)?nf0.format(by.get(y).get(a)):'–'}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><td>Summe</td>${ys.map(y=>`<td>${nf0.format([...by.get(y).values()].reduce((s,x)=>s+x,0))}</td>`).join('')}</tr></tfoot></table></div></div>`;
+    const yRun=y=>runArts.reduce((t,a)=>t+(by.get(y).get(a)||0),0),yAns=y=>ansArts.reduce((t,a)=>t+(by.get(y).get(a)||0),0);
+    const row=(a)=>`<tr><td>${esc(a)}</td>${ys.map(y=>by.get(y).has(a)?cell(a,y,0,nf0.format(by.get(y).get(a))):'<td>–</td>').join('')}</tr>`;
+    h+=`<div class="card flat"><div class="tbl"><table><thead><tr><th>Art</th>${ys.map(y=>`<th>${y}</th>`).join('')}</tr></thead><tbody>${runArts.map(row).join('')}</tbody><tfoot><tr><td>Laufend</td>${ys.map(y=>`<td>${nf0.format(yRun(y))}</td>`).join('')}</tr></tfoot>${ansArts.length?`<tbody>${ansArts.map(row).join('')}</tbody><tfoot><tr><td>Gesamt inkl. Anschaffung</td>${ys.map(y=>`<td>${nf0.format(yRun(y)+yAns(y))}</td>`).join('')}</tr></tfoot>`:''}</table></div></div>`;
   }else if(sel==='all'){
-    const m=sumBy(inY);
-    h+=`<div class="card flat"><div class="list">${order.filter(a=>m.has(a)).map(a=>`<div class="kv"><span><b>${esc(a)}</b></span><span class="num" style="font-weight:600">${eur(m.get(a)/months)} <span class="muted small">pro Monat</span></span></div>`).join('')}</div></div><div class="small muted">Durchschnitt über ${months} Monate seit der ersten Kostenbuchung.</div>`;
+    const m=sumBy(sp.run);
+    h+=`<div class="card flat"><div class="list">${order.filter(a=>m.has(a)).map(a=>`<button class="kv" data-act="vCat" data-a="${esc(a)}"><span><b>${esc(a)}</b></span><span class="num" style="font-weight:600">${eur(m.get(a)/months)} <span class="muted small">pro Monat</span></span></button>`).join('')}</div></div><div class="small muted">Durchschnitt der laufenden Kosten über ${months} Monate seit der ersten Kostenbuchung.</div>`;
   }else{
     const by=[];for(let i=1;i<=12;i++)by.push(sumBy(inY.filter(x=>+x.d.slice(5,7)===i)));
-    h+=`<div class="card flat"><div class="tbl"><table><thead><tr><th>Art</th>${MON.map(x=>`<th>${x}</th>`).join('')}<th>Summe</th><th>Ø/Monat</th></tr></thead><tbody>${arts.map(a=>{const t=by.reduce((s,m)=>s+(m.get(a)||0),0);return `<tr><td>${esc(a)}</td>${by.map(m=>`<td>${m.has(a)?nf0.format(m.get(a)):'–'}</td>`).join('')}<td>${nf0.format(t)}</td><td>${nf.format(t/months)}</td></tr>`}).join('')}</tbody><tfoot><tr><td>Summe</td>${by.map(m=>`<td>${nf0.format([...m.values()].reduce((s,x)=>s+x,0))}</td>`).join('')}<td>${nf0.format(tot)}</td><td>${nf.format(tot/months)}</td></tr></tfoot></table></div></div>`;
+    const ansA=ansArts.filter(a=>inY.some(i=>i.art===a));
+    const mRun=m=>runArts.reduce((t,a)=>t+(m.get(a)||0),0),mAns=m=>ansA.reduce((t,a)=>t+(m.get(a)||0),0);
+    const row=(a,avg)=>{const t=by.reduce((s,m)=>s+(m.get(a)||0),0);return `<tr><td>${esc(a)}</td>${by.map((m,k)=>m.has(a)?cell(a,'',k+1,nf0.format(m.get(a))):'<td>–</td>').join('')}<td>${nf0.format(t)}</td><td>${avg?nf.format(t/months):'–'}</td></tr>`};
+    h+=`<div class="card flat"><div class="tbl"><table><thead><tr><th>Art</th>${MON.map(x=>`<th>${x}</th>`).join('')}<th>Summe</th><th>Ø/Monat</th></tr></thead><tbody>${runArts.map(a=>row(a,true)).join('')}</tbody><tfoot><tr><td>Laufend</td>${by.map(m=>`<td>${nf0.format(mRun(m))}</td>`).join('')}<td>${nf0.format(tot)}</td><td>${nf.format(tot/months)}</td></tr></tfoot>${ansA.length?`<tbody>${ansA.map(a=>row(a,false)).join('')}</tbody><tfoot><tr><td>Gesamt inkl. Anschaffung</td>${by.map(m=>`<td>${nf0.format(mRun(m)+mAns(m))}</td>`).join('')}<td>${nf0.format(sp.tAll)}</td><td></td></tr></tfoot>`:''}</table></div></div>`;
   }
   if(unassigned)h+=`<div class="banner"><b>${unassigned} ältere Buchungen mit Zusatz „${esc(vt)}“ sind noch keinem Fahrzeug zugeordnet.</b><div class="small muted">Sie fehlen in dieser Übersicht. Im Scheckheft kannst du sie zuordnen.</div><div class="btns"><button class="btn sm" data-act="vTab" data-v="scheck">Zum Scheckheft</button></div></div>`;
   return h;
+}
+/* Detailansicht einer Kostenart (Fenster): alle Buchungen, neueste zuerst, antippen zum Bearbeiten. Zustand in S.vdet */
+function vDetailOpen(){
+  const d=S.vdet;if(!d)return;
+  const v=vehicles().find(x=>x.id===d.vid);if(!v){S.vdet=null;return}
+  const list=vehPick(vehItems(v),d),sum=list.reduce((t,i)=>t+i.b,0);
+  const per=(d.m?MONL[d.m-1]+' ':'')+(d.y||'Alle Jahre');
+  const rows=list.map(i=>{const e=i.i?S.byId.get(i.i):null;if(e)return rowHTML(e);
+    return i.sp?`<button class="row" data-act="sEdit" data-d="${esc(i.d)}"><span class="d">${pds(i.d)}</span><span class="mid"><b>Tanken</b><span class="sb"><small>${i.l?nf.format(i.l)+' Liter':''}${i.km!=null?(i.l?' · ':'')+nf0.format(i.km)+' km':''}</small></span></span><span class="amt neg">${sgn(-i.b)}</span></button>`:''}).join('');
+  openModal(`<h2>${esc(d.a)} · ${esc(v.n)}</h2><div class="small muted"><span>${esc(per)}</span> · <span>neueste zuerst</span></div>
+  <div class="grid"><div><h3>Summe</h3><div class="big">${eur(sum)}</div></div><div><h3>Buchungen</h3><div class="big">${list.length}</div></div></div>
+  <div class="card flat"><div class="list">${rows||'<div class="empty">Keine Buchungen.</div>'}</div></div>
+  <div class="btns"><button class="btn" type="button" data-act="close">Schließen</button></div>`);
 }
 function nextDue(v,a,e){const iv=(v.iv||{})[a]||(a==='HU/TÜV'?{m:24}:{});if(!e||!(iv.m||iv.km))return{txt:''};let parts=[],late=false;
   if(iv.m){const nx=addM(e.d,iv.m,+e.d.slice(8,10)),dd=Math.round((new Date(nx)-new Date(today()))/864e5);late=dd<0;parts.push('nächste '+pd(nx)+(dd<0?' (überfällig seit '+(-dd)+' Tagen)':dd<=60?' (in '+dd+' Tagen)':''))}
@@ -1107,7 +1136,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.146',APP_DATE='10.12.2026';
+const APP_VER='4.147',APP_DATE='10.12.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1119,7 +1148,7 @@ V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}<div
 /* ---------- Modale Fenster ---------- */
 let MH=false,MI=false;
 function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open');if(!MH){try{history.pushState({hbm:1},'');MH=true}catch(e){}}updDsum()}
-function closeRaw(){$('#modal').classList.remove('open');$('#sheet').innerHTML='';if(S.pending){S.pending=false;refresh()}}
+function closeRaw(){S.vdet=null;$('#modal').classList.remove('open');$('#sheet').innerHTML='';if(S.pending){S.pending=false;refresh()}}
 function closeModal(){closeRaw();if(MH){MH=false;if(history.state&&history.state.hbm){MI=true;history.back()}}}
 window.addEventListener('popstate',()=>{if(MI){MI=false;return}if(MH){MH=false;closeRaw()}});
 const btnRow=(del,extra)=>`<div class="btns"><button class="btn pri" type="submit" style="flex:1">Speichern</button><button class="btn" type="button" data-act="close">Abbrechen</button>${del?`<button class="btn dng" type="button" data-act="${del}" data-confirm="1">Löschen</button>`:''}${extra||''}</div>`;
@@ -1385,7 +1414,7 @@ function backup(){const o={config:CFG(),schnell:QK(),buchungen:S.asc,sprit:Objec
 /* ---------- Aktionen ---------- */
 const A={
   go:t=>go(t.dataset.v),
-  close:()=>closeModal(),
+  close:()=>{if(S.vdet&&$('[data-form=entryEdit]')){vDetailOpen();return}closeModal()},
   kt:t=>{const p=t.dataset.p,v=t.dataset.v,cur=activeKats(FC[p].k).find(k=>k.n===FC[p].k);FC[p].t=v;if(cur&&KGRP(cur.typ)!==v)FC[p].k='';FC[p].touched=true;$('#'+p+'-kc').innerHTML=chipsK(p)},
   ck:t=>{const p=t.dataset.p;FC[p].k=t.dataset.v;FC[p].touched=true;$('#'+p+'-kc').innerHTML=chipsK(p)},
   cz:t=>{const p=t.dataset.p,s=FC[p].z,v=t.dataset.v;s.has(v)?s.delete(v):s.add(v);FC[p].touched=true;$('#'+p+'-zc').innerHTML=chipsZ(p)},
@@ -1415,7 +1444,7 @@ const A={
   chkEdit:t=>modalEntry(t.dataset.id),
   dstep:t=>stepDate(t.dataset.p,t.dataset.u,+t.dataset.n),
   dtoday:t=>{setDate(t.dataset.p,today());updPrev(t.dataset.p);if(t.dataset.p==='s')serPrev()},
-  entryDel:t=>{if(t.dataset.confirm==='1'){t.dataset.confirm='2';t.textContent='Wirklich löschen?';return}removeEntry($('[data-form=entryEdit]').dataset.id);closeModal();toast('Buchung gelöscht')},
+  entryDel:t=>{if(t.dataset.confirm==='1'){t.dataset.confirm='2';t.textContent='Wirklich löschen?';return}removeEntry($('[data-form=entryEdit]').dataset.id);if(S.vdet)vDetailOpen();else closeModal();toast('Buchung gelöscht')},
   bMore:()=>{S.bf.lim+=150;fillBuchungen()},
   bReset:()=>{S.bf={from:'',to:'',q:'',konto:'',cat:'',st:false,lim:150};render()},
   aMode:t=>{S.av.mode=t.dataset.v;render()},
@@ -1454,7 +1483,7 @@ const A={
     if(t.dataset.confirm==='1'){t.dataset.confirm='2';t.textContent='Wirklich löschen?';return}
     CFG().konten=konten().filter(x=>x!==k);saveCfg();closeModal();refresh()},
   catTog:t=>{const k=CFG()[t.dataset.l].find(x=>x.n===t.dataset.n);k.a=k.a===false?true:false;saveCfg();refresh()},
-  autoLogClear:()=>{try{localStorage.removeItem('hb-autolog')}catch(e){}bellOpen('a');bellUpdate()},vTab:t=>{S.sv.tab=t.dataset.v;render()},dgMode:t=>{S.sv.dg=t.dataset.v;render()},vMode:t=>{S.sv.mode=t.dataset.v;render()},svArt:t=>{S.sv.art=t.dataset.v;render()},
+  autoLogClear:()=>{try{localStorage.removeItem('hb-autolog')}catch(e){}bellOpen('a');bellUpdate()},vTab:t=>{S.sv.tab=t.dataset.v;render()},dgMode:t=>{S.sv.dg=t.dataset.v;render()},vMode:t=>{S.sv.mode=t.dataset.v;render()},vCat:t=>{const v=curVeh();if(!v)return;const sel=S.sv.year;S.vdet={vid:v.id,a:t.dataset.a,y:t.dataset.y||(sel!=='all'?sel:''),m:+t.dataset.m||0};vDetailOpen()},svArt:t=>{S.sv.art=t.dataset.v;render()},
   svNext:t=>{const v=curVeh(),a=t.dataset.a,iv=(v.iv||{})[a]||(a==='HU/TÜV'?{m:24}:{});const e=(S.asc.filter(x=>x.fz===v.id&&x.ak===a).slice(-1)[0]);const nx=nextDue(v,a,e);
     openModal(`<h2>${esc(a)} · ${esc(v.n)}</h2><div class="small" style="margin-bottom:8px">${e?'Zuletzt: <b>'+pd(e.d)+'</b>'+(e.km?' bei '+nf0.format(e.km)+' km':''):'Noch kein Eintrag.'}</div>${nx.txt?`<div class="${nx.late?'neg':''}" style="margin-bottom:10px"><b>${nx.txt}</b></div>`:''}<form data-form="ivSave" data-a="${esc(a)}" style="display:flex;flex-direction:column;gap:12px">${fld('iv-m','Alle … Monate',iv.m||'','inputmode="numeric"')}${fld('iv-k','Oder alle … km',iv.km||'','inputmode="numeric"')}<div class="btns"><button class="btn pri" type="submit" style="flex:1">Speichern</button><button class="btn" type="button" data-act="close">Schließen</button></div></form><div class="hint">Die App rechnet vom letzten Eintrag dieser Art. HU/TÜV ist auf 24 Monate voreingestellt.</div>`)},
   svNew:()=>modalNewEntry({fz:curVeh().id,ak:'Inspektion',z:[curVeh().typ||'Auto']}),
@@ -1508,7 +1537,7 @@ const FORMS={
     toast('Getankt: '+eur(o.p)+' · '+nf.format(o.p/o.ppl)+' l',{label:'Rückgängig',fn:()=>undoEntry(e.i)});$('#t-p').focus();
   },
   entryNew:()=>{const e=readEntry('m');if(!e)return;try{localStorage.setItem('hb-von',e.v)}catch(x){}addEntry(e);closeModal();toast('Gebucht: '+eur(e.b))},
-  entryEdit:f=>{const e=readEntry('m',f.dataset.id);if(!e)return;updateEntry(e);closeModal();toast('Gespeichert')},
+  entryEdit:f=>{const e=readEntry('m',f.dataset.id);if(!e)return;updateEntry(e);if(S.vdet)vDetailOpen();else closeModal();toast('Gespeichert')},
   ruleSave:f=>{
     const id=f.dataset.id,typ=f.dataset.typ,b=parseNum($('#r-b').value);if(isNaN(b)){toast('Bitte einen Betrag angeben');return}
     const old=id?CFG().regeln.find(r=>r.id===id):null;

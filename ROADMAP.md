@@ -28,6 +28,7 @@ Wird bei jeder Auslieferung aktuell gehalten (siehe AI_RULES.md, Abschnitt 14).
 - Offen: Gate.io EU liefert Euro-Einzahlungen (SEPA) nicht über die Wallet-Schnittstelle. Prüfen, ob es dafür eine Fiat-Abfrage gibt, damit der Euro-Ausgleich ganz entfällt.
 - ✅ 4.144: Gate.io EU: Zeitstempel auch bei der Zeitabfrage, Zeitabfrage optional.
 - ✅ 4.143: Gate.io EU als eigene Börse (api.gateeu.com), Proxy-Pfad /ge/.
+- ✅ 4.147: Auto-Kosten: Detailliste je Kostenart (antippen, bearbeiten, löschen), Anschaffungskosten getrennt von den laufenden Kosten.
 - ✅ 4.146: Proxy für Börsen: „Worker prüfen“ (Versionsabfrage), Link zu Cloudflare, Hinweis nach App-Updates; Worker-Datei heißt crypto-proxy.js.
 - Offen: Börse eines bestehenden Eintrags nachträglich umstellen (z. B. Gate.io zu Gate.io EU), ohne neuen Eintrag anzulegen.
 - ✅ 4.142: Börse beim Anlegen per API verbinden, Proxy global unter Mehr, Schutz vor falschem Schlüssel-Platz (zweite Gate.io-Börse).
@@ -154,3 +155,8 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Offen: Lücken in archivierten Wallets werden nicht geprüft (z. B. Atomic Wallet ADA 16,75, das im Atomic Stake liegt). Binance Stake: 54 ADA sind ein Excel-Rest ohne Herkunft, frei verfügbar sind nur 0,18 ADA. Prüfen ist bei vielen offenen Lücken langsam (ca. 0,5 s).
 - 4.139: Automatische Coin-Zuordnung (Warteschlange mit Warten bei CoinGecko-Limit), Verläufe gesammelt laden. Offen: Vorschläge liegen nur auf dem Gerät (`kb-czs`); Zuordnung über Contract-Adresse für Token statt Kürzel.
 - 4.140 (Haushalt): Anlagekonten mit aktuellem Wert (`konto.mw`, `konto.anl`), nicht gebucht, zählt ins Vermögen. Offen: Krypto-Portfoliowert automatisch als Wert eines Haushalt-Anlagekontos übernehmen.
+
+## Finanzplaner (Plan, Stand 10.12.2026)
+- Phase 0 (Bestandsaufnahme) liegt als PHASE0_Bestandsaufnahme_Finanzplaner.md vor. Haushaltsbuch Phase 1 und 2 sind mit 4.147 umgesetzt. Phase 3 (Test im Alltag: Sync, Sicherung, Handy/PC) ist der Freigabepunkt, danach beginnt der Finanzplaner mit Phase 4.
+- Offen, Entscheidung nötig: Datenablage des Finanzplaners (Empfehlung: im Haushalts-Repo unter data/finanz/), Modul-Wechsel in der Kopfzeile, Erinnerungen nur beim App-Start oder echte Benachrichtigungen.
+- Offen: Anschaffung auch in der allgemeinen Auswertung trennen (derzeit nur in der Fahrzeugübersicht). Tests in die Workflows einbinden (tests/tmerge.js, tests/tveh.js).

@@ -1,5 +1,16 @@
 [
  {
+  "v": "4.147",
+  "d": "10.12.2026",
+  "neu": [
+   "Auto, Kosten: Jede Kostenart ist antippbar und öffnet eine Liste aller zugehörigen Buchungen (neueste zuerst, mit Summe). Auch die Zellen der Jahres- und Monatstabelle öffnen die Liste für dieses Jahr bzw. diesen Monat. Eine Buchung antippen zum Ansehen, Bearbeiten oder Löschen, danach bist du wieder in der Liste. Tankvorgänge öffnen das Tankbuch-Formular",
+   "Auto, Anschaffung: Neue Arten „Kaufpreis“, „Anschaffungsnebenkosten“, „Umbau/Investition“ und „Außergewöhnliche Einmalzahlung“ (beim Buchen unter „Art“). Sie zählen nicht zu den laufenden Kosten. Die Übersicht zeigt „Laufende Kosten“, „Anschaffung“ und „Gesamt inkl. Anschaffung“ getrennt, Durchschnitte und Kosten pro Kilometer beruhen nur auf den laufenden Kosten"
+  ],
+  "fix": [
+   "Auto, Kostenübersicht: Buchungen mit einer Art, die nicht in der Liste stand, fehlten in der Aufstellung, obwohl sie in der Summe mitzählten. Sie erscheinen jetzt auch in der Liste"
+  ]
+ },
+ {
   "v": "4.146",
   "d": "10.12.2026",
   "neu": [
