@@ -1,5 +1,19 @@
 [
  {
+  "v": "4.148",
+  "d": "11.12.2026",
+  "neu": [
+   "Finanzplan: Neues drittes Modul mit eigener Seite (finanz.html). Bereiche: Übersicht, Plan (Einnahmen und Ausgaben), Ziele, Investieren und Mehr. Ziele, Investitionen, Rücklagen, Finanzierungen, Szenarien sowie Steuern und Inflation folgen in den nächsten Updates",
+   "Finanzplan, Plan: Planpositionen für Einnahmen und Ausgaben, einmalig, wöchentlich, monatlich, vierteljährlich, halbjährlich oder jährlich, mit Beginn und Ende. Alles wird auf einen Monatswert umgerechnet, Einmaliges steht getrennt",
+   "Finanzplan, Zuordnung: Regelmäßige Buchungen aus dem Haushaltsbuch lassen sich einer Planposition zuordnen (Suche, Mehrfachauswahl, schon zugeordnete sind markiert). Die Beträge folgen live dem Haushaltsbuch. Ändert oder löscht du dort eine Regel, zeigt der Plan eine Warnung und du kannst die Änderung übernehmen. Es entstehen weder Kopien noch Buchungen",
+   "Modul-Menü: Der Knopf oben rechts („Haushalt ▾“, „Krypto ▾“, „Finanzplan ▾“) wechselt zwischen den drei Modulen und merkt sich das zuletzt benutzte",
+   "Sicherung: Enthält jetzt auch die Daten des Finanzplans. Beim Wiederherstellen werden nur Finanzplan-Dokumente zurückgeschrieben, die in der Sicherung stehen"
+  ],
+  "fix": [
+   "Das Krypto-Buch verweigert jetzt auch ein Repository, das Finanzplan-Daten enthält (wie schon bei Haushaltsbuch-Daten)"
+  ]
+ },
+ {
   "v": "4.147",
   "d": "10.12.2026",
   "neu": [

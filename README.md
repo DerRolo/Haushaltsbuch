@@ -476,3 +476,11 @@ Neue Börse „Gate.io EU“ (eigene Adresse api.gateeu.com, eigener Schlüssel-
 
 ### 4.142
 Börse beim Anlegen per API verbinden, Proxy global unter Mehr, Schutz vor falschem Schlüssel-Platz (zweite Gate.io-Börse), Gate.io-Fehler mit Begründung der Börse.
+
+
+## Finanzplan (ab 4.148)
+- Eigene Seite `www/finanz.html`, erreichbar über den Modul-Knopf oben rechts („Haushalt ▾“ / „Krypto ▾“ / „Finanzplan ▾“).
+- Die Daten liegen im selben GitHub-Repository wie das Haushaltsbuch unter `data/finanz/` (derzeit `finanz/plan`). Aus dem Haushaltsbuch wird nur gelesen (`fp-read.js` erlaubt Schreiben ausschließlich unter `finanz/`). Das Krypto-Buch verweigert ein Repository mit Finanzplan-Daten.
+- Rechenlogik ohne Oberfläche: `fp-core.js` (Umrechnung, Zuordnung, Übersicht), `fp-data.js` (Schema, Migration), `fp-read.js` (Zugriffsschutz). Tests: `tests/tfp.js`.
+- Bildschirmtests mit jsdom (`npm i jsdom`, dann `node tests/tfz.js` und `node tests/thb.js`). Ohne jsdom werden sie übersprungen.
+- Die Sicherung des Haushaltsbuchs enthält die Finanzplan-Dokumente. Beim Wiederherstellen werden nur Dokumente zurückgeschrieben, die in der Sicherung stehen.

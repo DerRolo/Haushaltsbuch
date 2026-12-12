@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><script src="theme.js"></script><script>try{localStorage.setItem('last-app','finanz')}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0E6B5B"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;700&display=swap"><title>Finanzplan</title>
+<style>
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html,body{margin:0}body{font:14px/1.45 system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}#fab{position:fixed;right:16px;bottom:calc(72px + env(safe-area-inset-bottom,0px));z-index:24;border-radius:999px;padding:13px 24px;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.28)}#fab[hidden]{display:none}@media(min-width:860px){#fab{bottom:24px}.btn.pri.dis{opacity:.45;filter:grayscale(1)}}
+.ktype{display:flex;width:100%;margin-bottom:8px}.ktype button{flex:1}
+.bell{position:relative;display:inline-flex;align-items:center;padding:5px 9px}.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#d93025;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding:0 4px}.bdg[hidden]{display:none}.nti{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.nti.new{background:rgba(217,48,37,.07)}.nti .nd{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:transparent}.nti.new .nd{background:#d93025}.nti small{display:block;color:var(--muted)}
+.dsum{display:block;margin-top:3px;font-weight:400}.dsum:empty{display:none}details[open] .dsum{display:none}.mini{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:rgba(14,107,91,.12);color:var(--accent,#0e6b5b);margin:0 4px 2px 0}
+.qv{display:flex;flex-wrap:wrap;gap:6px}.qd{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center}.qd .qm{flex:1;min-width:0}.qd .qm small{display:block;color:var(--muted)}.qd .qa{font-weight:700;white-space:nowrap}.qmiss{color:#b26a00;font-size:12px}
+
+/* Layout: schmale Spalte (max 760px), Kopfzeile mit Vermögen, Tab-Leiste unten am Handy / oben am PC, Formulare als Bottom-Sheet */
+:root{
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#15201C; --muted:#5E6B66; --line:#DCE2DF;
+  --accent:#0E6B5B; --accent-ink:#FFFFFF; --soft:#E4EEEB; --pos:#16794A; --neg:#B23A2E; --warn:#9A6A12;
+  --c1:#0E6B5B; --c2:#2F5FA8; --c3:#B7791F; --c4:#8A4F9E; --scrim:rgba(10,20,16,.45);
+  --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F1412; --surface:#171E1B; --ink:#E5ECE8; --muted:#97A39E; --line:#2A3430;
+  --accent:#4DBFA3; --accent-ink:#0B1411; --soft:#1F2C28; --pos:#5CCB93; --neg:#F0877B; --warn:#E0B05A;
+  --c1:#4DBFA3; --c2:#7FA6E8; --c3:#E0B05A; --c4:#C79AD8; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1412; --surface:#171E1B; --ink:#E5ECE8; --muted:#97A39E; --line:#2A3430;
+  --accent:#4DBFA3; --accent-ink:#0B1411; --soft:#1F2C28; --pos:#5CCB93; --neg:#F0877B; --warn:#E0B05A;
+  --c1:#4DBFA3; --c2:#7FA6E8; --c3:#E0B05A; --c4:#C79AD8; --scrim:rgba(0,0,0,.6); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 84px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+#app{max-width:760px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:14px 0 10px;border-bottom:1px solid var(--line)}
+header.top h1{font:700 20px/1.1 var(--f-head);margin:0;letter-spacing:-.01em}
+header.top .sum{font:500 12px var(--f-body);color:var(--muted);margin-top:3px}
+header.top .sum b{font-family:var(--f-head);font-size:15px;color:var(--ink);font-variant-numeric:tabular-nums}
+.sync{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--pos);display:inline-block}
+.sync.wait i{background:var(--warn)}
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:25;background:var(--surface);border-top:1px solid var(--line);display:flex;overflow-x:auto;padding:0 max(8px,env(safe-area-inset-left,0px)) env(safe-area-inset-bottom,0px) max(8px,env(safe-area-inset-right,0px));scrollbar-width:none}
+nav.tabs button{flex:1 0 auto;min-width:76px;border:0;background:none;padding:13px 10px;font-weight:500;color:var(--muted);border-top:2px solid transparent;white-space:nowrap}
+nav.tabs button.on{color:var(--accent);border-top-color:var(--accent)}
+@media (min-width:860px){
+  nav.tabs{position:static;border:0;border-bottom:1px solid var(--line);background:none;padding:0;margin:0 auto;max-width:760px}
+  nav.tabs button{border-top:0;border-bottom:2px solid transparent;margin-bottom:-1px}
+  nav.tabs button.on{border-bottom-color:var(--accent)}
+  body{padding-block:0 40px}
+}
+main{padding:16px 0 8px;display:flex;flex-direction:column;gap:16px}
+h2{font:700 16px/1.2 var(--f-head);margin:0}
+h3{font:600 12px/1.2 var(--f-body);text-transform:uppercase;letter-spacing:.07em;color:var(--muted);margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:12px;min-width:0}
+.card.flat{padding:0;gap:0;overflow:hidden}
+.muted{color:var(--muted)} .small{font-size:12px}
+.pos{color:var(--pos)} .neg{color:var(--neg)}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.big{font:700 24px/1.1 var(--f-head);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.field label{font-size:12px;color:var(--muted);font-weight:500}
+input,select,textarea{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 11px;width:100%;min-width:0;min-height:42px}
+input[type=checkbox]{width:auto;min-height:0}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.amt-in{font:700 22px var(--f-head);font-variant-numeric:tabular-nums}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:420px){.row2.keep{grid-template-columns:1fr 1fr}}
+.btn{border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:10px 14px;font-weight:600;min-height:42px}
+.btn.pri{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.dng{color:var(--neg)}
+.btn.sm{padding:6px 10px;min-height:32px;font-size:12px}
+.btn.ghost{background:none}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 11px;font-size:13px;min-height:32px}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.chip.tpl{background:var(--surface);text-align:left;line-height:1.2}
+.chip.tpl small{display:block;color:var(--muted);font-size:11px}
+.grp{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;margin:2px 0 -2px}
+.list{display:flex;flex-direction:column}
+.row{display:grid;grid-template-columns:48px 1fr auto;gap:10px;align-items:center;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:10px 14px;min-width:0}
+.list>.row:first-child{border-top:0}
+.row .d{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.row .mid{min-width:0;display:flex;flex-direction:column}
+.row .mid b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .mid small{color:var(--muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.row .amt{font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.kv{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;padding:10px 14px;border-top:1px solid var(--line);width:100%;background:none;border-left:0;border-right:0;border-bottom:0;text-align:left}
+.list>.kv:first-child{border-top:0}
+.tag{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;background:var(--soft);color:var(--ink);margin-right:4px}
+.tag.st{background:var(--accent);color:var(--accent-ink)}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--surface);flex-wrap:wrap}
+.seg button{border:0;background:none;padding:7px 12px;font-weight:500;color:var(--muted)}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.bar{height:6px;background:var(--soft);border-radius:3px;overflow:hidden;margin-top:5px}
+.bar i{display:block;height:100%;background:var(--accent)}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;text-align:right;border-top:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left}
+th{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;border-top:0}
+tr.click{cursor:pointer} tr.click:hover td{background:var(--soft)}
+tfoot td{font-weight:700}
+.bar-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.banner{background:var(--soft);border:1px solid var(--accent);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.empty{padding:22px 14px;text-align:center;color:var(--muted)}
+#modal{position:fixed;inset:0;z-index:40;background:var(--scrim);display:none;align-items:flex-end;justify-content:center}
+#modal.open{display:flex}
+#modal .sheet{background:var(--surface);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+@media (min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:14px}}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;z-index:50;font-weight:500;max-width:90%;display:none}
+#toast.on{display:block}
+#toast .tbtn{background:none;border:0;color:inherit;text-decoration:underline;font-weight:700;margin-left:14px;padding:4px 2px;cursor:pointer}
+.dtrow{display:flex;gap:4px;align-items:stretch}.dtrow input{flex:1;min-width:0;text-align:center;padding-left:2px;padding-right:2px;font-size:14px}.dtrow .btn{min-width:28px;padding:0 4px;min-height:0;font-size:16px}
+.dt3{display:grid;grid-template-columns:1.45fr 1fr 1fr;gap:6px}.dcol{display:flex;gap:2px;align-items:stretch;min-width:0}.dcol input{flex:1;min-width:0;width:100%;text-align:center;padding:0 2px;font-size:15px}.dcol .btn{min-width:26px;padding:0 3px;min-height:38px;font-size:17px;line-height:1}
+.lnk{background:none;border:0;color:var(--accent);font-size:12px;font-weight:600;padding:0 0 0 6px;text-decoration:underline}
+.ibtn{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font:italic 700 15px Georgia,serif;padding:0;margin-left:auto;cursor:pointer;flex:none}
+h3 .ibtn,h2 .ibtn{margin-left:8px;vertical-align:middle}h3:has(.ibtn),h2:has(.ibtn){display:flex;align-items:center;gap:6px}h3 .ibtn,h2 .ibtn{margin-left:auto}
+.tabinfo{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px}
+.infotxt p,.infotxt h3{margin:0 0 10px}.infotxt h3{margin-top:14px;font-size:15px}
+.ex{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}.exr{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.exv{flex:none;min-width:96px;max-width:110px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-weight:600;background:var(--surface)}.exa{color:var(--muted)}
+.acw{position:relative}
+.ac{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:2px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-height:260px;overflow:auto}
+.aci{padding:9px 12px;font-size:14px;cursor:pointer}.aci.on{background:var(--accent);color:var(--accent-ink)}
+#banner:empty{display:none}.segrow .seg{flex-wrap:nowrap}.segrow .seg button{padding:8px 9px;font-size:13px;white-space:nowrap}.segrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.segrow .seg.ic{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:1;min-width:0}.segrow .seg.ic button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;font-size:11.5px;line-height:1.2}.seg.ic button i{font-style:normal;font-size:17px;line-height:1.2}.soon{margin:0 0 10px}.soon .chip{font-size:12px;padding:5px 10px}.soonl{margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;gap:3px}.soonl[hidden]{display:none}
+.chkr{display:flex;align-items:baseline;gap:8px;padding:3px 0}.chkr>.small{flex:1;min-width:0}.chkn{flex:none;width:18px;height:18px;border-radius:50%;background:var(--soft);font-size:11px;display:inline-flex;align-items:center;justify-content:center}.btabs{margin-bottom:10px;flex-wrap:nowrap;overflow-x:auto}.btabs .chip{flex:none}.btabs .z{opacity:.55}.btn.ok{color:var(--pos);border-color:var(--pos)}.btn.del{color:var(--neg);border-color:var(--neg)}.btn.edt{color:#b45309;border-color:#d97706}.bkr{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}.bkr:first-of-type{border-top:0}.btn svg{vertical-align:-3px}
+.rwrap{display:flex;align-items:center;border-top:1px solid var(--line)}.rwrap .row{border-top:0;flex:1;min-width:0}.rwrap .btn{margin-right:10px;flex:none}
+@media(max-width:600px){.rwrap .ut{display:none}.rwrap .btn{padding:8px 11px;margin-right:8px}}
+.hint{font-size:12px;color:var(--muted);min-height:16px}
+svg text{fill:var(--muted);font:10px var(--f-body)}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+details{border:1px solid var(--line);border-radius:8px;padding:9px 11px;background:var(--bg)}
+details[open]{display:flex;flex-direction:column;gap:10px}
+summary{cursor:pointer;font-weight:500}
+@media (prefers-reduced-motion:no-preference){.chip,.btn{transition:background .12s}}
+.chips .ibtn{margin-left:2px}.chips.mb .chip{padding:6px 8px;font-size:12.5px;white-space:nowrap}
+header.top .btn{white-space:nowrap}.gear{display:inline-flex;align-items:center;padding:5px 9px}header.top>div:first-child{min-width:0}
+.row .mid .sb{display:flex;flex-wrap:wrap;align-items:center;gap:2px 0;min-width:0}.row .mid .sb small{flex:0 1 auto;margin-right:6px}.row .mid .sb .tag{margin:0 4px 0 0}
+.vers{padding:14px;text-align:center;font-size:12px;color:var(--muted)}
+
+.tag.warn{background:none;border:1px solid var(--warn);color:var(--warn)}
+.kv.dis{pointer-events:none}
+</style></head>
+<body>
+<div id="app">
+  <header class="top">
+    <div><h1>Finanzplan</h1><div class="sum" id="hsum">Lade Daten …</div></div>
+    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+      <div class="sync wait" id="sync"><i></i><span>verbinde …</span></div>
+      <div style="display:flex;gap:6px;align-items:center"><button class="btn sm ghost" data-act="modMenu" aria-label="Modul wählen" title="Modul wählen">Finanzplan ▾</button><button class="btn sm ghost gear" data-act="info" aria-label="Info" title="Info"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div>
+    </div>
+  </header>
+  <nav class="tabs" id="tabs"></nav>
+  <main id="main"></main>
+</div>
+<div id="modal"><div class="sheet" id="sheet"></div></div>
+<div id="toast"></div>
+<script>/* Gemeinsame Übersetzungsschicht (Deutsch → Englisch) für Haushaltsbuch und Krypto-Buch.
+   Die Apps sind auf Deutsch geschrieben; im englischen Modus werden Texte beim Anzeigen ersetzt. */
+(function(){
+'use strict';
+var KEY='app-lang',L='de';
+try{L=localStorage.getItem(KEY)==='en'?'en':'de'}catch(e){}
+var D=new Map(),P=[],ORT=new WeakMap(),ORA=new WeakMap(),busy=false;
+function rx(k){return new RegExp('^'+k.replace(/[.*+?^$()|[\]\\]/g,'\\$&').replace(/\{\}/g,'([\\s\\S]*?)')+'$')}
+function add(o){for(var k in o){if(k.indexOf('{}')>=0){var n=0;P.push([rx(k),o[k].replace(/\{\}/g,function(){return'{'+(++n)+'}'})])}else D.set(k,o[k])}}
+function one(c){
+  var r=D.get(c);if(r!==undefined)return r;
+  for(var i=0;i<P.length;i++){var m=P[i][0].exec(c);if(m)return P[i][1].replace(/\{(\d)\}/g,function(_,n){var x=m[+n];return x===undefined?'':part(x)})}
+  return null}
+function part(x){var r=core(x);return r===null?x:r}
+function core(c){
+  var r=one(c);if(r!==null)return r;
+  var seps=[' · ',' – ',' | ',', ',': ','\n'];
+  for(var i=0;i<seps.length;i++){var s=seps[i];if(c.indexOf(s)>0){var ps=c.split(s),ch=false,o=ps.map(function(p){var t=lead(p);if(t!==p)ch=true;return t});if(ch)return o.join(s)}}
+  return null}
+function lead(s){var m=/^(\s*)([\s\S]*?)(\s*)$/.exec(s);if(!m[2])return s;var r=core(m[2]);return r===null?s:m[1]+r+m[3]}
+function tr(s){if(L!=='en'||typeof s!=='string'||!s)return s;return lead(s)}
+var ATT=['placeholder','title','aria-label','alt'];
+var SKIP={SCRIPT:1,STYLE:1,TEXTAREA:1,CODE:0};
+function text(n){var v=n.data,o=ORT.get(n);
+  if(L==='en'){if(o&&v===o.en)return;var t=tr(v);if(t!==v){ORT.set(n,{de:v,en:t});n.data=t}else if(o)ORT.delete(n)}
+  else if(o){if(v===o.en)n.data=o.de;ORT.delete(n)}}
+function attrs(e){var o=ORA.get(e)||{},ch=false;
+  ATT.forEach(function(a){if(!e.hasAttribute||!e.hasAttribute(a))return;var v=e.getAttribute(a),r=o[a];
+    if(L==='en'){if(r&&v===r.en)return;var t=tr(v);if(t!==v){o[a]={de:v,en:t};e.setAttribute(a,t);ch=true}}
+    else if(r){if(v===r.en)e.setAttribute(a,r.de);delete o[a]}});
+  if(ch)ORA.set(e,o)}
+function walk(root){
+  if(!root)return;
+  if(root.nodeType===3){text(root);return}
+  if(root.nodeType!==1||SKIP[root.tagName])return;
+  attrs(root);
+  for(var c=root.firstChild;c;c=c.nextSibling)walk(c)}
+var mo=null;
+function run(fn){busy=true;try{fn()}finally{busy=false}}
+function start(){
+  if(typeof MutationObserver==='undefined'||!document.body)return;
+  mo=new MutationObserver(function(ms){
+    if(busy)return;
+    run(function(){ms.forEach(function(m){
+      if(m.type==='characterData')text(m.target);
+      else if(m.type==='attributes')attrs(m.target);
+      else m.addedNodes.forEach(walk)})})
+  });
+  mo.observe(document.body,{childList:true,characterData:true,subtree:true,attributes:true,attributeFilter:ATT});
+  apply()}
+function apply(){run(function(){document.documentElement.lang=L;walk(document.body);var t=document.documentElement.getAttribute('data-t0');if(!t){t=document.title;document.documentElement.setAttribute('data-t0',t)}document.title=tr(t)})}
+function set(l){L=l==='en'?'en':'de';try{localStorage.setItem(KEY,L)}catch(e){}apply();try{window.dispatchEvent(new Event('langchange'))}catch(e){}}
+['alert','confirm','prompt'].forEach(function(f){var o=window[f];if(!o)return;window[f]=function(m){var a=[].slice.call(arguments);a[0]=tr(m);return o.apply(window,a)}});
+window.I18N={add:add,tr:tr,set:set,lang:function(){return L},apply:apply};
+window.tr=tr;
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+
+I18N.add({"Laufende Kosten": "Running costs", "Ø pro Jahr (laufend)": "Avg. per year (running)", "Ø pro Monat (laufend)": "Avg. per month (running)", "Anschaffung": "Acquisition", "Gesamt inkl. Anschaffung": "Total incl. acquisition", "Laufend": "Running", "neueste zuerst": "newest first", "Tanken": "Fueling", "Liter": "liters", "Kaufpreis": "Purchase price", "Anschaffungsnebenkosten": "Acquisition side costs", "Umbau/Investition": "Conversion/investment", "Außergewöhnliche Einmalzahlung": "Extraordinary one-off payment", "Anschaffung (zählt nicht zu den laufenden Kosten)": "Acquisition (not part of running costs)", "Keine Buchungen.": "No entries.", "Durchschnitt der laufenden Kosten über {} Monate seit der ersten Kostenbuchung.": "Average of the running costs over {} months since the first cost entry."});
+I18N.add({"Anlagen: Wert {} · eingezahlt {} · ": "Investments: value {} · paid in {} · ", "eingezahlt {}": "paid in {}", " · Wert noch nicht eingetragen": " · value not entered yet", "Aktueller Wert": "Current value", "Aktueller Wert (eingetragen am {})": "Current value (entered on {})", "Aktueller Wert (eingetragen am {}, mit Buchungen danach)": "Current value (entered on {}, plus entries since)", "Eingezahlt {}": "Paid in {}", "Eingezahlt {} · ": "Paid in {} · ", "Aktuellen Wert eintragen": "Enter current value", "Was ist das ganze Depot heute wert (laut App der Bank oder Börse)? Wird ": "What is the whole portfolio worth today (per your bank or broker app)? It is ", "nicht gebucht": "not booked", ". Es zählt nur fürs Vermögen und zeigt dir Plus oder Minus gegenüber dem Eingezahlten.": ". It only counts towards your net worth and shows the gain or loss against what you paid in.", "Wert in €": "Value in €", "Wert speichern": "Save value", "Zuletzt eingetragen": "Recently entered", "Stattdessen eingezahlten Stand korrigieren (wird gebucht)": "Correct the paid-in balance instead (gets booked)", "Anlagekonto: aktuellen Wert eintragen, Plus/Minus zeigen": "Investment account: enter current value, show gain/loss", "Wert gespeichert: {} gegenüber eingezahlt": "Value saved: {} against paid in", "Wert gelöscht": "Value deleted", "Bitte den Wert eintragen": "Please enter the value", "Datum liegt in der Zukunft": "Date is in the future", "Gegenüber eingezahlt ({}): {}": "Against paid in ({}): {}", "Stand heute, Anlagen mit ihrem aktuellen Wert. Antippen eines Kontos: Wert eintragen, Kontostand abgleichen, bearbeiten oder archivieren.": "As of today, investments at their current value. Tap an account: enter value, reconcile balance, edit or archive."});
+I18N.add({
+"Das Daten-Repository ist öffentlich. Bitte auf „Private“ stellen, sonst kann jeder deine Finanzdaten lesen.":"The data repository is public. Please set it to “Private”, otherwise anyone can read your financial data.","Das ist kein gültiger Kopplungscode.":"This is not a valid pairing code.","Der Kopplungscode ist unvollständig.":"The pairing code is incomplete.","Der Token ist ungültig oder abgelaufen.":"The token is invalid or has expired.","Repository nicht gefunden. Name oder Token-Zugriff prüfen.":"Repository not found. Check the name or the token's access.","GitHub antwortet mit Fehler {}.":"GitHub responded with error {}.","Der Token darf in diesem Repository nicht schreiben („Contents: Read and write“ fehlt).":"The token is not allowed to write to this repository (“Contents: Read and write” is missing).","Token ungültig oder ohne Rechte":"Token invalid or without permissions","Lokaler Speicher ist voll":"Local storage is full","synchronisiere …":"syncing …","synchron":"in sync","{} Änderungen warten auf Internet":"{} changes waiting for internet","Änderungen warten auf Internet":"Changes waiting for internet","Änderungen noch nicht hochgeladen":"Changes not uploaded yet","GitHub-Fehler":"GitHub error","Speichern nicht möglich:":"Cannot save:","Speichern, öffnen oder drucken":"Save, open or print","offline":"offline"
+});
+
+I18N.add({
+/* Tabs, Kopf */
+"Haushaltsbuch":"Budget Book","Eintragen":"Enter","Buchungen":"Entries","Auswertung":"Reports","Konten":"Accounts","Regelmäßig":"Recurring","Steuer":"Tax","Auto":"Car","Einstellungen":"Settings","Krypto ›":"Crypto ›","Lade Daten …":"Loading data …","verbinde …":"connecting …","synchron":"in sync","nicht verbunden":"not connected","Daten evtl. nicht aktuell":"Data may be out of date","Synchronisiere …":"Syncing …","Fehler:":"Error:","Keine Verbindung zu GitHub. Internet prüfen.":"No connection to GitHub. Check your internet.",
+"Die Datenbank ist hier nicht verfügbar. Öffne die Seite über deinen claude.ai-Link, angemeldet mit deinem Konto.":"The database is not available here. Open the page via your claude.ai link, signed in with your account.",
+"Hilfe zu diesem Tab":"Help for this tab","Erklärung":"Explanation","Verstanden":"Got it","Schließen":"Close","Abbrechen":"Cancel","Speichern":"Save","Löschen":"Delete","Bearbeiten":"Edit","Archivieren":"Archive","Aktivieren":"Activate","Wieder aktivieren":"Reactivate","Zurück":"Back","Weiter":"Next","Rückgängig":"Undo","↩ Rückgängig":"↩ Undo","Hinzufügen":"Add","Neu":"New","Neu hinzufügen":"Add new","Zuordnen":"Assign","Überspringen":"Skip","Kopieren":"Copy","Kopiert":"Copied","Gespeichert":"Saved","Gelöscht":"Deleted","Wirklich?":"Really?","Wirklich löschen?":"Really delete?","Suche":"Search","Alle":"All","Alles":"Everything","Keine.":"None.","Info":"Info","Name":"Name","Datum":"Date","Betrag":"Amount","Betrag in €":"Amount in €","Beleg":"Receipt","Quote":"Rate","Summe":"Sum","Gesamt":"Total","Anzahl":"Count","Entwicklung":"Trend","Zuletzt":"Recent","Intern":"Internal","Einnahme":"Income","Ausgabe":"Expense","Einnahmen":"Income","Ausgaben":"Expenses","Rückerstattung":"Refund","Übrig":"Left over","Übertrag":"Transfer",
+/* Monate / Wochentage */
+"Januar":"January","Februar":"February","März":"March","April":"April","Mai":"May","Juni":"June","Juli":"July","August":"August","September":"September","Oktober":"October","November":"November","Dezember":"December","Jan":"Jan","Feb":"Feb","Mär":"Mar","Apr":"Apr","Jun":"Jun","Jul":"Jul","Aug":"Aug","Sep":"Sep","Okt":"Oct","Nov":"Nov","Dez":"Dec","So":"Sun","Mo":"Mon","Di":"Tue","Mi":"Wed","Do":"Thu","Fr":"Fri","Sa":"Sat",
+/* Eintragen */
+"Von (Konto / Quelle)":"From (account / source)","Nach (Konto / Empfänger)":"To (account / recipient)","Kategorie":"Category","Zusatz":"Extra","Zusatz (optional, mehrere möglich)":"Extra (optional, several possible)","Empfänger oder Info":"Recipient or info","Beleg / Hinweis":"Receipt / note","Buchen":"Book","Alle buchen":"Book all","Eintrag":"Entry","Neuer Eintrag":"New entry","Häufig in den letzten Monaten":"Frequent in recent months","Zuletzt gebucht: {}":"Last booked: {}","Gebucht:":"Booked:","Gebucht: {}":"Booked: {}","Buchung":"Entry","Buchung bearbeiten":"Edit entry","Buchung gelöscht":"Entry deleted","Für die Steuer":"For tax","Für die Steuererklärung":"For the tax return","– nicht für die Steuer –":"– not for tax –","Steuer-Kategorie":"Tax category","Auto / Scheckheft":"Car / service book","– keine –":"– none –","– keins –":"– none –","Kilometer":"Kilometers","Kilometerstand":"Odometer","Kilometerstand (optional)":"Odometer (optional)","km-Stand":"Odometer","Von":"From","Nach":"To","Bis":"Until","Von Datum":"From date","Bis Datum":"To date","Bis (einschließlich)":"Until (inclusive)","Datum. Mit − / + den Tag ändern, das Jahr bleibt stehen":"Date. Use − / + to change the day, the year stays","Von: aus welchem Konto das Geld geht":"From: which account the money leaves","Nach: wer das Geld bekommt":"To: who receives the money","Kategorie: wofür? (genau eine)":"Category: what for? (exactly one)","Zusatz: optionale Schlagworte (mehrere möglich)":"Extra: optional tags (several possible)","Betrag in Euro":"Amount in euros","Wofür das Geld ging":"What the money went on",
+"Bitte Betrag angeben":"Please enter an amount","Bitte einen Betrag angeben":"Please enter an amount","Bitte alle drei Felder ausfüllen.":"Please fill in all three fields.","Bitte „Von“ und „Nach“ ausfüllen":"Please fill in “From” and “To”","Bitte ein Konto wählen":"Please choose an account","Bitte ein Fahrzeug wählen":"Please choose a vehicle","Bitte Kilometer angeben":"Please enter kilometers","Bitte Literpreis und Betrag angeben":"Please enter price per liter and amount","Bitte Gesamtbetrag und Literpreis angeben":"Please enter total amount and price per liter","Bitte den Kontostand eintragen":"Please enter the account balance","Datum unvollständig":"Date incomplete","Datum unvollständig oder ungültig":"Date incomplete or invalid","Datum liegt weit in der Zukunft":"Date is far in the future","„Bis“-Datum nicht erkannt":"“Until” date not recognised","Tipp: Lege im Tab Auto zuerst ein Fahrzeug an":"Tip: first create a vehicle in the Car tab",
+"Zurückgenommen – Eingaben stehen wieder im Formular":"Undone – your input is back in the form","Entfernen und Formular wieder ausfüllen":"Remove and refill the form","Markiert, bitte von Hand kopieren":"Selected, please copy manually",
+"⛽ Tanken":"⛽ Fuel","🔁 Serie nachtragen":"🔁 Add series","🔍 Prüfen":"🔍 Check","Tanken eintragen":"Enter fueling","Tanken und Serie":"Fueling and series","Tankvorgang":"Fueling","Tankvorgang bearbeiten":"Edit fueling","Tankvorgang eintragen":"Enter fueling","Tankstelle":"Tankstelle","Tankbuch":"Fuel log","Scheckheft":"Service book","Fahrtenbuch":"Trip log","Fahrten":"Trips","Fahrzeug":"Vehicle","Neues Fahrzeug":"New vehicle","Fahrzeug anlegen":"Add vehicle","Art":"Type","Motorrad":"Motorcycle","Name (z. B. VW Golf 2018)":"Name (e.g. VW Golf 2018)","Tankvolumen in Litern":"Tank volume in liters","Liter":"Liters","Preis pro Liter in €":"Price per liter in €","Gesamtbetrag in €":"Total amount in €","Kilometerstand ":"Odometer","Bezahlt von":"Paid by","Wird abgebucht von":"Debited from","Lege zuerst ein":"First add a","Lege zuerst im Tab „Auto“ ein Fahrzeug an, dann kannst du hier tanken.":"First add a vehicle in the “Car” tab, then you can fuel here.","Legt den Tankvorgang im Tankbuch an und die Buchung „Tankstelle“ – beides auf einmal.":"Creates the fuel record in the fuel log and the “Tankstelle” entry – both at once.","Für vergessene regelmäßige Zahlungen: Es werden alle Termine von „Datum“ bis „Bis“ gebucht.":"For forgotten recurring payments: all dates from “Date” to “Until” are booked.","Serie nachtragen":"Add series","Wiederholung":"Repeat","wöchentlich":"weekly","alle 2 Wochen":"every 2 weeks","monatlich":"monthly","vierteljährlich":"quarterly","halbjährlich":"half-yearly","jährlich":"yearly","Monatlich":"Monthly","Jährlich":"Yearly","Keine Termine im Zeitraum":"No dates in this period",
+"{} Zahlung ist fällig":"{} payment is due","1 Zahlung ist fällig":"1 payment is due","{} Zahlungen sind fällig":"{} payments are due","fällige Buchung":"due entry","fällige Buchungen":"due entries","automatisch gebucht":"booked automatically","Zahlungen sind fällig":"payments are due","Fällige Buchungen werden beim Öffnen der App automatisch eingetragen. Zahlungen mit „manuell“ erscheinen als Hinweis auf dem Eintragen-Tab.":"Due payments are entered automatically when the app is opened. Payments set to “manual” appear as a notice on the Enter tab.",
+/* Buchungen */
+"Keine Buchungen für diese Filter.":"No entries for these filters.","Keine Buchungen.":"No entries.","Noch keine Buchungen.":"No entries yet.","Filter zurücksetzen":"Reset filters","Weitere anzeigen ({})":"Show more ({})","{} Einträge · {}":"{} entries · {}","Einträge":"Entries","nach Datum":"by date","Nach Kategorie":"By category","Nichts im Zeitraum.":"Nothing in this period.","Keine Daten":"No data","Keine gefunden.":"None found.","Gesamter Zeitraum":"Whole period","Alle Jahre":"All years","Jahr":"Year","Monat":"Month","Monate {}":"Months {}","Zeitraum":"Period","Alle Buchungen als CSV":"All entries as CSV","Buchungen als CSV":"Entries as CSV","Komplette Sicherung (JSON)":"Full backup (JSON)","Sicherung":"Backup","Lädt alle Daten als Datei herunter. Zum Aufbewahren oder für Excel.":"Downloads all data as a file. For safekeeping or for Excel.","PDF speichern":"Save PDF","Markierte Buchungen ({})":"Marked entries ({})","Markieren":"Mark","Noch nichts markiert.":"Nothing marked yet.","Ohne Kategorie":"No category",
+/* Auswertung */
+"Auf einen Blick":"At a glance","Ausgaben pro Kategorie und Jahr":"Expenses per category and year","Einnahmen, Ausgaben und Übrig pro Jahr":"Income, expenses and left over per year","Vermögen im Zeitverlauf":"Wealth over time","Vermögensverlauf":"Wealth trend","Vermögen Ende":"Wealth at end","Vermögen aktive Konten":"Wealth of active accounts","Einnahmen EUR":"Income EUR","Ausgaben EUR":"Expenses EUR","Übrig EUR":"Left over EUR","Summe EUR":"Sum EUR","Betrag EUR":"Amount EUR","Kosten EUR":"Costs EUR","EUR · Ausgaben":"EUR · expenses","EUR · Übrig":"EUR · left over","Ø pro Jahr":"Avg per year","Ø pro Monat":"Avg per month","Ø/Monat":"Avg/month","Ø Literpreis":"Avg price per liter","Pro Kilometer":"Per kilometer","pro Monat":"per month","{} Buchung(en) im Zeitraum ohne Kategorie, sie zählen nicht mit.":"{} entry/entries in this period without a category, they are not counted.","Monatsende, alle Konten inklusive archivierter. Start am {}.":"Month end, all accounts including archived. Starting {}.","Differenz:":"Difference:","Entwicklung ":"Trend",
+/* Konten */
+"Konto":"Account","Neues Konto":"New account","Konto bearbeiten":"Edit account","Gruppe":"Group","Gruppen":"Groups","Aktueller Stand in €":"Current balance in €","Startsaldo":"Opening balance","Startsaldo am {}":"Opening balance on {}","Stand heute. Antippen eines Kontos: Kontostand abgleichen, bearbeiten oder archivieren.":"Balance today. Tap an account: reconcile balance, edit or archive.","Archiv":"Archive","Archiv anzeigen":"Show archive","Archiv ausblenden":"Hide archive","Archiv anzeigen ({})":"Show archive ({})","{} Konten, Buchungen bleiben erhalten":"{} accounts, entries are kept","Nichts archiviert.":"Nothing archived.","archiviert":"archived","archivieren":"archive","umbenennen":"rename","löschen":"delete","Kontostand abgleichen":"Reconcile balance","Rechnerischer Kontostand":"Calculated balance","Tatsächlicher Stand in €":"Actual balance in €","Tatsächlichen Stand eintragen. Die Differenz wird als Ausgleichsbuchung gespeichert, du musst sie nicht erklären.":"Enter the actual balance. The difference is saved as an adjustment entry, you do not have to explain it.","Der Stand wird als Ausgleichsbuchung von heute angelegt.":"The balance is created as an adjustment entry dated today.","Stimmt bereits überein":"Already matches","Ausgleich buchen":"Book adjustment","Ausgleich gebucht:":"Adjustment booked:","Ausgleich: Kontostand":"Adjustment: account balance","Neuer Name":"New name","Beim Umbenennen werden alle bisherigen Buchungen und Regeln mit angepasst – nichts geht verloren.":"Renaming also updates all existing entries and rules – nothing gets lost.","Dieses Konto gibt es schon":"This account already exists","Gibt es schon":"Already exists","Löschen geht nur, wenn das Konto keine Buchungen hat.":"Deleting only works if the account has no entries.","Archivierte Konten zählen nicht mehr zum Gesamtvermögen. Der Saldo bleibt gespeichert.":"Archived accounts no longer count towards total wealth. The balance stays saved.","Archivierte Konten mit Restsaldo zählen nicht zum Gesamtvermögen (Summe {}).":"Archived accounts with a remaining balance do not count towards total wealth (sum {}).","Gesamt (aktive Konten)":"Total (active accounts)","Buchungen/Regeln verwendet. Bitte archivieren statt löschen.":"entries/rules. Please archive instead of deleting.","Buchungen/Regeln. Bitte archivieren statt löschen.":"entries/rules. Please archive instead of deleting.","Entfernen":"Remove","Konten, Buchungen bleiben erhalten":"accounts, entries are kept",
+/* Regelmäßig */
+"Regelmäßige Zahlungen":"Recurring payments","Regelmäßige Einnahmen":"Recurring income","Fixkosten und Abos":"Fixed costs and subscriptions","Feste Einnahmen pro Monat":"Fixed income per month","Fixkosten pro Monat":"Fixed costs per month","Neue Fixkosten":"New fixed cost","Neue regelmäßige Einnahme":"New recurring income","Keine Fixkosten.":"No fixed costs.","Keine regelmäßigen Einnahmen.":"No recurring income.","Pausiert":"Paused","pausiert":"paused","nächste {}":"next {}","nächste spätestens {}":"next at the latest {}","Intervall":"Interval","Rhythmus":"Interval","Regelmäßig ":"Recurring","Pausieren":"Pause","aktiv (ausschalten = pausieren)":"active (switch off = pause)","automatisch":"automatic","manuell":"manual","manuell bestätigen":"confirm manually","· manuell":"· manual","Buchung ":"Entry","Bei {}":"At {}","Info (optional)":"Info (optional)","Startdatum":"Start date",
+/* Steuer */
+"Steuer-Kategorien":"Tax categories","Steuerjahr":"Tax year","Steuerübersicht":"Tax overview","Absetzbare Kosten":"Deductible costs","Absetzbare Kosten · Fahrten":"Deductible costs · Trips","Fahrtkosten":"Travel costs","Fahrtenpauschale":"Mileage allowance","€ pro Kilometer":"€ per kilometer","€/km":"€/km","Neue Fahrt":"New trip","Fahrt bearbeiten":"Edit trip","Keine Fahrten.":"No trips.","Anlass":"Occasion","Ziel / Ort":"Destination / place","Strecke":"Distance","Kilometer (Hin und zurück)":"Kilometers (round trip)","gefahren":"driven","gefahren km":"km driven","Weitere Kosten, manuell ({})":"Other costs, manual ({})","Neue Kosten":"New cost","Kosten bearbeiten":"Edit cost","Kosten":"Costs","Kosten:":"Costs:","Was":"What","Beleg / Hinweis ":"Receipt / note","Fahrtenbuch ({})":"Trip log ({})","Fahrtenbuch als PDF":"Trip log as PDF","Steuer-Übersicht als PDF":"Tax overview as PDF","Mit dem PDF-Knopf erstellst du eine Übersicht für das Finanzamt.":"The PDF button creates an overview for the tax office.","Beim Buchen unter „Für die Steuererklärung“ eine Kategorie wählen, dann landet die Buchung hier.":"Choose a category under “For the tax return” when booking, and the entry will land here.","Gebucht mit Zusatz wie Bildung, Spenden, Arznei oder Versicherungen, aber noch nicht für die Steuer markiert.":"Booked with an extra such as education, donations, medicine or insurance, but not yet marked for tax.","Mögliche Kandidaten ({})":"Possible candidates ({})","Steuer-Tab":"Tax tab","Steuer-":"Tax-","Steuern":"Taxes","Kfz-Steuer":"Vehicle tax","Absetzbar":"Deductible","nur Steuer-relevante":"tax-relevant only","Steuer-Kategorien ":"Tax categories","Zusatz-Kategorien":"Extra categories","Kategorien":"Categories","Vorschläge zum Hinzufügen:":"Suggestions to add:","Unter „Vorschläge“ findest du weitere gebräuchliche Zusätze zum Antippen.":"Under “Suggestions” you find more common extras to tap.",
+/* Auto */
+"Kosten gesamt":"Total costs","Verbrauch":"Consumption","l/100 km":"l/100 km","Ø":"Avg","km laut Tankbuch":"km per fuel log","Kilometerstände im Tankbuch fehlen":"Odometer readings missing in the fuel log","{} km laut Tankbuch":"{} km per fuel log","Letzte HU":"Last MOT","Letzte {}":"Last {}","Inspektion":"Inspection","Reparatur":"Repair","Reifen":"Tires","Zubehör/Pflege":"Accessories/care","Parken/Maut":"Parking/tolls","Versicherung":"Insurance","Arbeitsmittel":"Work equipment","Sprit":"Fuel","Scheckheft als PDF":"Service book as PDF","Tankbuch als PDF":"Fuel log as PDF","Zum Scheckheft":"To the service book","Noch kein Fahrzeug angelegt.":"No vehicle added yet.","Alle Fahrzeuge sind archiviert.":"All vehicles are archived.","Noch keine Scheckheft-Einträge. Mit „Neuer Eintrag“ eine Inspektion, HU oder Reparatur festhalten.":"No service book entries yet. Use “New entry” to record an inspection, MOT or repair.","Keine Tankvorgänge.":"No fuel records.","noch kein Eintrag":"no entry yet","Noch keine Kosten für dieses Fahrzeug. Tankvorgänge kommen aus dem Tankbuch, alles andere aus Buchungen mit Fahrzeug und Art (Feld „Auto / Scheckheft“ beim Buchen).":"No costs for this vehicle yet. Fueling comes from the fuel log, everything else from entries with vehicle and type (field “Car / service book” when booking).","Verbrauch nach der Volltank-Methode: getankte Liter geteilt durch die Kilometer seit dem letzten Tanken. Die Tankkosten erscheinen auch in der Kostenübersicht.":"Consumption using the full-tank method: liters filled divided by the kilometers since the last fill-up. Fuel costs also appear in the cost overview.","Alle Ausgaben fürs Fahrzeug, wahlweise gesamt, pro Jahr oder pro Monat.":"All expenses for the vehicle, total, per year or per month.","Mit Zusatz „{}“, aber ohne Fahrzeug und Art.":"With extra “{}”, but without vehicle and type.","{} ältere Buchungen mit Zusatz „{}“ sind noch keinem Fahrzeug zugeordnet.":"{} older entries with extra “{}” are not yet assigned to a vehicle.","Ältere Buchungen zuordnen":"Assign older entries","Sie fehlen in dieser Übersicht. Im Scheckheft kannst du sie zuordnen.":"They are missing in this overview. You can assign them in the service book.","Legt den Tankvorgang":"Creates the fuel record",
+/* Prüfen */
+"Auffälligkeiten prüfen":"Check anomalies","Auffällige Buchungen ({})":"Unusual entries ({})","Mögliche Doppelbuchungen ({})":"Possible duplicate entries ({})","Ähnlich geschriebene Namen ({})":"Similarly spelled names ({})","Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.":"Hints only. Nothing is changed automatically. “Fine as is” hides a hint permanently.","Passt so":"Fine as is","Erste löschen":"Delete first","Zweite löschen":"Delete second","Zusammenführen":"Merge","Alle zu „{}“":"All to “{}”","Keine Auffälligkeiten.":"Nothing unusual.","Auffälligkeiten":"Anomalies","Nichts Auffälliges":"Nothing unusual","Erledigt":"Done","vereinheitlicht":"unified","“ vereinheitlicht":"” unified","“ gelöscht":"” deleted","“ hat":"” has","“ wird in":"” will be in",
+/* Einstellungen / Sync */
+"Mit dem Daten-Repository verbinden":"Connect to the data repository","Einmalig pro Gerät. Deine Daten liegen in einem privaten GitHub-Repository, so sind Handy und PC synchron.":"Once per device. Your data is stored in a private GitHub repository, so phone and PC stay in sync.","GitHub-Benutzername":"GitHub username","Name des Daten-Repositorys":"Name of the data repository","Zugangs-Token":"Access token","Verbinden":"Connect","Verbinde …":"Connecting …","Verbindung":"Connection","Trennen":"Disconnect","Jetzt synchronisieren":"Sync now","Mit Code verbinden":"Connect with code","Oder von Hand":"Or manually","Kopplungscode":"Pairing code","Kopplungscode (wenn schon ein Gerät verbunden ist)":"Pairing code (if a device is already connected)","Kopplungscode für ein anderes Gerät":"Pairing code for another device","Enthält deinen Zugangs-Token. Schick ihn nur dir selbst (z. B. als Notiz oder Nachricht an dich) und lösche ihn danach. Auf dem anderen Gerät beim ersten Start einfügen.":"Contains your access token. Only send it to yourself (e.g. as a note or message to yourself) and delete it afterwards. Paste it on the other device at first start.","Wirklich trennen? Lokale Kopie wird gelöscht":"Really disconnect? The local copy will be deleted","Achtung: {} Änderungen noch nicht hochgeladen. Trotzdem trennen?":"Warning: {} changes not uploaded yet. Disconnect anyway?","Änderungen noch nicht hochgeladen. Trotzdem trennen?":"Changes not uploaded yet. Disconnect anyway?","Deine Daten liegen auf diesem Gerät und im privaten Repository":"Your data is stored on this device and in the private repository","Speichern fehlgeschlagen:":"Saving failed:","Speichern nicht möglich:":"Cannot save:","Speichern ist in dieser Ansicht nicht verfügbar":"Saving is not available in this view","PDF-Baustein konnte nicht geladen werden":"PDF module could not be loaded","Am PC":"On a PC","Sprache":"Language","Auf ein Konto tippen:":"Tap an account:","Achtung:":"Warning:",
+"Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.":"Archiving hides, deleting only works for categories without entries.","Was merkt sich die App automatisch?":"What does the app remember automatically?","So trägst du eine Buchung ein":"How to enter an entry","Von und Nach":"From and To","Beispiel: Du kaufst bei Rewe für 23,45 € ein und zahlst mit PayPal.":"Example: you buy groceries at Rewe for €23.45 and pay with PayPal.","Beispiel: Kategorie":"Example: category","Aus deinen Buchungen:":"From your entries:",
+"Häufig":"Frequent","Der Name „{}“ wird schon für ein Konto oder einen Empfänger/eine Quelle benutzt. Bitte einen anderen wählen.":"The name “{}” is already used for an account or a recipient/source. Please choose another.","“ wird schon für ein Konto oder einen Empfänger/eine Quelle benutzt. Bitte einen anderen wählen.":"” is already used for an account or a recipient/source. Please choose another.","Der Name „":"The name “",
+"Wirklich":"Really","Gruppe ":"Group","Alltag":"Alltag","oder":"or","und":"and","heute":"today","weiter":"next","zurück":"back","{} vor":"{} forward","{} zurück":"{} back","Aktive Konten":"Active accounts","(Archiv)":"(archived)","Konto ":"Account"
+});
+I18N.add({"Zusatz, Steuer, Beleg":"Extra tags, tax, receipt"});
+I18N.add({"Bitte eine Kategorie wählen":"Please choose a category"});
+
+(function(){var W=[["Mo","Mon"],["Di","Tue"],["Mi","Wed"],["Do","Thu"],["Fr","Fri"],["Sa","Sat"],["So","Sun"]],o={};W.forEach(function(w){o[w[0]+' {}']=w[1]+' {}'});I18N.add(o)})();
+I18N.add({
+"Tag zurück":"Day back","Tag vor":"Day forward","Tag":"Day","Jahr zurück":"Year back","Jahr vor":"Year forward","Monat zurück":"Month back","Monat vor":"Month forward","JJJJ":"YYYY","MM":"MM","TT":"DD","z. B. Rechnung im Ordner":"e.g. invoice in the folder","zuletzt eingetragen":"last entered","Erste Fälligkeit (Tag bestimmt den Fälligkeitstag)":"First due date (the day sets the due day)","Geht auf Konto":"Goes to account","alle":"all","HU/TÜV":"MOT/TÜV","Sonstiges":"Other",
+"{} fällige Buchungen automatisch gebucht":"{} due entries booked automatically","{} fällige Buchung automatisch gebucht":"{} due entry booked automatically","{} Konten, Buchungen bleiben erhalten":"{} account(s), entries are kept","von {}":"from {}","{} Buchungen · Saldo Ein/Aus {}":"{} entries · balance in/out {}","{} Buchungen":"{} entries","{} Einträge":"{} entries","{} km":"{} km","Auswertung {}":"Report {}","Jahresübersicht":"Annual overview","Jahresübersicht als PDF":"Annual overview as PDF","Steuerübersicht {}":"Tax overview {}","Fahrtenbuch {}":"Trip log {}","{} Fahrten":"{} trips","Tankbuch {}":"Fuel log {}","Scheckheft {}":"Service book {}","Absetzbare Kosten · Fahrten {} km × {} EUR = {} EUR":"Deductible costs · trips {} km × {} EUR = {} EUR","Einnahmen {} EUR · Ausgaben {} EUR · Übrig {} EUR":"Income {} EUR · expenses {} EUR · left over {} EUR","Einnahmen, Ausgaben und Übrig pro Jahr":"Income, expenses and left over per year","{} · Ø {} l/100 km":"{} · avg {} l/100 km","{} · {} Einträge":"{} · {} entries","Erstellt am {}":"Created on {}","Beschreibung":"Description","Ort":"Place","Werkstatt / Empfänger":"Garage / recipient","Datum ":"Date","Jahr ":"Year","EUR/l":"EUR/l","EUR/km":"EUR/km","gefahren km":"km driven","Auswertung.pdf":"Report.pdf","Jahresuebersicht.pdf":"Annual-overview.pdf","Fahrtenbuch-":"Trip-log-","Tankbuch-":"Fuel-log-","Scheckheft-":"Service-book-","Steuer-{}":"Tax-{}","Haushaltsbuch-Sicherung-":"Budget-Book-backup-","Haushaltsbuch.csv":"Budget-Book.csv","Zeit":"Time","Wochentag":"Weekday"
+});
+I18N.add({
+"Ausgleich gebucht: {}":"Adjustment booked: {}","Gebucht: {} → {}":"Booked: {} → {}","Getankt: {} · {} l":"Fueled: {} · {} l","Getankt:":"Fueled:","{} Buchungen angelegt ({})":"{} entries created ({})","Zeitraum zu groß (max. 400 Termine)":"Period too large (max. 400 dates)","Der Name „{}“ wird schon für ein Konto oder einen Empfänger/eine Quelle benutzt. Bitte einen anderen wählen.":"The name “{}” is already used for an account or a recipient/source. Please choose another.","„{}“ hat {} Buchungen/Regeln. Bitte archivieren statt löschen.":"“{}” has {} entries/rules. Please archive instead of deleting.","„{}“ wird in {} Buchungen/Regeln verwendet. Bitte archivieren statt löschen.":"“{}” is used in {} entries/rules. Please archive instead of deleting.","{} Einträge zu „{}“ vereinheitlicht":"{} entries for “{}” unified","{} fällige Buchungen automatisch gebucht":"{} due entries booked automatically",
+"sonst um {} bei „{}“":"otherwise around {} at “{}”","Betrag ist 0":"Amount is 0","Betrag ist negativ":"Amount is negative","Betrag {}":"Amount {}","Datum liegt weit in der Zukunft":"Date is far in the future",
+"Buchungen werden angepasst. Zum Bestätigen noch einmal auf Speichern tippen.":"Entries will be updated. Tap Save once more to confirm.","Durchschnitt über {} Monate seit der ersten Kostenbuchung.":"Average over {} months since the first cost entry.","Erste Buchung am":"First entry on","Erste Buchung am {}":"First entry on {}","Buchungen ·":"Entries ·","Noch nichts über dieses Formular eingetragen.":"Nothing entered through this form yet.","Noch keine Buchungen.":"No entries yet.","Einträge zu „{}“":"Entries for “{}”"
+});
+I18N.add({
+"Willkommen im Haushaltsbuch":"Welcome to the Budget Book","So legst du los:":"How to get started:","1. Konten anlegen":"1. Create accounts","2. Erste Buchung eintragen":"2. Enter your first entry","3. Regelmäßiges anlegen":"3. Set up recurring items",
+"Ein Konto ist ein Ort, an dem Geld liegt: Girokonto, Bargeld, PayPal, Depot. Beim Anlegen gibst du den":"An account is a place where money is: checking account, cash, PayPal, brokerage. When creating it you enter the","aktuellen Stand":"current balance","ein. Er wird als Ausgleichsbuchung angelegt und zählt":". It is created as an adjustment entry and counts","weder als Einnahme noch als Ausgabe":"neither as income nor as an expense",
+"Im Tab „Eintragen“: Von (woher das Geld kommt), Nach (wohin es geht), Betrag und Kategorie. Mit dem „i“ oben bekommst du eine Erklärung.":"On the “Enter” tab: From (where the money comes from), To (where it goes), amount and category. The “i” at the top gives you an explanation.","Miete, Gehalt und Abos trägst du einmal im Tab „Regelmäßig“ ein, dann bucht die App sie automatisch.":"Enter rent, salary and subscriptions once on the “Recurring” tab and the app books them automatically.",
+"Konten kannst du jederzeit umbenennen (alle alten Buchungen werden automatisch mit umbenannt) oder archivieren, wenn du das Konto nicht mehr hast: Es verschwindet aus den Listen, deine Daten bleiben erhalten.":"You can rename accounts at any time (all old entries are renamed automatically) or archive them when you no longer have the account: it disappears from the lists, your data is kept.",
+"Erstes Konto anlegen":"Create first account","Erste Buchung eintragen":"Enter first entry","Ausblenden":"Hide",
+"Tipp: Lege zuerst die Konten an, die du hast (zum Beispiel Girokonto und Bargeld). Der Stand, den du eingibst, ist dein Startsaldo und zählt nicht als Einnahme.":"Tip: first create the accounts you have (for example checking account and cash). The balance you enter is your opening balance and does not count as income."
+});
+I18N.add({"{} 1. Konten anlegen":"{} 1. Create accounts","{} 2. Erste Buchung eintragen":"{} 2. Enter your first entry","{} 3. Regelmäßiges anlegen":"{} 3. Set up recurring items"});
+I18N.add({"Design":"Design","Hell oder dunkel":"Light or dark","Farbschema":"Color scheme","System":"System","Hell":"Light","Dunkel":"Dark","Ozean":"Ocean","Wald":"Forest","Sonnenuntergang":"Sunset","Lavendel":"Lavender","Rosé":"Rosé","Graphit":"Graphite","Sepia":"Sepia","AMOLED-Schwarz":"AMOLED black"});
+I18N.add({"⚡ Schnell": "⚡ Quick", "Unterwegs schnell erfassen. Hier wird noch nichts gebucht. Die Einträge warten unten im Zwischenspeicher, bis du sie prüfst.": "Capture quickly on the go. Nothing is booked here. Entries wait in the holding area below until you review them.", "Von (Konto)": "From (account)", "Empfänger eintragen oder oben wählen": "Enter a payee or pick one above", "Zwischenspeichern": "Save for later", "Noch nichts zwischengespeichert.": "Nothing saved for later yet.", "ohne Empfänger": "no payee", "Entfernen": "Remove", "Benachrichtigungen": "Notifications", "Alles in Ordnung. Keine Hinweise.": "All good. No notices.", "Ansehen": "View", "Aus dem Zwischenspeicher. Nach dem Buchen wird der Eintrag dort entfernt.": "From the holding area. After booking, the entry is removed there.", "Zurück zu Schnell": "Back to Quick", "Konto antippen oder Empfänger eintragen. Kategorie und Zusatz kommen aus deiner letzten Buchung an denselben Empfänger.": "Tap an account or enter a payee. Category and tag come from your last entry for the same payee.", "Die Kategorie wählst du später beim Buchen.": "You choose the category later when booking.", "Lege zuerst ein Konto an.": "Create an account first.", "Bitte einen Betrag eintragen": "Please enter an amount", "Beleg": "Receipt", "auf dein Okay.": "waiting for your OK.", "Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.": "Notices only. Nothing is changed automatically. “Fine as is” hides a notice for good.", "Alle zu diesem": "All to this one", "Löschen": "Delete", "Bearbeiten": "Edit", "Passt so": "Looks fine", "Sicherungen": "Backups", "Jetzt sichern": "Back up now", "Aus Datei": "From file", "Wiederherstellen": "Restore", "Stand wiederherstellen?": "Restore this state?", "Aus Datei wiederherstellen?": "Restore from file?", "Der jetzige Stand wird vorher gesichert.": "The current state is backed up first.", "Sicherung angelegt": "Backup created", "Noch keine.": "None yet.", "Lade …": "Loading …", "Wiederhergestellt": "Restored", "Datei ungültig": "Invalid file"});
+</script>
+<script src="gh.js"></script><script src="fp-core.js"></script><script src="fp-data.js"></script><script src="fp-read.js"></script>
+<script>
+I18N.add({"Finanzplan": "Financial plan", "Finanzplan ▾": "Financial plan ▾", "Übrig pro Monat:": "Left per month:", "Modul wählen": "Choose module", "Übersicht": "Overview", "Plan": "Plan", "Ziele": "Goals", "Investieren": "Investing", "Mehr": "More", "Einnahmen": "Income", "Ausgaben": "Expenses", "Übrig": "Left", "pro Monat": "per month", "Einmalig geplant: Einnahmen {}, Ausgaben {}. Sie zählen nicht im Monatswert.": "Planned one-off: income {}, expenses {}. They are not part of the monthly value.", "{} zugeordnete Buchungen im Haushaltsbuch weichen ab oder fehlen.": "{} assigned bookings in the household book differ or are missing.", "{} zugeordnete Buchung im Haushaltsbuch weicht ab oder fehlt.": "{} assigned booking in the household book differs or is missing.", "Öffne die Position unter „Plan“, um die Änderung zu übernehmen oder die Zuordnung zu entfernen.": "Open the position under “Plan” to accept the change or remove the assignment.", "Zum Plan": "To the plan", "Bereiche": "Areas", "Einnahmen und Ausgaben": "Income and expenses", "noch keine Positionen": "no positions yet", "{} Planposition": "{} plan position", "{} Planpositionen": "{} plan positions", "folgt": "coming", "Investitionen": "Investments", "Rücklagen": "Reserves", "Finanzierungen": "Financing", "Szenarien": "Scenarios", "Steuern und Inflation": "Taxes and inflation", "Der Finanzplan rechnet mit Annahmen. Er liest Daten aus dem Haushaltsbuch (zum Beispiel regelmäßige Buchungen), legt dort aber nie Buchungen an und ändert keine Kontostände. Renditen und Steuerwerte sind später keine Zusagen.": "The financial plan works with assumptions. It reads data from the household book (for example recurring bookings) but never creates bookings there and never changes balances. Returns and tax values will not be promises either.", "Ausgabe planen": "Plan an expense", "Einnahme planen": "Plan an income", "Regelmäßige Buchungen: {}": "Recurring bookings: {}", "Einmalig": "One-off", "Wöchentlich": "Weekly", "Monatlich": "Monthly", "Vierteljährlich": "Quarterly", "Halbjährlich": "Half-yearly", "Jährlich": "Yearly", "prüfen": "check", "beendet {}": "ended {}", "ab {}": "from {}", "einmalig": "one-off", "Alle Beträge sind auf einen Monat umgerechnet. Wöchentlich zählt mit 52 Wochen pro Jahr geteilt durch 12. Einmalige Positionen stehen getrennt. Zugeordnete regelmäßige Buchungen folgen live dem Haushaltsbuch.": "All amounts are converted to one month. Weekly counts with 52 weeks per year divided by 12. One-off positions are shown separately. Assigned recurring bookings follow the household book live.", "Noch nichts eingetragen.": "Nothing entered yet.", "Sparziele mit Zielbetrag, Termin und benötigter Sparrate.": "Savings goals with target amount, date and the savings rate you need.", "ETF- und Aktien-Rechner mit Gebühren, Steuern und Inflation.": "ETF and stock calculators with fees, taxes and inflation.", "Spartöpfe für Auto, Notgroschen, Urlaub und mehr.": "Savings pots for car, emergency fund, holidays and more.", "Kredit- und Tilgungsrechner für Auto, Immobilie und mehr.": "Loan and repayment calculators for car, property and more.", "Mehrere Pläne speichern und vergleichen.": "Save and compare several plans.", "Steuerprofil, Freibeträge und Kaufkraft.": "Tax profile, allowances and purchasing power.", "Dieser Bereich kommt in einem der nächsten Updates.": "This area is coming in one of the next updates.", "Planposition": "Plan position", "Neue Planposition": "New plan position", "Zugeordnete regelmäßige Buchungen": "Assigned recurring bookings", "geändert": "changed", "{} pro Monat · gemerkt: {}": "{} per month · remembered: {}", "{} pro Monat": "{} per month", "Übernehmen": "Accept", "Entfernen": "Remove", "im Haushaltsbuch gelöscht": "deleted in the household book", "pausiert": "paused", "Summe: {} pro Monat. Die Beträge kommen live aus dem Haushaltsbuch.": "Total: {} per month. The amounts come live from the household book.", "Betrag in €": "Amount in €", "Intervall": "Interval", "Beginn (optional)": "Start (optional)", "Ende (optional)": "End (optional)", "Kategorie (optional)": "Category (optional)", "Zuordnung ändern": "Change assignment", "Regelmäßige Buchungen zuordnen": "Assign recurring bookings", "Ausgaben aus dem Haushaltsbuch. Mehrfachauswahl ist möglich.": "Expenses from the household book. You can select several.", "Einnahmen aus dem Haushaltsbuch. Mehrfachauswahl ist möglich.": "Income from the household book. You can select several.", "Suchen": "Search", "Name oder Kategorie": "Name or category", "{} jährlich": "{} yearly", "{} monatlich": "{} monthly", "{} vierteljährlich": "{} quarterly", "{} halbjährlich": "{} half-yearly", "alle {} Monate": "every {} months", "schon zugeordnet in „{}“": "already assigned in “{}”", "Zuordnen ({})": "Assign ({})", "Zurück": "Back", "Keine passenden regelmäßigen Buchungen.": "No matching recurring bookings.", "Über den Finanzplan": "About the financial plan", "Version {}": "Version {}", "Die Daten liegen im selben GitHub-Speicher wie das Haushaltsbuch, im Ordner data/finanz/. Aus dem Haushaltsbuch wird nur gelesen. Der Finanzplan legt dort nie Buchungen an.": "The data is stored in the same GitHub storage as the household book, in the folder data/finanz/. The household book is only read. The financial plan never creates bookings there.", "Bitte einen Namen angeben": "Please enter a name", "Bitte einen Betrag angeben": "Please enter an amount", "Das Ende liegt vor dem Beginn": "The end is before the start", "Position gelöscht": "Position deleted", "Wirklich löschen?": "Really delete?", "nicht verbunden": "not connected", "verbinde …": "connecting …", "Zuerst verbinden": "Connect first", "Der Finanzplan speichert seine Daten im selben GitHub-Speicher wie das Haushaltsbuch. Verbinde dort zuerst deinen Speicher (Einstellungen, Synchronisieren), dann ist er hier sofort bereit.": "The financial plan stores its data in the same GitHub storage as the household book. Connect your storage there first (Settings, Synchronize), then it is ready here right away.", "Haushalt ▾": "Household ▾", "Krypto ▾": "Crypto ▾"});
+</script>
+<script>
+'use strict';
+const APP_VER='4.148';
+const C=window.FPCORE,D=window.FPDATA;
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('de-DE',{minimumFractionDigits:2,maximumFractionDigits:2});
+const eur=n=>nf.format(C.r2(n))+' €';
+const sgn=n=>(n>0?'+':n<0?'−':'')+nf.format(Math.abs(C.r2(n)))+' €';
+const pad=n=>String(n).padStart(2,'0');
+const isoOf=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=()=>isoOf(new Date());
+const pd=s=>{const m=/^(\d{4})-(\d\d)-(\d\d)/.exec(s||'');return m?m[3]+'.'+m[2]+'.'+m[1]:''};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const lc=s=>String(s||'').toLowerCase();
+/* Amount input: "1.234,56", "1234,5" and "12.5" are all understood. */
+function parseNum(s){s=String(s==null?'':s).trim().replace(/[\s€]/g,'');if(!s)return NaN;
+  if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');else if(/^\d{1,3}(\.\d{3})+$/.test(s))s=s.replace(/\./g,'');
+  return /^-?\d+(\.\d+)?$/.test(s)?Number(s):NaN}
+const numIn=n=>n===''||n==null?'':String(n).replace('.',',');
+
+/* ---------- State ---------- */
+const S={plan:D.emptyPlan(),rules:{},rulesList:[],view:'uebersicht',booted:false,got:{p:false,c:false},draft:null,pick:null,pend:false};
+let acc=null,chain=Promise.resolve(),MH=false,MI=false;
+const enqueue=fn=>{chain=chain.then(fn).catch(e=>toast('Speichern fehlgeschlagen: '+((e&&(e.message||e.code))||e)));return chain};
+const IVN=k=>C.IV[k]?C.IV[k].n:k;
+const IVM={1:'monatlich',3:'vierteljährlich',6:'halbjährlich',12:'jährlich'};
+const TABS=[['uebersicht','Übersicht'],['plan','Plan'],['ziele','Ziele'],['invest','Investieren'],['mehr','Mehr']];
+const MORE=[['ruecklagen','Rücklagen','Spartöpfe für Auto, Notgroschen, Urlaub und mehr.'],['finanzierungen','Finanzierungen','Kredit- und Tilgungsrechner für Auto, Immobilie und mehr.'],['szenarien','Szenarien','Mehrere Pläne speichern und vergleichen.'],['steuern','Steuern und Inflation','Steuerprofil, Freibeträge und Kaufkraft.']];
+const SOON={ziele:['Ziele','Sparziele mit Zielbetrag, Termin und benötigter Sparrate.'],invest:['Investitionen','ETF- und Aktien-Rechner mit Gebühren, Steuern und Inflation.']};
+MORE.forEach(m=>SOON[m[0]]=[m[1],m[2]]);
+const MODS=[['h','Haushaltsbuch','index.html?a=h'],['k','Krypto','krypto.html?a=k'],['f','Finanzplan','finanz.html?a=f']];
+
+/* ---------- Window (bottom sheet) ---------- */
+function openModal(html){$('#sheet').innerHTML=html;$('#modal').classList.add('open');if(!MH){try{history.pushState({hbm:1},'');MH=true}catch(e){}}}
+function closeRaw(){$('#modal').classList.remove('open');$('#sheet').innerHTML='';S.draft=null;S.pick=null;if(S.pend){S.pend=false;refresh()}}
+function closeModal(){closeRaw();if(MH){MH=false;if(history.state&&history.state.hbm){MI=true;history.back()}}}
+window.addEventListener('popstate',()=>{if(MI){MI=false;return}if(MH){MH=false;closeRaw()}});
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove('on'),3200)}
+
+/* ---------- Data ---------- */
+function savePlan(){S.plan.v=D.VER;const snap=clone(S.plan);enqueue(()=>acc.write.doc(D.DOCS.plan).set(snap))}
+function overview(){return C.uebersicht(S.plan.items,S.rules,today())}
+function setSync(ok,msg){const e=$('#sync');if(!e)return;e.className='sync'+(ok?'':' wait');e.querySelector('span').textContent=msg||''}
+function onStatus(s){setSync(s.state==='ok'||s.state==='busy',s.msg||'')}
+function maybeBoot(){if(S.booted||!(S.got.p&&S.got.c))return;S.booted=true;render()}
+
+/* ---------- Views ---------- */
+const V={};
+const card=(h,inner)=>`<div class="card"><h2>${h}</h2>${inner}</div>`;
+function sumCard(u){
+  return `<div class="card"><div class="grid"><div><h3>Einnahmen</h3><div class="big pos">${eur(u.ein)}</div><div class="small muted">pro Monat</div></div><div><h3>Ausgaben</h3><div class="big neg">${eur(u.aus)}</div><div class="small muted">pro Monat</div></div><div><h3>Übrig</h3><div class="big ${u.saldo<0?'neg':''}">${sgn(u.saldo)}</div><div class="small muted">pro Monat</div></div></div>${u.einmalEin||u.einmalAus?`<div class="small muted" style="margin-top:8px">Einmalig geplant: Einnahmen ${eur(u.einmalEin)}, Ausgaben ${eur(u.einmalAus)}. Sie zählen nicht im Monatswert.</div>`:''}</div>`}
+function warnBanner(u){return u.warn?`<div class="banner"><b>${u.warn} zugeordnete Buchung${u.warn>1?'en':''} im Haushaltsbuch ${u.warn>1?'weichen ab oder fehlen':'weicht ab oder fehlt'}.</b><div class="small muted">Öffne die Position unter „Plan“, um die Änderung zu übernehmen oder die Zuordnung zu entfernen.</div><div class="btns"><button class="btn sm" data-act="go" data-v="plan">Zum Plan</button></div></div>`:''}
+V.uebersicht=()=>{
+  const u=overview();
+  const areas=[['plan','Einnahmen und Ausgaben',S.plan.items.length?S.plan.items.length+' Planposition'+(S.plan.items.length>1?'en':''):'noch keine Positionen'],['ziele','Ziele','folgt'],['invest','Investitionen','folgt'],['ruecklagen','Rücklagen','folgt'],['finanzierungen','Finanzierungen','folgt'],['szenarien','Szenarien','folgt'],['steuern','Steuern und Inflation','folgt']];
+  return sumCard(u)+warnBanner(u)+`<div class="card flat"><div style="padding:12px 14px"><h3>Bereiche</h3></div><div class="list">${areas.map(([id,n,st])=>`<button class="kv" data-act="go" data-v="${id}"><span><b>${n}</b></span><span class="muted small">${st}</span></button>`).join('')}</div></div>
+  <div class="small muted">Der Finanzplan rechnet mit Annahmen. Er liest Daten aus dem Haushaltsbuch (zum Beispiel regelmäßige Buchungen), legt dort aber nie Buchungen an und ändert keine Kontostände. Renditen und Steuerwerte sind später keine Zusagen.</div>`;
+};
+function posRow(p){
+  const w=C.positionWert(p,S.rules),t=C.IV[p.iv];const today_=today();
+  const st=p.start&&p.start>today_?`<span class="tag">ab ${pd(p.start)}</span>`:p.ende&&p.ende<today_?`<span class="tag">beendet ${pd(p.ende)}</span>`:'';
+  const warn=w.teile.some(x=>x.status.fehlt||x.status.geaendert)?'<span class="tag warn">prüfen</span>':'';
+  const sub=w.quelle==='regeln'?'Regelmäßige Buchungen: '+w.teile.length:IVN(p.iv)+' · '+eur(p.betrag);
+  const right=w.quelle==='manuell'&&p.iv==='einmalig'?`<span class="num" style="font-weight:600">${eur(w.einmal)} <span class="muted small">einmalig</span></span>`:`<span class="num" style="font-weight:600">${eur(w.monat)} <span class="muted small">pro Monat</span></span>`;
+  return `<button class="kv" data-act="pEdit" data-id="${esc(p.id)}"><span style="min-width:0"><b>${esc(p.name)}</b> ${st}${warn}<br><small class="muted">${esc(sub)}${p.kategorie?' · '+esc(p.kategorie):''}</small></span>${right}</button>`;
+}
+V.plan=()=>{
+  const u=overview();
+  const list=art=>S.plan.items.filter(p=>p.art===art).sort((a,b)=>C.positionWert(b,S.rules).monat-C.positionWert(a,S.rules).monat);
+  const blk=(t,art)=>{const l=list(art);return `<div class="card flat"><div style="padding:12px 14px"><h3>${t}</h3></div><div class="list">${l.map(posRow).join('')||'<div class="empty">Noch nichts eingetragen.</div>'}</div></div>`};
+  return sumCard(u)+warnBanner(u)+`<div class="btns"><button class="btn pri" data-act="pNew" data-v="aus">Ausgabe planen</button><button class="btn" data-act="pNew" data-v="ein">Einnahme planen</button></div>`+blk('Einnahmen','ein')+blk('Ausgaben','aus')
+   +`<div class="small muted">Alle Beträge sind auf einen Monat umgerechnet. Wöchentlich zählt mit 52 Wochen pro Jahr geteilt durch 12. Einmalige Positionen stehen getrennt. Zugeordnete regelmäßige Buchungen folgen live dem Haushaltsbuch.</div>`;
+};
+const soon=id=>()=>`<div class="card"><h2>${SOON[id][0]}</h2><div class="muted">${SOON[id][1]}</div><div class="small muted" style="margin-top:8px">Dieser Bereich kommt in einem der nächsten Updates.</div></div>`;
+['ziele','invest','ruecklagen','finanzierungen','szenarien','steuern'].forEach(id=>V[id]=soon(id));
+V.mehr=()=>`<div class="card flat"><div class="list">${MORE.map(([id,n,d])=>`<button class="kv" data-act="go" data-v="${id}"><span style="min-width:0"><b>${n}</b><br><small class="muted">${d}</small></span><span class="muted small">›</span></button>`).join('')}</div></div>`;
+function renderSetup(){
+  $('#hsum').textContent='';setSync(false,'nicht verbunden');
+  $('#main').innerHTML=`<div class="card"><h2>Zuerst verbinden</h2><div class="muted">Der Finanzplan speichert seine Daten im selben GitHub-Speicher wie das Haushaltsbuch. Verbinde dort zuerst deinen Speicher (Einstellungen, Synchronisieren), dann ist er hier sofort bereit.</div><div class="btns"><a class="btn pri" href="index.html?a=h" style="text-decoration:none">Zum Haushaltsbuch</a></div></div>`;
+}
+
+/* ---------- Plan positions: edit window ---------- */
+function newDraft(art){return{id0:'',name:'',art:art||'aus',betrag:'',iv:'monatlich',start:'',ende:'',kategorie:'',refs:[]}}
+function collectDraft(){const d=S.draft;if(!d||!$('#p-n'))return;d.name=$('#p-n').value;d.kategorie=$('#p-k').value;d.start=$('#p-s').value;d.ende=$('#p-e').value;if($('#p-b')){d.betrag=$('#p-b').value;d.iv=$('#p-iv').value}}
+function refsBlock(d){
+  const total=C.r2(d.refs.reduce((s,r)=>s+C.refWert(r,S.rules[r.rid]).wert,0));
+  return `<div class="card flat"><div style="padding:12px 14px"><h3>Zugeordnete regelmäßige Buchungen</h3></div><div class="list">${d.refs.map(r=>{
+    const w=C.refWert(r,S.rules[r.rid]),flags=(w.status.fehlt?'<span class="tag warn">im Haushaltsbuch gelöscht</span>':'')+(w.status.geaendert?'<span class="tag warn">geändert</span>':'')+(w.status.pausiert?'<span class="tag">pausiert</span>':'');
+    return `<div class="kv"><span style="min-width:0"><b>${esc(w.name||r.n||'Regel')}</b> ${flags}<br><small class="muted">${eur(w.wert)} pro Monat${w.status.geaendert?' · gemerkt: '+eur(C.regelMonat(r)):''}</small></span><span style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end">${w.status.geaendert?`<button type="button" class="btn sm" data-act="rAcc" data-rid="${esc(r.rid)}">Übernehmen</button>`:''}<button type="button" class="btn sm ghost" data-act="rDel" data-rid="${esc(r.rid)}">Entfernen</button></span></div>`}).join('')}</div></div><div class="small muted">Summe: ${eur(total)} pro Monat. Die Beträge kommen live aus dem Haushaltsbuch.</div>`;
+}
+function posSheet(){
+  const d=S.draft,isNew=!d.id0,hasRefs=d.refs.length>0;
+  openModal(`<h2>${isNew?'Neue Planposition':'Planposition'}</h2><form data-form="posSave" style="display:flex;flex-direction:column;gap:12px">
+  <div class="field"><label for="p-n">Name</label><input id="p-n" value="${esc(d.name)}" required autocomplete="off"></div>
+  <div class="seg" style="align-self:flex-start"><button type="button" class="${d.art==='aus'?'on':''}" data-act="pArt" data-v="aus">Ausgabe</button><button type="button" class="${d.art==='ein'?'on':''}" data-act="pArt" data-v="ein">Einnahme</button></div>
+  ${hasRefs?refsBlock(d):`<div class="row2"><div class="field"><label for="p-b">Betrag in €</label><input id="p-b" inputmode="decimal" value="${esc(d.betrag)}" autocomplete="off"></div><div class="field"><label for="p-iv">Intervall</label><select id="p-iv">${C.IVKEYS.map(k=>`<option value="${k}" ${k===d.iv?'selected':''}>${esc(IVN(k))}</option>`).join('')}</select></div></div>`}
+  <div class="row2"><div class="field"><label for="p-s">Beginn (optional)</label><input id="p-s" type="date" value="${esc(d.start)}"></div><div class="field"><label for="p-e">Ende (optional)</label><input id="p-e" type="date" value="${esc(d.ende)}"></div></div>
+  <div class="field"><label for="p-k">Kategorie (optional)</label><input id="p-k" value="${esc(d.kategorie)}" autocomplete="off"></div>
+  <div class="btns"><button type="button" class="btn" data-act="pPick">${hasRefs?'Zuordnung ändern':'Regelmäßige Buchungen zuordnen'}</button></div>
+  <div class="btns"><button class="btn pri" type="submit" style="flex:1">Speichern</button><button class="btn" type="button" data-act="close">Abbrechen</button>${isNew?'':'<button class="btn dng" type="button" data-act="pDel">Löschen</button>'}</div></form>`);
+}
+function pickRows(){
+  const want=S.draft.art==='ein'?'in':'out',other=new Map();
+  S.plan.items.forEach(p=>{if(p.id!==S.draft.id0)(p.refs||[]).forEach(r=>other.set(r.rid,p.name))});
+  const q=lc(S.pick.q);
+  const rows=S.rulesList.filter(r=>r.typ===want&&(!q||lc(r.n+' '+(r.k||'')+' '+(r.t||'')).includes(q)));
+  return rows.map(r=>{const o=other.get(r.id),dis=!!o;
+    return `<label class="kv" style="cursor:${dis?'default':'pointer'};opacity:${dis?.55:1}"><span style="min-width:0"><b>${esc(r.n)}</b> ${r.a===false?'<span class="tag">pausiert</span>':''}<br><small class="muted">${o?'schon zugeordnet in „'+esc(o)+'“':eur(r.b)+' '+(IVM[r.iv]||'alle '+r.iv+' Monate')+' · '+eur(C.regelMonat(r))+' pro Monat'+(r.k?' · '+esc(r.k):'')}</small></span><input type="checkbox" data-rid="${esc(r.id)}" ${S.pick.sel.has(r.id)?'checked':''} ${dis?'disabled':''} style="width:22px;height:22px"></label>`}).join('')||'<div class="empty">Keine passenden regelmäßigen Buchungen.</div>';
+}
+function pickSheet(){
+  openModal(`<h2>Regelmäßige Buchungen zuordnen</h2><div class="small muted">${S.draft.art==='ein'?'Einnahmen':'Ausgaben'} aus dem Haushaltsbuch. Mehrfachauswahl ist möglich.</div>
+  <div class="field"><label for="pk-q">Suchen</label><input id="pk-q" value="${esc(S.pick.q)}" autocomplete="off" placeholder="Name oder Kategorie"></div>
+  <div class="card flat"><div class="list" id="pk-list">${pickRows()}</div></div>
+  <div class="btns"><button class="btn pri" type="button" data-act="pPickOk" style="flex:1" id="pk-ok">Zuordnen (${S.pick.sel.size})</button><button class="btn" type="button" data-act="pPickNo">Zurück</button></div>`);
+}
+
+/* ---------- Actions ---------- */
+const A={
+  go:t=>{S.view=t.dataset.v;render()},
+  close:()=>closeModal(),
+  modMenu:()=>openModal(`<h2>Modul wählen</h2><div class="card flat"><div class="list">${MODS.map(([k,n,u])=>`<a class="kv" href="${u}" style="text-decoration:none;color:inherit"><span><b>${n}</b></span><span class="num">${k==='f'?'✓':'›'}</span></a>`).join('')}</div></div><div class="btns"><button class="btn" data-act="close">Schließen</button></div>`),
+  info:()=>openModal(`<h2>Über den Finanzplan</h2><div class="small muted">Version ${APP_VER}</div><div>Die Daten liegen im selben GitHub-Speicher wie das Haushaltsbuch, im Ordner data/finanz/. Aus dem Haushaltsbuch wird nur gelesen. Der Finanzplan legt dort nie Buchungen an.</div><div class="btns"><a class="btn" href="index.html?a=h" style="text-decoration:none">Zum Haushaltsbuch</a><button class="btn" data-act="close">Schließen</button></div>`),
+  pNew:t=>{S.draft=newDraft(t.dataset.v);posSheet()},
+  pEdit:t=>{const p=S.plan.items.find(x=>x.id===t.dataset.id);if(!p)return;S.draft={id0:p.id,name:p.name,art:p.art,betrag:numIn(p.betrag),iv:p.iv,start:p.start,ende:p.ende,kategorie:p.kategorie,refs:clone(p.refs||[])};posSheet()},
+  pArt:t=>{collectDraft();const d=S.draft;d.art=t.dataset.v;const want=d.art==='ein'?'in':'out';d.refs=d.refs.filter(r=>r.typ===want);posSheet()},
+  pPick:()=>{collectDraft();S.pick={sel:new Set(S.draft.refs.map(r=>r.rid)),q:''};pickSheet()},
+  pPickNo:()=>{S.pick=null;posSheet()},
+  pPickOk:()=>{const d=S.draft,keep=d.refs.filter(r=>S.pick.sel.has(r.rid)),have=new Set(keep.map(r=>r.rid));
+    S.rulesList.forEach(r=>{if(S.pick.sel.has(r.id)&&!have.has(r.id))keep.push({rid:r.id,b:+r.b||0,iv:+r.iv||1,typ:r.typ==='in'?'in':'out',n:r.n||''})});
+    d.refs=keep;S.pick=null;posSheet()},
+  rAcc:t=>{collectDraft();const r=S.draft.refs.find(x=>x.rid===t.dataset.rid),rule=S.rules[t.dataset.rid];if(r&&rule){r.b=+rule.b||0;r.iv=+rule.iv||1;r.typ=rule.typ==='in'?'in':'out';r.n=rule.n||r.n}posSheet()},
+  rDel:t=>{collectDraft();S.draft.refs=S.draft.refs.filter(r=>r.rid!==t.dataset.rid);posSheet()},
+  pDel:t=>{if(t.dataset.confirm==='1'){S.plan.items=S.plan.items.filter(p=>p.id!==S.draft.id0);savePlan();closeModal();render();toast('Position gelöscht');return}t.dataset.confirm='1';t.textContent='Wirklich löschen?'}
+};
+const FORMS={
+  posSave:()=>{
+    collectDraft();const d=S.draft;if(!d.name.trim())return toast('Bitte einen Namen angeben');
+    let betrag=0;if(!d.refs.length){betrag=parseNum(d.betrag);if(isNaN(betrag)||betrag<0)return toast('Bitte einen Betrag angeben')}
+    if(d.start&&d.ende&&d.ende<d.start)return toast('Das Ende liegt vor dem Beginn');
+    const old=d.id0?S.plan.items.find(p=>p.id===d.id0):null;
+    const p=C.normPos(Object.assign({},old||{},{id:d.id0||undefined,name:d.name,art:d.art,betrag,iv:d.iv,start:d.start,ende:d.ende,kategorie:d.kategorie,refs:d.refs}));
+    if(old)S.plan.items=S.plan.items.map(x=>x.id===old.id?p:x);else S.plan.items.push(p);
+    savePlan();closeModal();render();toast('Gespeichert');
+  }
+};
+document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(ev.target.id==='modal'){closeModal();return}if(t&&A[t.dataset.act])A[t.dataset.act](t,ev)});
+document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;if(FORMS[f.dataset.form])FORMS[f.dataset.form](f)});
+document.addEventListener('input',ev=>{if(ev.target.id==='pk-q'&&S.pick){S.pick.q=ev.target.value;$('#pk-list').innerHTML=pickRows()}});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.dataset.rid&&S.pick&&t.type==='checkbox'){t.checked?S.pick.sel.add(t.dataset.rid):S.pick.sel.delete(t.dataset.rid);const b=$('#pk-ok');if(b)b.textContent='Zuordnen ('+S.pick.sel.size+')'}});
+
+/* ---------- Frame ---------- */
+function renderTabs(){$('#tabs').innerHTML=TABS.map(([id,l])=>`<button class="${S.view===id||(id==='mehr'&&MORE.some(m=>m[0]===S.view))?'on':''}" data-act="go" data-v="${id}">${l}</button>`).join('')}
+function updateHeader(){const e=$('#hsum');if(!S.booted){e.textContent='Lade Daten …';return}const u=overview();e.innerHTML='Übrig pro Monat: <b>'+sgn(u.saldo)+'</b>'}
+function render(){renderTabs();updateHeader();const m=$('#main');if(!S.booted){m.innerHTML='<div class="empty">Lade Daten …</div>';return}m.innerHTML=V[S.view]();window.scrollTo(0,0)}
+function refresh(){if($('#modal.open')){S.pend=true;updateHeader();return}const y=window.scrollY;renderTabs();updateHeader();if(S.booted){$('#main').innerHTML=V[S.view]();window.scrollTo(0,y)}}
+window.addEventListener('langchange',()=>{render()});
+
+function start(){
+  renderTabs();
+  const c=window.HBX&&HBX.ghLoad();
+  if(!c){renderSetup();return}
+  const db=HBX.ghMake(c,onStatus);acc=FPREAD.makeAccess(db);
+  const timer=setTimeout(()=>{S.got.p=S.got.c=true;maybeBoot()},6000);
+  acc.read.doc(D.DOCS.plan).onSnapshot(s=>{
+    if(!S.got.p||!s.metadata.hasPendingWrites)S.plan=s.exists?D.migratePlan(clone(s.data())):D.emptyPlan(); /* the first snapshot always wins (unsynced local changes of an earlier visit must show up); later own writes are echoes */
+    S.got.p=true;if(S.booted)refresh();else maybeBoot();
+  });
+  acc.read.doc('config/main').onSnapshot(s=>{
+    const cfg=s.exists?s.data():null,list=(cfg&&Array.isArray(cfg.regeln)?cfg.regeln:[]).filter(r=>r&&r.id);
+    S.rulesList=clone(list);S.rules=C.regelnMap(S.rulesList);S.got.c=true;if(S.booted)refresh();else maybeBoot();
+  });
+  acc.startSync();
+}
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+start();
+</script>
+</body></html>

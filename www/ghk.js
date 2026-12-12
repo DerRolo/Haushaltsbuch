@@ -20,7 +20,7 @@ function parseCode(s){
 }
 
 /* ----- Schutz: Das Krypto-Buch darf nie in ein Repository schreiben, das Haushaltsbuch-Daten enthält ----- */
-const BADP=/^data\/(monate|steuer|sprit|hschnell)\//;
+const BADP=/^data\/(monate|steuer|sprit|hschnell|finanz)\//;
 const BADK=/^backup\/h-/;
 const OTHER_KEY='hb-gh';
 const nameBad=(o,r)=>{if(/haushalt/i.test(String(r)))return true;try{const x=JSON.parse(localStorage.getItem(OTHER_KEY)||'null');if(x&&x.owner&&x.repo&&String(x.owner).toLowerCase()===String(o).toLowerCase()&&String(x.repo).toLowerCase()===String(r).toLowerCase())return true}catch(e){}return false};
