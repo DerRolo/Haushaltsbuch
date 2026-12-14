@@ -1,4 +1,4 @@
-const C='hb-v174';
+const C='hb-v175';
 const FILES=['./','index.html','krypto.html','finanz.html','fp-core.js','fp-data.js','fp-read.js','gh.js','ghk.js','upd.js','changelog.js','tutorial.js','bn.js','kg.js','theme.js','calcin.js','manifest.webmanifest','icon-192.png','icon-512.png','icon-krypto-192.png','icon-krypto-512.png','icon-plan-192.png','icon-plan-512.png','fav-haushalt.png','fav-krypto.png','fav-plan.png','vendor/jspdf.umd.min.js','vendor/jspdf.plugin.autotable.min.js'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

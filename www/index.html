@@ -5,6 +5,8 @@
 .bell{position:relative;display:inline-flex;align-items:center;padding:5px 9px}.bdg{position:absolute;top:-6px;right:-6px;min-width:18px;height:18px;border-radius:9px;background:#d93025;color:#fff;font:700 11px/18px system-ui,sans-serif;text-align:center;padding:0 4px}.bdg[hidden]{display:none}.nti{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:12px 14px;border:0;border-bottom:1px solid var(--line);background:transparent;color:inherit;font:inherit;cursor:pointer}.nti.new{background:rgba(217,48,37,.07)}.nti .nd{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;background:transparent}.nti.new .nd{background:#d93025}.nti small{display:block;color:var(--muted)}
 .dsum{display:block;margin-top:3px;font-weight:400}.dsum:empty{display:none}details[open] .dsum{display:none}.mini{display:inline-block;font-size:11px;font-weight:500;padding:1px 8px;border-radius:999px;background:rgba(14,107,91,.12);color:var(--accent,#0e6b5b);margin:0 4px 2px 0}
 .qv{display:flex;flex-wrap:wrap;gap:6px}.qd{border-top:1px solid var(--line);padding:10px 14px;display:flex;gap:10px;align-items:center}.qd .qm{flex:1;min-width:0}.qd .qm small{display:block;color:var(--muted)}.qd .qa{font-weight:700;white-space:nowrap}.qmiss{color:#b26a00;font-size:12px}
+/* Waagerechte Leisten: Rand weich ausblenden, nur wo noch Inhalt kommt (Klassen fl/fr setzt theme.js) */
+.fl,.fr{--mk:linear-gradient(to right,#000,#000);-webkit-mask-image:var(--mk);mask-image:var(--mk)}.fr{--mk:linear-gradient(to right,#000 calc(100% - 28px),transparent)}.fl{--mk:linear-gradient(to left,#000 calc(100% - 28px),transparent)}.fl.fr{--mk:linear-gradient(to right,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 </style>
 </head><body>
 <title>Haushaltsbuch</title>
@@ -12,19 +14,20 @@
 <style>
 /* Layout: schmale Spalte (max 760px), Kopfzeile mit Vermögen, Tab-Leiste unten am Handy / oben am PC, Formulare als Bottom-Sheet */
 :root{
-  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#15201C; --muted:#5E6B66; --line:#DCE2DF;
-  --accent:#0E6B5B; --accent-ink:#FFFFFF; --soft:#E4EEEB; --pos:#16794A; --neg:#B23A2E; --warn:#9A6A12;
-  --c1:#0E6B5B; --c2:#2F5FA8; --c3:#B7791F; --c4:#8A4F9E; --scrim:rgba(10,20,16,.45);
+  /* Status- und Diagrammfarben je Rolle mit gleicher Helligkeit: OKLCH L 52 % hell, 75 % dunkel (siehe CHANGELOG 4.150) */
+  --bg:#F2F4F3; --surface:#FFFFFF; --ink:#15201C; --muted:#5E6B66; --line:rgb(0 0 0 / .1);
+  --accent:#0E6B5B; --accent-ink:#FFFFFF; --soft:#E4EEEB; --pos:#1B7C4D; --neg:#B23A2E; --warn:#8C5F01;
+  --c1:#0E6B5B; --c2:#3768B2; --c3:#905C05; --c4:#874D9B; --scrim:rgba(10,20,16,.45); --lift:transparent; --edge:0 0 #0000;
   --f-head:'Space Grotesk',system-ui,sans-serif; --f-body:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#0F1412; --surface:#171E1B; --ink:#E5ECE8; --muted:#97A39E; --line:#2A3430;
-  --accent:#4DBFA3; --accent-ink:#0B1411; --soft:#1F2C28; --pos:#5CCB93; --neg:#F0877B; --warn:#E0B05A;
-  --c1:#4DBFA3; --c2:#7FA6E8; --c3:#E0B05A; --c4:#C79AD8; --scrim:rgba(0,0,0,.6); color-scheme:dark}}
+  --bg:#0F1412; --surface:#171E1B; --ink:#E5ECE8; --muted:#97A39E; --line:rgb(255 255 255 / .1);
+  --accent:#4DBFA3; --accent-ink:#0B1411; --soft:#1F2C28; --pos:#58C78F; --neg:#F58C80; --warn:#D5A54F;
+  --c1:#4DBFA3; --c2:#87AFF1; --c3:#D5A54F; --c4:#C79AD8; --scrim:rgba(0,0,0,.6); --lift:rgb(255 255 255 / .05); --edge:inset 0 1px 0 rgb(255 255 255 / .06); color-scheme:dark}}
 :root[data-theme="dark"]{
-  --bg:#0F1412; --surface:#171E1B; --ink:#E5ECE8; --muted:#97A39E; --line:#2A3430;
-  --accent:#4DBFA3; --accent-ink:#0B1411; --soft:#1F2C28; --pos:#5CCB93; --neg:#F0877B; --warn:#E0B05A;
-  --c1:#4DBFA3; --c2:#7FA6E8; --c3:#E0B05A; --c4:#C79AD8; --scrim:rgba(0,0,0,.6); color-scheme:dark}
+  --bg:#0F1412; --surface:#171E1B; --ink:#E5ECE8; --muted:#97A39E; --line:rgb(255 255 255 / .1);
+  --accent:#4DBFA3; --accent-ink:#0B1411; --soft:#1F2C28; --pos:#58C78F; --neg:#F58C80; --warn:#D5A54F;
+  --c1:#4DBFA3; --c2:#87AFF1; --c3:#D5A54F; --c4:#C79AD8; --scrim:rgba(0,0,0,.6); --lift:rgb(255 255 255 / .05); --edge:inset 0 1px 0 rgb(255 255 255 / .06); color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font:14px/1.45 var(--f-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 84px}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
@@ -106,7 +109,7 @@ tfoot td{font-weight:700}
 .empty{padding:22px 14px;text-align:center;color:var(--muted)}
 #modal{position:fixed;inset:0;z-index:40;background:var(--scrim);display:none;align-items:flex-end;justify-content:center}
 #modal.open{display:flex}
-#modal .sheet{background:var(--surface);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+#modal .sheet{background:linear-gradient(var(--lift),var(--lift)),var(--surface);box-shadow:var(--edge);width:100%;max-width:560px;max-height:92%;overflow:auto;border-radius:14px 14px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
 @media (min-width:700px){#modal{align-items:center}#modal .sheet{border-radius:14px}}
 #toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(76px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:9px 14px;border-radius:8px;z-index:50;font-weight:500;max-width:90%;display:none}
 #toast.on{display:block}
@@ -118,9 +121,9 @@ tfoot td{font-weight:700}
 h3 .ibtn,h2 .ibtn{margin-left:8px;vertical-align:middle}h3:has(.ibtn),h2:has(.ibtn){display:flex;align-items:center;gap:6px}h3 .ibtn,h2 .ibtn{margin-left:auto}
 .tabinfo{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:8px}
 .infotxt p,.infotxt h3{margin:0 0 10px}.infotxt h3{margin-top:14px;font-size:15px}
-.ex{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}.exr{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.exv{flex:none;min-width:96px;max-width:110px;border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-weight:600;background:var(--surface)}.exa{color:var(--muted)}
+.ex{border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin:0 0 12px}.exr{display:flex;align-items:center;gap:8px;padding:4px 0;font-size:13px}.exv{flex:none;min-width:96px;max-width:110px;border:1px solid var(--line);border-radius:calc(10px - 8px);padding:4px 8px;font-weight:600;background:var(--surface)}.exa{color:var(--muted)}
 .acw{position:relative}
-.ac{position:absolute;left:0;right:0;top:100%;z-index:30;background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:2px;box-shadow:0 6px 18px rgba(0,0,0,.18);max-height:260px;overflow:auto}
+.ac{position:absolute;left:0;right:0;top:100%;z-index:30;background:linear-gradient(var(--lift),var(--lift)),var(--surface);border:1px solid var(--line);border-radius:8px;margin-top:2px;box-shadow:0 6px 18px rgba(0,0,0,.18),var(--edge);max-height:260px;overflow:auto}
 .aci{padding:9px 12px;font-size:14px;cursor:pointer}.aci.on{background:var(--accent);color:var(--accent-ink)}
 #banner:empty{display:none}.segrow .seg{flex-wrap:nowrap}.segrow .seg button{padding:8px 9px;font-size:13px;white-space:nowrap}.segrow{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .segrow .seg.ic{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;flex:1;min-width:0}.segrow .seg.ic button{display:flex;flex-direction:column;align-items:center;gap:1px;padding:6px 2px;font-size:11.5px;line-height:1.2}.seg.ic button i{font-style:normal;font-size:17px;line-height:1.2}.soon{margin:0 0 10px}.soon .chip{font-size:12px;padding:5px 10px}.soonl{margin-top:6px;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:flex;flex-direction:column;gap:3px}.soonl[hidden]{display:none}
@@ -1137,7 +1140,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.149',APP_DATE='10.12.2026';
+const APP_VER='4.150',APP_DATE='10.12.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>

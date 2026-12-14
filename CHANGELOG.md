@@ -2,6 +2,15 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.150 (14.12.2026)
+
+**Verbessert**
+- Design-Feinschliff in allen drei Teilen: Rahmen und Trennlinien sind halbtransparent und passen sich jedem Farbschema an
+- Grün, Rot und Orange sowie die Diagrammfarben wirken gleich hell und sind gut lesbar (Kontrast mindestens 5:1)
+- Dunkel: Fenster, Menüs und Vorschlagslisten heben sich mit etwas hellerer Fläche und feiner Lichtkante von den Karten ab
+- Waagerechte Leisten (Reiter unten, Wallet-Auswahl, Filter) blenden am Rand weich aus, wenn dort noch etwas kommt
+- Krypto-Buch: Fenster nutzen auf dem Handy die echte sichtbare Höhe; Symbole in Reitern und Menü etwas feiner
+
 ## 4.149 (14.12.2026)
 
 **Verbessert**

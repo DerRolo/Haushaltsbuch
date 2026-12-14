@@ -16,11 +16,12 @@ const P={
  amoled:{n:'AMOLED-Schwarz',l:['#F2F4F3','#FFFFFF','#15201C','#5E6B66','#DCE2DF','#0E6B5B','#FFFFFF','#E4EEEB'],d:['#000000','#0B0D0C','#E8EEEB','#8C9893','#1D2421','#4DBFA3','#06100C','#131A17']}
 };
 const V=['--bg','--surface','--ink','--muted','--line','--accent','--accent-ink','--soft'];
-const rule=a=>V.map((k,i)=>k+':'+a[i]).join(';')+';--c1:'+a[5];
+/* Linie (Index 4) halbtransparent statt fester Ton, damit sie zu jeder Fläche passt */
+const rule=(a,dk)=>V.map((k,i)=>k+':'+(i===4?(dk?'rgb(255 255 255 / .1)':'rgb(0 0 0 / .1)'):a[i])).join(';')+';--c1:'+a[5];
 function css(){let o='';for(const id in P){const p=P[id];if(!p.l)continue;
   o+=`:root[data-pal="${id}"]{${rule(p.l)}}`;
-  o+=`@media (prefers-color-scheme: dark){:root[data-pal="${id}"]:not([data-theme="light"]){${rule(p.d)}}}`;
-  o+=`:root[data-pal="${id}"][data-theme="dark"]{${rule(p.d)}}`}
+  o+=`@media (prefers-color-scheme: dark){:root[data-pal="${id}"]:not([data-theme="light"]){${rule(p.d,1)}}}`;
+  o+=`:root[data-pal="${id}"][data-theme="dark"]{${rule(p.d,1)}}`}
   return o}
 function apply(){const t=ld(),r=document.documentElement;
   if(t.m==='light'||t.m==='dark')r.setAttribute('data-theme',t.m);else r.removeAttribute('data-theme');
@@ -37,5 +38,12 @@ const TH=window.THEME={apply,
  set(o){const t=Object.assign(ld(),o);sv(t);apply();const b=document.getElementById('th-box');if(b){const n=document.createElement('div');n.innerHTML=TH.html();b.replaceWith(n.firstChild)}}};
 const cs=document.createElement('style');cs.textContent='.thgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.thsw{display:flex;flex-direction:column;align-items:center;gap:4px;background:transparent;border:0;padding:4px 0;color:var(--muted);font-size:11px;cursor:pointer}.thsw .thc{width:44px;height:44px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center}.thsw .thc i{width:22px;height:22px;border-radius:50%;display:block}.thsw.on{color:var(--ink);font-weight:700}.thsw.on .thc{box-shadow:0 0 0 3px var(--surface),0 0 0 5px var(--accent)}.thn{text-align:center;line-height:1.15}';(document.head||document.documentElement).appendChild(cs);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-th-m],[data-th-p]');if(!b)return;if(b.dataset.thM)TH.set({m:b.dataset.thM});else TH.set({p:b.dataset.thP})});
+/* Waagerechte Leisten: .fl/.fr markieren, an welcher Seite noch Inhalt kommt (CSS blendet dort weich aus) */
+const FS='nav.tabs,.btabs,.wchips';
+const fade=el=>{const m=el.scrollWidth-el.clientWidth;el.classList.toggle('fl',m>2&&el.scrollLeft>2);el.classList.toggle('fr',m>2&&el.scrollLeft<m-2)};
+let fq=0;const fall=()=>{if(fq)return;fq=requestAnimationFrame(()=>{fq=0;document.querySelectorAll(FS).forEach(fade)})};
+document.addEventListener('scroll',e=>{const t=e.target;if(t.matches&&t.matches(FS))fade(t)},true);
+addEventListener('resize',fall);
+document.addEventListener('DOMContentLoaded',()=>{fall();new MutationObserver(fall).observe(document.body,{childList:true,subtree:true})});
 if(window.matchMedia)try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{const b=document.getElementById('th-box');if(b){const n=document.createElement('div');n.innerHTML=TH.html();b.replaceWith(n.firstChild)}})}catch(e){}
 })();
