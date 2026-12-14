@@ -2,6 +2,59 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.149 (14.12.2026)
+
+**Verbessert**
+- Neues App-Icon: das Buch mit Münze, sauber neu gezeichnet. Jeder Teil hat seine eigene Münze: € im Haushaltsbuch, ₿ im Krypto-Buch, ein Tortenstück im Finanzplan (Browser-Tab und Startbildschirm)
+
+## 4.148 (11.12.2026)
+
+**Neu**
+- Finanzplan: Neues drittes Modul mit eigener Seite (finanz.html). Bereiche: Übersicht, Plan (Einnahmen und Ausgaben), Ziele, Investieren und Mehr. Ziele, Investitionen, Rücklagen, Finanzierungen, Szenarien sowie Steuern und Inflation folgen in den nächsten Updates
+- Finanzplan, Plan: Planpositionen für Einnahmen und Ausgaben, einmalig, wöchentlich, monatlich, vierteljährlich, halbjährlich oder jährlich, mit Beginn und Ende. Alles wird auf einen Monatswert umgerechnet, Einmaliges steht getrennt
+- Finanzplan, Zuordnung: Regelmäßige Buchungen aus dem Haushaltsbuch lassen sich einer Planposition zuordnen (Suche, Mehrfachauswahl, schon zugeordnete sind markiert). Die Beträge folgen live dem Haushaltsbuch. Ändert oder löscht du dort eine Regel, zeigt der Plan eine Warnung und du kannst die Änderung übernehmen. Es entstehen weder Kopien noch Buchungen
+- Modul-Menü: Der Knopf oben rechts („Haushalt ▾“, „Krypto ▾“, „Finanzplan ▾“) wechselt zwischen den drei Modulen und merkt sich das zuletzt benutzte
+- Sicherung: Enthält jetzt auch die Daten des Finanzplans. Beim Wiederherstellen werden nur Finanzplan-Dokumente zurückgeschrieben, die in der Sicherung stehen
+
+**Behoben**
+- Das Krypto-Buch verweigert jetzt auch ein Repository, das Finanzplan-Daten enthält (wie schon bei Haushaltsbuch-Daten)
+
+## 4.147 (10.12.2026)
+
+**Neu**
+- Auto, Kosten: Jede Kostenart ist antippbar und öffnet eine Liste aller zugehörigen Buchungen (neueste zuerst, mit Summe). Auch die Zellen der Jahres- und Monatstabelle öffnen die Liste für dieses Jahr bzw. diesen Monat. Eine Buchung antippen zum Ansehen, Bearbeiten oder Löschen, danach bist du wieder in der Liste. Tankvorgänge öffnen das Tankbuch-Formular
+- Auto, Anschaffung: Neue Arten „Kaufpreis“, „Anschaffungsnebenkosten“, „Umbau/Investition“ und „Außergewöhnliche Einmalzahlung“ (beim Buchen unter „Art“). Sie zählen nicht zu den laufenden Kosten. Die Übersicht zeigt „Laufende Kosten“, „Anschaffung“ und „Gesamt inkl. Anschaffung“ getrennt, Durchschnitte und Kosten pro Kilometer beruhen nur auf den laufenden Kosten
+
+**Behoben**
+- Auto, Kostenübersicht: Buchungen mit einer Art, die nicht in der Liste stand, fehlten in der Aufstellung, obwohl sie in der Summe mitzählten. Sie erscheinen jetzt auch in der Liste
+
+## 4.146 (10.12.2026)
+
+**Neu**
+- Proxy für Börsen: Knopf „Worker prüfen“ zeigt, ob dein Cloudflare-Worker den aktuellen Code hat (Abfrage nur auf Tipp, nur an deinen eigenen Worker). Dazu ein Knopf „Cloudflare öffnen“ und ein Hinweis, was nach einem App-Update zu tun ist
+- Der Worker-Code heißt jetzt überall tools/crypto-proxy.js (Version 4, meldet seine Version unter /version)
+
+**Behoben**
+- Offline-Liste (Service Worker) enthielt calcin.js nicht, die Rechenfelder im Krypto-Buch fehlten dadurch ohne Netz
+
+## 4.145 (10.12.2026)
+
+**Behoben**
+- Euro-Abgleich mit der Börse: Die Einbuchung („Euro-Guthaben mit Börse abgeglichen“) bekam das Datum von jetzt und stand damit hinter allen Käufen. Darum meldete die Lückenprüfung jeden Kauf als „fehlt in …“. Jetzt wird die Einzahlung kurz vor den Zeitpunkt gesetzt, an dem das Euro-Guthaben erstmals ins Minus rutscht. Gilt auch für „Euro-Guthaben abgleichen“ von Hand und für „Alle von der Börse übernehmen“. Bereits gebuchte Ausgleiche lassen sich über Bearbeiten auf das richtige Datum setzen
+
+## 4.144 (10.12.2026)
+
+**Behoben**
+- Gate.io EU: Der Abruf scheiterte mit „Missing required header: Timestamp“, weil Gate EU schon die öffentliche Zeitabfrage ohne Zeitstempel ablehnt. Die App sendet ihn jetzt mit, und die Zeitabfrage ist bei Gate.io (EU und international) optional: Schlägt sie fehl, geht der Abruf trotzdem weiter
+
+## 4.143 (10.12.2026)
+
+**Neu**
+- Krypto, Börsen-API: Neue Börse „Gate.io EU“. Gate.io EU ist ein eigenes Unternehmen mit eigenen Konten, eigenen API-Schlüsseln und eigener Adresse (api.gateeu.com). Ein Schlüssel von Gate.io international wird dort abgelehnt und umgekehrt. Beim Anlegen oder unter „API einbinden“ also je nach Konto „Gate.io“ oder „Gate.io EU“ wählen
+
+**Behoben**
+- Gate.io EU: Ein Schlüssel aus dem EU-Konto meldete bei „Gate.io“ immer „ungültig“, weil die App nur den internationalen Server fragte
+
 ## 4.142 (10.12.2026)
 
 **Neu**
