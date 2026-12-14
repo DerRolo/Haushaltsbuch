@@ -1,0 +1,20 @@
+{
+  "brand": "Haushaltsbuch",
+  "tagline": "Haushaltsbuch · Krypto-Buch · Finanzplan",
+  "brief": "Eine private Finanz-App aus drei Teilen: Haushaltsbuch, Krypto-Tracking und Finanzplanung. Das bisherige Icon (Buch mit Münze) bleibt die Basis und wird zur Familie.",
+  "adjectives": ["vertraut", "ruhig", "ordentlich", "zusammengehörig"],
+  "criteria": "Erfolg: bleibt als das bekannte Icon erkennbar, jeder Teil ist sofort unterscheidbar, funktioniert bei 16 px und einfarbig.",
+  "mockups": ["app-icon", "favicon-tab", "sticker"],
+  "brand_color": "#0E6B5B",
+  "tile_color": "#0E6B5B",
+  "greyscale": false,
+  "designer": "Claude",
+  "round": 2,
+  "concepts": [
+    {"name": "Haushaltsbuch", "symbol": "haushalt-mono.svg", "symbol_on_tile": "haushalt-app.svg", "idea": "Das Buch mit der Euro-Münze: der Hauptteil.", "rationale": ["Gleiche Form wie bisher, nur sauber gebaut", "Münze als Ring mit echtem Loch, Zeilen als Buchinhalt"]},
+    {"name": "Krypto-Buch", "symbol": "krypto-mono.svg", "symbol_on_tile": "krypto-app.svg", "idea": "Dasselbe Buch, in der Münze das ₿.", "rationale": ["Sofort als Teil derselben Familie erkennbar", "Unterschied nur im Münz-Zeichen"]},
+    {"name": "Finanzplan", "symbol": "plan-mono.svg", "symbol_on_tile": "plan-app.svg", "idea": "Dasselbe Buch, in der Münze ein Tortenstück: der geplante Anteil.", "rationale": ["Plan = Anteile verteilen", "Kein Pfeil nach oben, kein Klischee"]}
+  ],
+  "recommendation": "Alle drei als Familie: ein Buch, drei Münzen.",
+  "next_steps": ["Icons sind in Version 4.149 eingebaut", "Neue APK bauen, damit der Startbildschirm das neue Icon zeigt"]
+}
