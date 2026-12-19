@@ -2,6 +2,17 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.150 (19.12.2026)
+
+**Neu**
+- Vorschläge: Das Feld Info (Haushaltsbuch: Eintragen, Bearbeiten, Regeln) und das Feld Notiz (Krypto-Buch) schlagen jetzt frühere Texte vor. Im Haushaltsbuch stehen Infos zum gleichen Empfänger oben. Im Krypto-Buch kommen nur selbst getippte Notizen in die Liste, keine Import- oder Sync-Texte
+
+**Verbessert**
+- Vorschläge: Die Leertaste übernimmt wie in Excel den markierten Vorschlag, bei Von und Nach im Haushaltsbuch sowie bei Coin und Tag im Krypto-Buch. Umschalt+Leertaste tippt ein normales Leerzeichen, zum Beispiel für einen neuen Namen, der mit einem vorhandenen beginnt
+
+**Behoben**
+- Gate.io und Gate.io EU: Euro-Einzahlungen und -Auszahlungen werden jetzt als Euro-Buchung (ein/aus in €) eingetragen. Vorher wurden sie als Coin „EUR“ behandelt und fehlten dadurch im Euro-Bestand, sodass sie als Zubuchung nachgetragen werden mussten. Liefert die Schnittstelle trotz Euro-Guthaben keine Einzahlung, steht beim Sync eine Warnung
+
 ## 4.149 (14.12.2026)
 
 **Verbessert**

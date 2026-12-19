@@ -366,7 +366,7 @@ eintragen:{t:'So trägst du eine Buchung ein',h:`<p>Beispiel: Du kaufst bei Rewe
 <h3>Von und Nach</h3><p>Ist eines der beiden eines deiner <b>Konten</b>, ändert sich dessen Stand. Das andere ist einfach Quelle oder Empfänger.<br>Gehalt: Von „Arbeitgeber“, Nach „Girokonto“, Kategorie Gehalt.<br>Geld abheben: Von „Girokonto“, Nach „Bargeld“, Kategorie Übertrag (zählt weder als Einnahme noch als Ausgabe).</p>
 <h3>Was merkt sich die App automatisch?</h3><p>Sobald du bei <b>Nach</b> einen Empfänger einträgst, den du schon kennst (zum Beispiel Rewe), füllt die App <b>Kategorie, Zusatz und Steuer-Auswahl der letzten Buchung mit diesem Empfänger</b> vor. Du musst also meist nur Betrag und Empfänger tippen. Änderst du die Auswahl, gilt beim nächsten Mal die neue.<br>Auch das zuletzt benutzte Konto bei „Von“ und das zuletzt gewählte Datum bleiben erhalten. Unter „Häufig in den letzten Monaten“ stehen deine üblichen Buchungen zum Antippen.<br>Gespeichert wird <b>jede Buchung sofort</b> auf dem Gerät und kurz danach automatisch im Daten-Speicher (oben: „synchron“).</p>
 <h3>Tanken und Serie</h3><p><b>⛽ Tanken</b> legt den Tankvorgang im Tankbuch und die Buchung „Tankstelle“ in einem Schritt an. <b>🔁 Serie nachtragen</b> bucht vergessene regelmäßige Zahlungen von … bis … (wöchentlich, monatlich, …) auf einmal.</p>
-<h3>Am PC</h3><p>Enter springt zum nächsten Feld, im letzten Feld bucht Enter, Strg+Enter bucht sofort. Im Datum ändern ↑ und ↓ den Wert. In der Vorschlagsliste wählt Enter nur den markierten Eintrag aus, es bucht nicht.</p>`},
+<h3>Am PC</h3><p>Enter springt zum nächsten Feld, im letzten Feld bucht Enter, Strg+Enter bucht sofort. Im Datum ändern ↑ und ↓ den Wert. In der Vorschlagsliste wählt Enter nur den markierten Eintrag aus, es bucht nicht. Bei Von und Nach übernimmt auch die Leertaste den markierten Vorschlag (Umschalt+Leertaste tippt ein normales Leerzeichen). Auch das Feld Info schlägt frühere Texte vor.</p>`},
 kats:{t:'Kategorien',h:`<p>Die <b>Kategorie</b> sagt, wofür das Geld ist. Jede Buchung hat genau eine. Die Auswertung rechnet nach Kategorien.</p>
 <p><b>Art</b> der Kategorie: <b>Einnahme</b> (Gehalt, Geschenke …), <b>Ausgabe</b> (Fixkosten, Spaßkosten …), <b>Rückerstattung</b> (Geld kommt zurück und mindert die Ausgaben) und <b>Intern</b> (Übertrag zwischen eigenen Konten und Ausgleich zählen weder als Einnahme noch als Ausgabe).</p>
 <p><b>Archivieren</b> blendet eine Kategorie bei neuen Buchungen aus, alte Buchungen behalten sie. <b>Löschen</b> geht nur, wenn sie in keiner Buchung vorkommt. „Ausgleich“ ist fest eingebaut.</p>`},
@@ -400,7 +400,7 @@ eintragen:{t:'How to enter a transaction',h:`<p>Example: you buy groceries at Re
 <h3>From and To</h3><p>If one of the two is one of your <b>accounts</b>, its balance changes. The other is simply a source or recipient.<br>Salary: From “Employer”, To “Checking account”, category Salary.<br>Withdraw cash: From “Checking account”, To “Cash”, category Übertrag (counts neither as income nor as expense).</p>
 <h3>What does the app remember automatically?</h3><p>As soon as you enter a recipient you already know under <b>To</b> (for example Rewe), the app pre-fills <b>category, extra and tax selection of the last entry with that recipient</b>. So you usually only need to type the amount and recipient. If you change the selection, the new one applies next time.<br>The last used account under “From” and the last chosen date are also kept. Under “Frequent in recent months” your usual entries are ready to tap.<br>Every entry is saved <b>immediately</b> on the device and shortly afterwards automatically in the data store (above: “in sync”).</p>
 <h3>Fueling and series</h3><p><b>⛽ Fuel</b> creates the fuel record in the fuel log and the “Tankstelle” entry in one step. <b>🔁 Add series</b> books forgotten recurring payments from … to … (weekly, monthly, …) in one go.</p>
-<h3>On a PC</h3><p>Enter jumps to the next field, in the last field Enter books, Ctrl+Enter books immediately. In the date field ↑ and ↓ change the value. In the suggestion list Enter only selects the highlighted item, it does not book.</p>`},
+<h3>On a PC</h3><p>Enter jumps to the next field, in the last field Enter books, Ctrl+Enter books immediately. In the date field ↑ and ↓ change the value. In the suggestion list Enter only selects the highlighted item, it does not book. In From and To the space bar also takes the highlighted suggestion (Shift+Space types a normal space). The Info field also suggests earlier texts.</p>`},
 kats:{t:'Categories',h:`<p>The <b>category</b> says what the money is for. Every entry has exactly one. The reports are calculated by category.</p>
 <p><b>Type</b> of category: <b>Income</b> (salary, gifts …), <b>Expense</b> (fixed costs, fun …), <b>Refund</b> (money comes back and reduces expenses) and <b>Internal</b> (transfers between your own accounts and adjustments count neither as income nor as expense).</p>
 <p><b>Archive</b> hides a category for new entries, old entries keep it. <b>Delete</b> only works if it is not used in any entry. “Ausgleich” is built in permanently.</p>`},
@@ -538,7 +538,7 @@ function entryFields(p,e){
   <div class="field"><label for="${p}-amt">Betrag in €</label><input id="${p}-amt" class="amt-in" inputmode="decimal" autocomplete="off" placeholder="0,00" value="${e.b!=null?numIn(e.b):''}"></div>
   <div class="row2"><div class="field"><label for="${p}-von">Von (Konto / Quelle)</label><input id="${p}-von" data-ac="1" autocomplete="off" value="${esc(e.v||'')}"></div>
   <div class="field"><label for="${p}-nach">Nach (Konto / Empfänger)</label><input id="${p}-nach" data-ac="1" autocomplete="off" data-p="${p}" value="${esc(e.n||'')}"></div></div>
-  <div class="field"><label for="${p}-info">Info (optional)</label><input id="${p}-info" autocomplete="off" value="${esc(e.t||'')}"></div>
+  <div class="field"><label for="${p}-info">Info (optional)</label><input id="${p}-info" data-ac="t" autocomplete="off" value="${esc(e.t||'')}"></div>
   <div class="hint" id="${p}-prev"></div>
   <details id="${p}-ad" data-keep="ad" ${e.fz||e.ak||keepOpen('ad')?'open':''}><summary>Auto / Scheckheft<span class="dsum" id="${p}-adsum"></span></summary>
     <div class="row2"><div class="field"><label for="${p}-fz">Fahrzeug</label><select id="${p}-fz"><option value="">– keins –</option>${vehicles().filter(v=>v.a!==false||v.id===e.fz).map(v=>`<option value="${v.id}" ${v.id===e.fz?'selected':''}>${esc(v.n)}</option>`).join('')}</select></div>
@@ -762,7 +762,16 @@ function rankScore(side,other){
   return sc;
 }
 const rankBy=(names,sc)=>names.map((n,i)=>[n,i]).sort((a,b)=>((sc.get(b[0])||0)-(sc.get(a[0])||0))||(a[1]-b[1])).map(x=>x[0]);
+/* Info-Felder: frühere Infos als Vorschlag. Zählt alles (mit Gewicht auf Neuem), Infos zum gleichen Empfänger kommen zuerst */
+function noteItems(q,inp){
+  const p=inp.id.split('-')[0],ne=document.getElementById(p+'-nach'),nach=lc(ne?ne.value.trim():(p==='q'&&S.qf?S.qf.n||'':'')),sc=new Map(),L=S.asc.length,ql=lc(q);
+  for(let i=L-1;i>=Math.max(0,L-4000);i--){const e=S.asc[i];if(!e.t)continue;let w=1+i/L;if(nach&&lc(e.n)===nach)w+=4;sc.set(e.t,(sc.get(e.t)||0)+w)}
+  const names=[...sc.keys()];
+  if(!ql)return rankBy(names,sc).slice(0,8);
+  return [...rankBy(names.filter(n=>lc(n).startsWith(ql)),sc),...rankBy(names.filter(n=>!lc(n).startsWith(ql)&&lc(n).includes(ql)),sc)].slice(0,8);
+}
 function acItems(q,inp){
+  if(inp&&inp.dataset.ac==='t')return noteItems(q,inp);
   const names=[...konten().filter(k=>k.a!==false).map(k=>k.n),...(S.names||[])].filter((v,i,a)=>a.indexOf(v)===i);q=lc(q);
   const side=inp&&/-nach$/.test(inp.id)?'n':'v',p=inp?inp.id.split('-')[0]:'f',oe=inp&&document.getElementById(p+(side==='n'?'-von':'-nach')),sc=rankScore(side,oe?oe.value.trim():(p==='q'&&S.qf?S.qf.v:''));
   if(!q)return rankBy(names,sc).slice(0,8);
@@ -779,21 +788,33 @@ function acDraw(){const b=acBox(AC.inp);b.innerHTML=AC.items.map((n,i)=>`<div cl
 function acHide(){document.querySelectorAll('.ac').forEach(b=>b.hidden=true);AC.idx=-1;AC.items=[]}
 const acOpen=()=>AC.inp&&!acBox(AC.inp).hidden&&AC.items.length;
 function acPick(v){
-  const inp=AC.inp;if(!inp)return;inp.value=v;acHide();const p=inp.id.split('-')[0];if(p==='q'){if(S.qf)S.qf.n=v;qRefresh();const i=$('#q-info');if(i)i.focus();return}
+  const inp=AC.inp;if(!inp)return;inp.value=v;acHide();const p=inp.id.split('-')[0];
+  if(inp.dataset.ac==='t'){inp.focus();try{inp.setSelectionRange(v.length,v.length)}catch(e){}return}
+  if(p==='q'){if(S.qf)S.qf.n=v;qRefresh();const i=$('#q-info');if(i)i.focus();return}
   if(inp.id.endsWith('-nach'))fillFromKnown(p);else if(isKonto($('#'+p+'-nach').value))fillFromKnown(p);
   updPrev(p);const nx=$('#'+p+(inp.id.endsWith('-von')?'-nach':'-info'));if(nx){nx.focus();if(nx.select)nx.select()}
 }
 const DO=['dy','dm','dd'];
 const FORM_ORDER={s:[...DO,'amt','von','nach','info'],f:[...DO,'amt','von','nach','info'],m:[...DO,'amt','von','nach','info'],t:['fz',...DO,'p','ppl','km','konto']};
 function submitForm(f){if(f.requestSubmit)f.requestSubmit();else f.dispatchEvent(new Event('submit',{cancelable:true,bubbles:true}))}
+/* Tasten in Feldern mit Vorschlagsliste (Von/Nach = "1", Info = "t"), mit und ohne Formular.
+   Leertaste wie in Excel: übernimmt den markierten Vorschlag, wenn er mit dem Getippten beginnt (nur Von/Nach, Info ist Freitext).
+   Umschalt+Leertaste tippt ein echtes Leerzeichen, zum Beispiel für einen neuen Namen, der mit einem vorhandenen beginnt. */
+function acKey(ev){
+  const t=ev.target;if(!t.dataset||!t.dataset.ac)return false;
+  if(acOpen()&&AC.inp===t){
+    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();const n=AC.items.length;AC.idx=ev.key==='ArrowDown'?(AC.idx+1)%n:(AC.idx<=0?n-1:AC.idx-1);acDraw();return true}
+    if(ev.key==='Enter'&&AC.idx>=0&&!ev.isComposing){ev.preventDefault();ev.stopPropagation();acPick(AC.items[AC.idx]);return true}
+    if(ev.key===' '&&t.dataset.ac==='1'&&AC.idx>=0&&!ev.shiftKey&&!ev.ctrlKey&&!ev.altKey&&!ev.metaKey&&!ev.isComposing){
+      const it=AC.items[AC.idx],v=t.value;
+      if(it&&v&&t.selectionStart===v.length&&t.selectionEnd===v.length&&lc(it).startsWith(lc(v))&&lc(it)!==lc(v)){ev.preventDefault();ev.stopPropagation();acPick(it);return true}}
+    if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();acHide();return true}
+  }else if(ev.key==='ArrowDown'){ev.preventDefault();acShow(t);return true}
+  return false}
 function eKey(ev){
+  if(acKey(ev))return;
   const t=ev.target,f=t.form;if(!f||!t.id||!/^(f|m|t|s|u)-/.test(t.id))return;
   const p=t.id.split('-')[0],field=t.id.slice(p.length+1);
-  if(t.dataset.ac&&acOpen()){
-    if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){ev.preventDefault();const n=AC.items.length;AC.idx=ev.key==='ArrowDown'?(AC.idx+1)%n:(AC.idx<=0?n-1:AC.idx-1);acDraw();return}
-    if(ev.key==='Enter'&&AC.idx>=0){ev.preventDefault();ev.stopPropagation();acPick(AC.items[AC.idx]);return}
-    if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();acHide();return}
-  }else if(t.dataset.ac&&(ev.key==='ArrowDown')){ev.preventDefault();acShow(t);return}
   if(t.classList.contains('dp')&&(ev.key==='ArrowUp'||ev.key==='ArrowDown')){ev.preventDefault();stepDate(t.dataset.p,t.dataset.u,(ev.key==='ArrowUp'?1:-1)*(ev.shiftKey&&t.dataset.u==='d'?7:1));return}
   if(ev.key!=='Enter'||ev.isComposing)return;
   if(ev.ctrlKey||ev.metaKey){ev.preventDefault();submitForm(f);return}
@@ -1137,7 +1158,7 @@ function startCard(){
 const startUpd=()=>{const sc=$('#startcard');if(sc)sc.innerHTML=startCard()};
 const _ve=V.eintragen;V.eintragen=()=>'<div id="startcard">'+startCard()+'</div>'+_ve();
 const _vk=V.konten;V.konten=()=>startCard()+_vk();
-const APP_VER='4.149',APP_DATE='10.12.2026';
+const APP_VER='4.150',APP_DATE='19.12.2026';
 const verCard=()=>(window.UPD||{html:()=>'',setVer(){}}).html('Haushaltsbuch',APP_VER,APP_DATE);(window.UPD||{setVer(){}}).setVer('Haushaltsbuch',APP_VER);
 const langCard=()=>`<div class="card flat"><div style="padding:12px 14px"><h3>Sprache</h3><div class="btns" style="margin-top:8px">${[['de','Deutsch'],['en','English']].map(([k,l])=>`<button class="btn sm ${(window.I18N&&I18N.lang())===k?'pri':'ghost'}" data-act="lang" data-v="${k}">${l}</button>`).join('')}</div></div></div>`;
 V.einstellungen=()=>`${ghCard()}${langCard()}${window.THEME?THEME.html():''}<div class="card flat"><div style="padding:12px 14px"><h3>Kategorien ${ib('kats')}</h3><div class="small muted">Archivieren blendet aus, Löschen geht nur bei Kategorien ohne Buchungen.</div></div>${catList('kats','kats',true)}</div>
@@ -1166,7 +1187,7 @@ function modalRule(id,typ){
   ${fld('r-n','Name',r.n,'required')}
   <div class="row2">${fld('r-b','Betrag in €',r.b===''?'':numIn(r.b),'inputmode="decimal" required')}${sel('r-iv','Intervall',Object.entries(IV).map(([k,v])=>[k,v]),r.iv)}</div>
   <div class="row2">${fld('r-start','Erste Fälligkeit (Tag bestimmt den Fälligkeitstag)',r.start,'type="date" required')}${sel('r-konto',r.typ==='in'?'Geht auf Konto':'Wird abgebucht von',konten().filter(k=>k.a!==false||k.n===r.konto).map(k=>k.n),r.konto)}</div>
-  ${fld('r-t','Info (optional)',r.t)}
+  ${fld('r-t','Info (optional)',r.t,'data-ac="t" autocomplete="off"')}
   <div class="row2">${sel('r-k','Kategorie',ks,r.k)}${sel('r-z','Zusatz',['',...CFG().zusatz.filter(z=>z.a!==false||(r.z||[]).includes(z.n)).map(z=>z.n)],(r.z||[])[0]||'')}</div>
   <div class="row2">${sel('r-st','Für die Steuer',['',...CFG().steuerKats.map(k=>k.n)],r.st||'')}${sel('r-auto','Buchung',[['1','automatisch'],['0','manuell bestätigen']],r.auto===false?'0':'1')}</div>
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="r-act" ${r.a===false?'':'checked'}> aktiv (ausschalten = pausieren)</label>
@@ -1298,7 +1319,7 @@ function quickForm(){
   <div class="field"><label>Von (Konto)</label><div class="qv" id="q-vc">${qVc()}</div></div>
   <div class="field"><label for="q-nach">Nach</label><div class="qv" id="q-nc">${qNc()}</div><input id="q-nach" data-ac="1" autocomplete="off" placeholder="Empfänger" style="margin-top:8px" value="${esc(S.qf.n||'')}"></div>
   <div class="hint" id="q-kat">${qKat()}</div>
-  <div class="field"><label for="q-info">Info (optional)</label><input id="q-info" autocomplete="off"></div>
+  <div class="field"><label for="q-info">Info (optional)</label><input id="q-info" data-ac="t" autocomplete="off"></div>
   <div class="btns"><button type="button" class="btn pri" data-act="qSave" style="flex:1">Merken</button></div></div>${qListHtml()}`}
 function qRefresh(){const a=$('#q-vc'),b=$('#q-nc'),c=$('#q-kat'),l=$('#q-list');if(a)a.innerHTML=qVc();if(b)b.innerHTML=qNc();if(c)c.innerHTML=qKat();if(l)l.outerHTML=qListHtml();const t=document.querySelector('[data-act="emode"][data-v="q"]');if(t)t.innerHTML='<i>⚡</i>Schnell'+(QK().length?' ('+QK().length+')':'')}
 function qSave(){

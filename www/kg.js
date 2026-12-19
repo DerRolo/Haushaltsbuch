@@ -58,10 +58,11 @@ function createKC(o){
   return{run,call,sync}}
 
 /* ---------- Gate.io ---------- */
+const FIAT=/^(EUR|USD|GBP|CHF)$/;
 const GTM={INVALID_KEY:'Gate.io: Der API-Schlüssel ist ungültig.',INVALID_SIGNATURE:'Gate.io: Die Signatur stimmt nicht. Prüfe das Secret.',REQUEST_EXPIRED:'Gate.io: Zeitstempel abgelaufen. Prüfe die Uhrzeit des Geräts.',FORBIDDEN:'Gate.io: Dem Schlüssel fehlen Rechte (Lesen) oder die IP ist nicht freigegeben.',IP_FORBIDDEN:'Gate.io: Die IP-Adresse ist beim Schlüssel nicht freigegeben.',READ_ONLY:'Gate.io: Schlüssel ist nur zum Lesen (das ist richtig).'};
 function createGT(o,eu){
   /* eu=true: Gate.io EU is a separate entity with its own host, accounts and keys (keys of one do not work on the other) */
-  const key=String(o.key||'').trim(),sec=String(o.secret||'').trim(),E=setup(o,eu?'https://api.gateeu.com':'https://api.gateio.ws',eu?'/ge':'/gt',eu?'Gate.io EU':'Gate.io');let off=0,kp=null;
+  const name0=eu?'Gate.io EU':'Gate.io',key=String(o.key||'').trim(),sec=String(o.secret||'').trim(),E=setup(o,eu?'https://api.gateeu.com':'https://api.gateio.ws',eu?'/ge':'/gt',name0);let off=0,kp=null;
   const mac=async s=>{if(!kp)kp=E.subtle.importKey('raw',enc(sec),{name:'HMAC',hash:'SHA-512'},false,['sign']);return hex(await E.subtle.sign('HMAC',await kp,enc(s)))};
   async function call(path,p,signed){const q=qs(p||{}),full='/api/v4'+path,hd={Accept:'application/json'};
     if(!signed&&eu)hd.Timestamp=String(Math.round(E.now()/1000)); /* Gate EU rejects even public calls without a Timestamp header */
@@ -77,11 +78,14 @@ function createGT(o,eu){
     await sync();E.prog('Bestände');
     const acc=await call('/spot/accounts',{},true);
     (acc||[]).forEach(a=>{const v=(parseFloat(a.available)||0)+(parseFloat(a.locked)||0);if(a.currency&&v>0){R.bal[a.currency]=Math.round(v*1e8)/1e8;R.coins.add(a.currency)}});
+    let nFiatIn=0;
     if(op.parts.money!==false){
-      await pt('Einzahlungen',async()=>{const L=wins(from,to,30);for(let i=0;i<L.length;i++){E.prog('Einzahlungen '+(i+1)+'/'+L.length);(await list('/wallet/deposits',{from:sec1(L[i][0]),to:sec1(L[i][1])},500,20)).forEach(x=>{if(x.status&&x.status!=='DONE')return;R.deposits.push({coin:x.currency,amount:x.amount,insertTime:(+x.timestamp||0)*1000,txId:/^(GATE|internal|off)/i.test(x.txid||'')?'':x.txid,id:String(x.id),network:x.chain});R.coins.add(x.currency)})}});
-      await pt('Auszahlungen',async()=>{const L=wins(from,to,30);for(let i=0;i<L.length;i++){E.prog('Auszahlungen '+(i+1)+'/'+L.length);(await list('/wallet/withdrawals',{from:sec1(L[i][0]),to:sec1(L[i][1])},500,20)).forEach(x=>{if(x.status&&x.status!=='DONE')return;const fee=+x.fee||0;R.withdrawals.push({coin:x.currency,amount:String(+x.amount||0),transactionFee:fee,completeTime:iso((+x.timestamp||0)*1000),applyTime:iso((+x.timestamp||0)*1000),txId:/^(GATE|internal|off)/i.test(x.txid||'')?'':x.txid,id:String(x.id),network:x.chain});R.coins.add(x.currency)})}})}
+      /* Euro (und andere Fiat-Währungen) sind keine Coins: sie gehen als Fiat-Zahlung (R.fiat) durch, wie bei Binance und Crypto.com, und werden als Euro-Einzahlung gebucht, nicht als Transfer eines Coins „EUR“ */
+      await pt('Einzahlungen',async()=>{const L=wins(from,to,30);for(let i=0;i<L.length;i++){E.prog('Einzahlungen '+(i+1)+'/'+L.length);(await list('/wallet/deposits',{from:sec1(L[i][0]),to:sec1(L[i][1])},500,20)).forEach(x=>{if(x.status&&x.status!=='DONE')return;if(FIAT.test(x.currency||'')){R.fiat.push({currency:x.currency,amount:+x.amount,status:'success',ty:0,updateTime:(+x.timestamp||0)*1000,orderNo:String(x.id),method:'SEPA/Bank'});nFiatIn++;return}R.deposits.push({coin:x.currency,amount:x.amount,insertTime:(+x.timestamp||0)*1000,txId:/^(GATE|internal|off)/i.test(x.txid||'')?'':x.txid,id:String(x.id),network:x.chain});R.coins.add(x.currency)})}});
+      await pt('Auszahlungen',async()=>{const L=wins(from,to,30);for(let i=0;i<L.length;i++){E.prog('Auszahlungen '+(i+1)+'/'+L.length);(await list('/wallet/withdrawals',{from:sec1(L[i][0]),to:sec1(L[i][1])},500,20)).forEach(x=>{if(x.status&&x.status!=='DONE')return;if(FIAT.test(x.currency||'')){R.fiat.push({currency:x.currency,amount:+x.amount,status:'success',ty:1,updateTime:(+x.timestamp||0)*1000,orderNo:String(x.id),method:'SEPA/Bank'});return}const fee=+x.fee||0;R.withdrawals.push({coin:x.currency,amount:String(+x.amount||0),transactionFee:fee,completeTime:iso((+x.timestamp||0)*1000),applyTime:iso((+x.timestamp||0)*1000),txId:/^(GATE|internal|off)/i.test(x.txid||'')?'':x.txid,id:String(x.id),network:x.chain});R.coins.add(x.currency)})}})}
     if(op.parts.trades!==false)await pt('Trades',async()=>{const L=wins(from,to,30);for(let i=0;i<L.length;i++){E.prog('Trades '+(i+1)+'/'+L.length);const a=[];for(let pg=1;pg<60;pg++){const b=await call('/spot/my_trades',{from:sec1(L[i][0]),to:sec1(L[i][1]),limit:1000,page:pg},true);if(!Array.isArray(b)||!b.length)break;a.push(...b);if(b.length<1000)break}
       a.forEach(x=>{const [b,q]=String(x.currency_pair).split('_');if(!b||!q)return;const ex=+x.amount,p=+x.price;R.fills.push({no:String(x.order_id),t:iso(+x.create_time_ms||(+x.create_time*1000)),side:String(x.side).toLowerCase()==='buy'?'BUY':'SELL',base:b,q,ex,am:ex*p,p,fc:x.fee_currency,fs:+x.fee,id:String(x.id)});R.coins.add(b);R.coins.add(q)})}});
+    if(op.parts.money!==false&&(R.bal.EUR||0)>0.005&&!nFiatIn)warn.push(name0+': Auf der Börse liegt Euro-Guthaben, aber die Schnittstelle hat keine Euro-Einzahlungen geliefert. Ob sie Bank-Einzahlungen überhaupt anbietet, ist nicht dokumentiert. Importiere sie bei Bedarf per CSV (Spot-Kontobuch). Der Bestandscheck zeigt die Differenz bis dahin.');
     warn.push('Gate.io: Earn, Staking, Rewards und Futures werden noch nicht abgefragt.');return R}
   return{run,call,sync}}
 
