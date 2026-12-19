@@ -317,3 +317,8 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - **Börse anlegen mit API:** `wApiNew`. Schlüssel liegen nur in `WKEY` (Speicher) und gehen beim Speichern in den Platz `kb-<typ>-<id>`. Nie in `W` oder `S`. Unvollständige Eingabe wird nicht gespeichert. Danach öffnet sich die API-Einstellung, abgerufen wird nichts von selbst.
 - Ein neues Wallet startet mit einer leeren Adresszeile (`wsync` entfernt leere Zeilen beim Speichern).
 - Gate.io-Fehler zeigen zusätzlich die Antwort der Börse (`message`).
+
+## 4.150
+- **Vorschlagslisten:** Feld mit Vorschlägen = `data-ac="1"` (Namen: Von/Nach, Coin, Tag) oder `data-ac="t"` (Freitext: Info im Haushaltsbuch, Notiz im Krypto-Buch). Im Haushaltsbuch laufen alle über `acKey`/`acItems`/`noteItems`, im Krypto-Buch über `<datalist>` plus den Tastatur-Listener am Ende von krypto.html. Neue Textfelder, in die man wiederkehrende Dinge tippt, bekommen eines von beiden.
+- **Tasten (wie Excel):** Enter, Tab (Krypto) und Leertaste übernehmen den markierten Vorschlag, aber nur bei `data-ac="1"`. Freitext (`"t"`) wird nie ersetzt, dort wählt nur Enter aus der Liste. Umschalt+Leertaste tippt immer ein Leerzeichen. Test: `tests/tac.js`.
+- **Gate.io/Gate.io EU und Fiat:** `/wallet/deposits` und `/wallet/withdrawals` liefern auch Euro. Fiat-Währungen (`FIAT` in kg.js) gehen nach `R.fiat` (wie Binance und Crypto.com), nie als Coin-Einzahlung. Fehlt trotz Euro-Guthaben jede Euro-Einzahlung, meldet der Sync eine Warnung. Test: `tests/tkg.js`.
