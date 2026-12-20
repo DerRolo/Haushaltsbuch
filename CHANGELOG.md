@@ -7,6 +7,11 @@ Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einste
 **Behoben**
 - Börsen-Schlüssel: Die Karte „Alle Börsen-Schlüssel sichern“ im Krypto-Buch (Mehr) fehlte, weil die Sync-Datei die nötigen Funktionen nicht hatte. Jetzt werden die Schlüssel aller Börsen, auch Gate.io EU, mit deinem Passwort verschlüsselt (AES-256) im privaten Krypto-Repo gesichert und am Handy mit „Alle wiederherstellen“ geholt. Klartext liegt nie in GitHub
 
+## 4.151 (19.12.2026)
+
+**Behoben**
+- Gate.io und Gate.io EU: Bank-Einzahlungen in Euro fehlten weiter, weil Gate sie nicht bei den Einzahlungen ausliefert. Der Abruf liest jetzt zusätzlich das Euro-Kontobuch und bucht Euro-Ein- und Auszahlungen daraus (nie doppelt, wenn sie schon bei den Einzahlungen stehen). Was darin nicht erkannt wird, steht beim Sync als Warnung mit Code, Anzahl und Summe
+
 ## 4.150 (19.12.2026)
 
 **Neu**
