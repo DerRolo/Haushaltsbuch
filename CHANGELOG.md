@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.153 (20.12.2026)
+
+**Verbessert**
+- Gate.io und Gate.io EU: Der Sync meldet jetzt immer eine Diagnosezeile (wie viele Ein- und Auszahlungen, wie viele davon Euro, welche Codes das Euro-Kontobuch enthält). Damit lässt sich sehen, warum Euro-Einzahlungen fehlen
+
 ## 4.152 (20.12.2026)
 
 **Behoben**

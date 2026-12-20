@@ -1,5 +1,12 @@
 [
  {
+  "v": "4.153",
+  "d": "20.12.2026",
+  "besser": [
+   "Gate.io und Gate.io EU: Der Sync meldet jetzt immer eine Diagnosezeile (wie viele Ein- und Auszahlungen, wie viele davon Euro, welche Codes das Euro-Kontobuch enthält). Damit lässt sich sehen, warum Euro-Einzahlungen fehlen"
+  ]
+ },
+ {
   "v": "4.152",
   "d": "20.12.2026",
   "fix": [

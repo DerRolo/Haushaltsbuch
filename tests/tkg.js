@@ -43,7 +43,7 @@ async function run(eu,data,parts){const api=eu?KG.GEAPI:KG.GTAPI,c=api.create({k
   const fi=R4.fiat.filter(x=>x.ty===0);
   ck(fi.length===1&&fi[0].amount===1700&&fi[0].orderNo==='aba1','Kontobuch '+n+': 1700 € Einzahlung erkannt, obwohl /wallet/deposits leer ist');
   ck(R4.fiat.length===1,'Kontobuch '+n+': Kauf und Gebühr werden nicht als Ein-/Auszahlung gebucht, andere Währungen nicht abgefragt');
-  ck(R4.warn.some(w=>/xyz: 1, 0\.53 €/.test(w))&&!R4.warn.some(w=>/trade|fee: /.test(w)),'Kontobuch '+n+': Unbekanntes wird mit Code gemeldet, Handel und Gebühren nicht');
+  ck(R4.warn.some(w=>/xyz: 1, 0\.53 €/.test(w))&&!R4.warn.some(w=>/nicht als Bank/.test(w)&&/trade|fee: /.test(w))&&R4.warn.some(w=>/Diagnose: Einzahlungen 0 .*Euro-Kontobuch 4 Zeilen/.test(w)),'Kontobuch '+n+': Unbekanntes wird mit Code gemeldet, Handel und Gebühren nicht');
   ck(!R4.warn.some(w=>/weder in den Einzahlungen/.test(w)),'Kontobuch '+n+': keine „fehlt“-Warnung mehr');
   const D4=BN.BNAPI.toDrafts(R4,()=>({tx:[],st:{}}),{p:eu?'ge':'gt',n});
   ck(D4.tx.some(t=>t.a==='€'&&t.t==='ein'&&t.as===1700),'Kontobuch '+n+': Buchung „ein 1700 €“ im Entwurf')}
