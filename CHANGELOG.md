@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.152 (20.12.2026)
+
+**Behoben**
+- Börsen-Schlüssel: Die Karte „Alle Börsen-Schlüssel sichern“ im Krypto-Buch (Mehr) fehlte, weil die Sync-Datei die nötigen Funktionen nicht hatte. Jetzt werden die Schlüssel aller Börsen, auch Gate.io EU, mit deinem Passwort verschlüsselt (AES-256) im privaten Krypto-Repo gesichert und am Handy mit „Alle wiederherstellen“ geholt. Klartext liegt nie in GitHub
+
 ## 4.151 (19.12.2026)
 
 **Behoben**

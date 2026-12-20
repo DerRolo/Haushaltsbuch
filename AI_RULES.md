@@ -325,3 +325,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.151
 - **Gate.io Bank-Einzahlung (SEPA):** `/wallet/deposits` liefert sie nicht (bei Gate EU belegt, Börsenstand stimmte, Einzahlung fehlte). Sie stehen nur im Spot-Kontobuch `/spot/account_book`. kg.js liest dort `currency=EUR` in 30-Tage-Fenstern (Seiten per `page`), erkennt Ein-/Auszahlung mit `GTLEDGER` (Code, Typ oder Text: dw, deposit, withdraw, fiat, sepa, bank; nie trade, fee, earn, convert u. Ä.) und legt sie nach `R.fiat`. Gleiche Beträge (±3 Tage) aus den Einzahlungen werden nicht doppelt gebucht. Nicht erkannte Zeilen (außer Handel und Gebühren) stehen als Warnung mit Code. **Offen:** Feldnamen und Codes des Kontobuchs sind aus der Gate-Doku nicht belegt, weil sie nicht abrufbar war. Wenn der echte Sync etwas anderes liefert, `GTLEDGER` anpassen.
+
+## 4.152
+- **Börsen-Schlüssel-Sync (Ausnahme zu „nie in GitHub“):** Schlüssel/Secret/Passphrase dürfen nur als `kcEnc`-Chiffretext (PBKDF2-250k + AES-256-GCM, Passwort bleibt auf dem Gerät) nach `backup/k-key-<id>.json` im privaten Krypto-Repo (`db.bk.keyPut/keyGet` in `ghk.js`). Nie Klartext, nie im Haushaltsbuch-Repo (`gh.js`). Wiederherstellen nur per Klick (Karte in Mehr). Test: `tests/tkey.js`.
