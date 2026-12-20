@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.155",
+  "d": "20.12.2026",
+  "neu": [
+   "Übersicht (Krypto-Buch): Bei einem aufgeklappten Coin lassen sich die Käufe nach Datum oder Menge sortieren und mit einem Tipp umdrehen (älteste oder neueste zuerst). „… N weitere Käufe anzeigen“ klappt jetzt auf, „Weniger anzeigen“ wieder zu"
+  ],
+  "besser": [
+   "Übersicht: Die Haltefrist steht schlicht als Text („frei ab 12.03.27 · noch 8 Monate“ oder „steuerfrei“) statt als farbige Pille"
+  ]
+ },
+ {
   "v": "4.154",
   "d": "20.12.2026",
   "fix": [

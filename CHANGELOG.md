@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.155 (20.12.2026)
+
+**Neu**
+- Übersicht (Krypto-Buch): Bei einem aufgeklappten Coin lassen sich die Käufe nach Datum oder Menge sortieren und mit einem Tipp umdrehen (älteste oder neueste zuerst). „… N weitere Käufe anzeigen“ klappt jetzt auf, „Weniger anzeigen“ wieder zu
+
+**Verbessert**
+- Übersicht: Die Haltefrist steht schlicht als Text („frei ab 12.03.27 · noch 8 Monate“ oder „steuerfrei“) statt als farbige Pille
+
 ## 4.154 (20.12.2026)
 
 **Verbessert**
