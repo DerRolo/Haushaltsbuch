@@ -334,3 +334,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.154
 - **Euro-Ein-/Auszahlung (`ein`/`aus`) in der Liste:** `txFT` ergänzt fehlendes Währungsfeld mit „€“ (alte Ausgleiche), `koiRow` zeigt die Gegenseite als „Bank / extern“ (`txDisp`, nur Anzeige, Salden bleiben unverändert). `euAdjTo` setzt `a:'€'`. Test: `tests/teuro.js`.
+
+## 4.155
+- **Käufe je Coin (Übersicht, `detail()`):** Zustand `LOT` (`m` Datum/Menge, `r` umgedreht, `n` Anzahl je `wallet|coin`), Aktionen `lsort`, `lmore`, `lless`; nur Anzeige, ändert keine Berechnung. Haltefrist als `.lf`-Text. Test: `tests/tlots.js`.
