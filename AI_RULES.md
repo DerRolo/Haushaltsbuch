@@ -328,3 +328,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.152
 - **Börsen-Schlüssel-Sync (Ausnahme zu „nie in GitHub“):** Schlüssel/Secret/Passphrase dürfen nur als `kcEnc`-Chiffretext (PBKDF2-250k + AES-256-GCM, Passwort bleibt auf dem Gerät) nach `backup/k-key-<id>.json` im privaten Krypto-Repo (`db.bk.keyPut/keyGet` in `ghk.js`). Nie Klartext, nie im Haushaltsbuch-Repo (`gh.js`). Wiederherstellen nur per Klick (Karte in Mehr). Test: `tests/tkey.js`.
+
+## 4.153
+- **Gate-Diagnose:** `run()` in kg.js hängt bei jedem Geldabruf eine Zeile „Diagnose“ an die Warnungen (Zähler Ein-/Auszahlungen, Euro-Anteil, Kontobuch-Codes). Nicht entfernen, solange die Gate-Euro-Felder nicht belegt sind.
