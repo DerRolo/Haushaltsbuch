@@ -1,5 +1,15 @@
 [
  {
+  "v": "4.154",
+  "d": "20.12.2026",
+  "fix": [
+   "Euro-Einzahlungen und -Auszahlungen im Krypto-Buch: Automatische Ausgleichsbuchungen zeigten „– → –“ ohne Betrag. Jetzt steht dort der Betrag, auch bei schon vorhandenen Buchungen. Neue Ausgleiche bekommen das Euro-Feld gleich mit"
+  ],
+  "besser": [
+   "Krypto-Buch: Euro-Einzahlungen zeigen „Bank / extern → Wallet“, Euro-Auszahlungen „Wallet → Bank / extern“, statt eines leeren Strichs"
+  ]
+ },
+ {
   "v": "4.153",
   "d": "20.12.2026",
   "besser": [

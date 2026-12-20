@@ -2,6 +2,14 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.154 (20.12.2026)
+
+**Verbessert**
+- Krypto-Buch: Euro-Einzahlungen zeigen „Bank / extern → Wallet“, Euro-Auszahlungen „Wallet → Bank / extern“, statt eines leeren Strichs
+
+**Behoben**
+- Euro-Einzahlungen und -Auszahlungen im Krypto-Buch: Automatische Ausgleichsbuchungen zeigten „– → –“ ohne Betrag. Jetzt steht dort der Betrag, auch bei schon vorhandenen Buchungen. Neue Ausgleiche bekommen das Euro-Feld gleich mit
+
 ## 4.153 (20.12.2026)
 
 **Verbessert**

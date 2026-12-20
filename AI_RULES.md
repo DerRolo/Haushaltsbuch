@@ -331,3 +331,6 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.153
 - **Gate-Diagnose:** `run()` in kg.js hängt bei jedem Geldabruf eine Zeile „Diagnose“ an die Warnungen (Zähler Ein-/Auszahlungen, Euro-Anteil, Kontobuch-Codes). Nicht entfernen, solange die Gate-Euro-Felder nicht belegt sind.
+
+## 4.154
+- **Euro-Ein-/Auszahlung (`ein`/`aus`) in der Liste:** `txFT` ergänzt fehlendes Währungsfeld mit „€“ (alte Ausgleiche), `koiRow` zeigt die Gegenseite als „Bank / extern“ (`txDisp`, nur Anzeige, Salden bleiben unverändert). `euAdjTo` setzt `a:'€'`. Test: `tests/teuro.js`.
