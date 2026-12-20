@@ -161,7 +161,7 @@ function ghMake(cfg,onStatus){
       async function rd(n){const r=await fetch(url(n)+REF,{headers:HR});if(r.status===404)return null;if(!r.ok)throw httpErr(r);return JSON.parse(await r.text())}
       const NC={cache:'no-store'};
       async function shaOf(n){const q=(REF?REF+'&':'?')+'_='+Date.now();let g=await fetch(url(n)+q,Object.assign({headers:H},NC));if(g.ok){const j=await g.json();if(j&&j.sha)return j.sha}else if(g.status!==404)throw httpErr(g);
-        const d=await fetch(API+'/contents/backup'+q,Object.assign({headers:H},NC));if(d.ok){const L=await d.json();const f=Array.isArray(L)&&L.find(x=>x.name==='a-'+n+'.json');if(f)return f.sha}return undefined}
+        const d=await fetch(API+'/contents/backup'+q,Object.assign({headers:H},NC));if(d.ok){const L=await d.json();const f=Array.isArray(L)&&L.find(x=>x.name===P+'-'+n+'.json');if(f)return f.sha}return undefined}
       async function wr(n,obj){const body=sha=>JSON.stringify(Object.assign({message:'Archiv a-'+n,content:b64e(JSON.stringify(obj))},cfg.branch?{branch:cfg.branch}:{},sha?{sha}:{}));
         let sha=await shaOf(n),res=await fetch(url(n),{method:'PUT',headers:H,body:body(sha)});
         if(res.status===422||res.status===409){sha=await shaOf(n);res=await fetch(url(n),{method:'PUT',headers:H,body:body(sha)})}
@@ -171,6 +171,10 @@ function ghMake(cfg,onStatus){
       const list=async()=>(await rd('index'))||{items:[]};
       return{list,get:rd,
         async put(snap,meta){const idx=await list();const t=new Date().toISOString(),n=t.replace(/[-:T]/g,'').slice(0,14);await wr(n,snap);idx.items=(idx.items||[]).concat([Object.assign({n,t},meta||{})]);await wr('index',idx);return idx},
+        /* Börsen-Schlüssel: nur verschlüsselte Objekte (AES-GCM, Passwort bleibt auf dem Gerät) unter backup/k-key-<id>.json */
+        keyPut:(id,o)=>wr('key-'+String(id).replace(/[^A-Za-z0-9_-]/g,'_'),o),
+        keyGet:id=>rd('key-'+String(id).replace(/[^A-Za-z0-9_-]/g,'_')),
+        prevPut:o=>wr('prev',o),prevGet:()=>rd('prev'),
         async del(n){const idx=await list();await rm(n);idx.items=(idx.items||[]).filter(x=>x.n!==n);await wr('index',idx);return idx}}})(),
     sync,pending,
     startSync(){sync();setInterval(()=>{if(!document.hidden)sync()},60000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});window.addEventListener('online',sync)}
