@@ -2,6 +2,11 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.151 (19.12.2026)
+
+**Behoben**
+- Gate.io und Gate.io EU: Bank-Einzahlungen in Euro fehlten weiter, weil Gate sie nicht bei den Einzahlungen ausliefert. Der Abruf liest jetzt zusätzlich das Euro-Kontobuch und bucht Euro-Ein- und Auszahlungen daraus (nie doppelt, wenn sie schon bei den Einzahlungen stehen). Was darin nicht erkannt wird, steht beim Sync als Warnung mit Code, Anzahl und Summe
+
 ## 4.150 (19.12.2026)
 
 **Neu**
