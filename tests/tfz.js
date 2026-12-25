@@ -29,7 +29,7 @@ const stored=(w,k)=>{const r=w.localStorage.getItem('hbd:'+k);return r?JSON.pars
   ok(/Bereiche/.test(txt(w))&&/noch keine Positionen/.test(txt(w)),'overview with areas');
   ok(w.document.querySelectorAll('#tabs button').length===5,'five tabs');
   click(w,'[data-act="go"][data-v="mehr"]');ok(/Rücklagen/.test(txt(w))&&/Szenarien/.test(txt(w)),'"Mehr" lists the other areas');
-  click(w,'[data-act="go"][data-v="ziele"]');ok(/nächsten Updates/.test(txt(w)),'planned area shows an honest placeholder');
+  click(w,'[data-act="go"][data-v="ziele"]');ok(/Ziel hinzufügen/.test(txt(w))&&/Machbarkeit/.test(txt(w)),'goals area is built (feasibility card, add button)');
   // 2 manual position
   click(w,'[data-act="go"][data-v="plan"]');click(w,'[data-act="pNew"][data-v="aus"]');
   ok(w.document.querySelector('#modal').classList.contains('open')&&w.document.querySelector('#p-n'),'edit window opens');

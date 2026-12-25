@@ -165,3 +165,9 @@ Export-Icons der Börsen/Chains statt Platzhaltern, Kategorien (Reward/Staking/A
 - Als Nächstes: Phase 6 Ziele und Rücklagen, Phase 7 Investitionen und Finanzierungen, Phase 8 Steuern und Inflation (Zahlen gegen offizielle Quellen prüfen), Phase 9 Szenarien und Machbarkeitsprüfung, Phase 10 Benachrichtigungen und Soll-Ist, Phase 11 Abschlusstests.
 - Offen, Entscheidung nötig: Erinnerungen nur beim App-Start (Glocke) oder echte Benachrichtigungen (neues Android-Plugin); Aktualisierung der Steuerregeln mit App-Updates plus Knopf „Regeln prüfen“?
 - Offen: Update-Hinweis (upd.js), Tutorial und Glocke im Finanzplan. Anschaffung auch in der allgemeinen Auswertung trennen. Tests in die Workflows einbinden (tests/*.js, die jsdom-Tests brauchen npm i jsdom).
+
+
+## Finanzplan (Stand 25.12.2026)
+- ✅ 4.156: Phase 6 bis 10 umgesetzt (Ziele, Rücklagen, Kredite, Sparplan, Steuern und Inflation, Szenarien, Machbarkeit, Soll-Ist, Glocke, Android-Benachrichtigungen, Update-Bereich, Tutorial).
+- Offen: Android-Benachrichtigungen und die EZB-Inflationsabfrage auf einem Gerät prüfen (hier nur simuliert). Phase 11 Abschlusstests am echten Gerät. Anschaffung in der allgemeinen Auswertung trennen. Tests in die Workflows einbinden.
+- Idee: Einkommensteuer-Tarif (Grundfreibetrag) erst aufnehmen, wenn die Zahlen gegen eine amtliche Quelle geprüft sind.

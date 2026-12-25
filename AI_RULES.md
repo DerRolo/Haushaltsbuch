@@ -337,3 +337,14 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.155
 - **Käufe je Coin (Übersicht, `detail()`):** Zustand `LOT` (`m` Datum/Menge, `r` umgedreht, `n` Anzahl je `wallet|coin`), Aktionen `lsort`, `lmore`, `lless`; nur Anzeige, ändert keine Berechnung. Haltefrist als `.lf`-Text. Test: `tests/tlots.js`.
+
+## 4.156 (Finanzplan Phase 6 bis 10)
+- **Daten:** zweites Dokument `finanz/extra` (`FPDATA.emptyExtra/migrateExtra`): `ziele`, `ruecklagen`, `kredite`, `szenarien`, `profil`, `sp`. Der Plan (`finanz/plan`) bleibt unverändert. Ältere App-Stände ignorieren `extra`.
+- **Rechenlogik** nur in `fp-calc.js` (rein, ohne DOM, `tests/tfp2.js`). Steuer- und Planungswerte nur in `fp-rules.js` (`RULES.stand`, `jahr`, `quellen` mit `geprueft`). Neue Steuerwerte kommen mit App-Updates. Im Januar eines neuen Jahres warnt die Glocke, solange `RULES.jahr` älter ist. Nur Werte, die gegen eine Quelle geprüft wurden, bekommen `geprueft:true`.
+- **Machbarkeit:** Überschuss des Plans minus Raten von Zielen, Rücklagen und Krediten, die nicht mit `imPlan` markiert sind (kein doppeltes Abziehen).
+- **Soll-Ist:** liest `monate/*` und `config/main` (Kategorie-Typen) nur lesend. Vergleich nach gleichem Kategorienamen. Der Finanzplan legt im Haushaltsbuch nie Buchungen an.
+- **Inflation:** einmal pro Monat beim Öffnen, EZB-Reihe `ICP/M.DE.N.000000.4.ANR` (`FPCALC.INFL_URL`), Wert in `localStorage` `fp-infl`. Bei Fehler gilt der letzte Wert oder die Eingabe im Profil. Nicht gegen die echte Schnittstelle getestet (nur mit simulierter Antwort).
+- **Benachrichtigungen:** Glocke (`erinnerungen`) in der App immer. Android: Plugin `@capacitor/local-notifications` (`package.json`, Recht `POST_NOTIFICATIONS` in `apk.yml`), geplant über `erinnerungsPlan` für 14 Tage um 9 Uhr. Beim Öffnen neu geplant, Schalter in der Glocke. Nicht auf einem Gerät getestet.
+- **Neuerungen-Meldung:** `UPD.WN` in `upd.js`, einmal pro `key` und Gerät (`localStorage wn-<key>`). Beim nächsten Update `key`, Titel und Einträge ändern, sonst erscheint nichts Neues.
+- **Namen in `A` (finanz.html):** Aktionsnamen sind global. Neue Aktionen nie wie vorhandene benennen (`rDel` gehört zur Zuordnung, Rücklage löschen heißt `rlDel`).
+- Tests: `tests/tfp2.js`, `tests/tfz.js`, `tests/tfz2.js`, `tests/twn.js`.

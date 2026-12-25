@@ -2,6 +2,18 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.156 (25.12.2026)
+
+**Neu**
+- Finanzplan: Ziele (Monatsrate bis zum Termin), Rücklagen mit Notgroschen-Empfehlung und Machbarkeitsprüfung gegen den Überschuss
+- Finanzplan: Kreditrechner (Rate, Laufzeit, Zinsen, Sondertilgung, Jahresübersicht) und Sparplan-Rechner mit Kosten, Steuer und Inflation
+- Finanzplan: Szenarien (zum Beispiel Gehalt +10 %) im Vergleich zum Plan, ohne den Plan zu ändern
+- Finanzplan: Steuern und Inflation. Die Inflation holt die App einmal im Monat selbst (EZB). Steuerregeln kommen mit den App-Updates, „Regeln prüfen“ sucht ein Update
+- Finanzplan: Soll-Ist-Vergleich mit den Buchungen im Haushaltsbuch (nach Kategorie)
+- Finanzplan: Glocke mit Erinnerungen, in der Android-App auch als Benachrichtigung um 9 Uhr
+- Finanzplan: Update-Bereich und Tutorial
+- Beim ersten Öffnen nach diesem Update erscheint einmalig ein Fenster mit den Neuerungen (Web und App)
+
 ## 4.155 (20.12.2026)
 
 **Neu**
