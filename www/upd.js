@@ -57,5 +57,34 @@ U.banner=()=>{const r=U.res;if(!r||!r.nw||U.snz===r.tag||document.getElementById
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-upd]');if(!b)return;const a=b.dataset.upd;if(a==='check')U.check(true);else if(a==='get')U.get();else if(a==='reload')U.reload();else if(a==='go'){const r=U.res;if(r&&r.web)U.reload();else if(U.native())U.install();else U.get()}else if(a==='install')U.install();else if(a==='later'){const r=U.res;if(r&&r.tag)U.snz=r.tag;const d=document.getElementById('upd-ban');if(d)d.remove()}});
 document.addEventListener('change',e=>{const b=e.target;if(!b.dataset||!b.dataset.upd)return;if(b.dataset.upd==='auto')LS('upd-auto',b.checked?'1':'0');else if(b.dataset.upd==='repo'){LS('upd-repo',b.value.trim().replace(/^https?:\/\/github\.com\//,'').replace(/\/$/,''))}});
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.id==='upd-det')LS('upd-open',d.open?'1':'0')},true);
+/* One-time "what's new" window: shown once, on the first start after this update (web and app), never again.
+   For the next update: change key, title and items. The key decides whether the window was already seen on this device. */
+U.WN={key:'4.156',
+  title:'Neu in Version 4.156',titleEn:'New in version 4.156',
+  items:[
+    ['Finanzplan: Ziele, Rücklagen und Machbarkeit','Finanzplan: goals, reserves and feasibility','Die App rechnet die nötige Monatsrate aus und prüft, ob dein Überschuss reicht.','The app works out the monthly rate and checks whether your surplus is enough.'],
+    ['Kredit- und Sparplan-Rechner','Loan and savings plan calculators','Mit Kosten, Steuer und Inflation. Szenarien zeigen, was sich ändert, ohne deinen Plan anzufassen.','Including costs, tax and inflation. Scenarios show what changes without touching your plan.'],
+    ['Steuern und Inflation','Taxes and inflation','Die Inflation holt die App einmal im Monat selbst. Die Steuerregeln kommen mit den App-Updates.','The app fetches inflation once a month by itself. Tax rules come with app updates.'],
+    ['Soll-Ist und Erinnerungen','Plan vs. actual and reminders','Plan gegen Buchungen im Haushaltsbuch. Die Glocke sammelt Erinnerungen, in der Android-App kommen sie auch als Benachrichtigung.','Plan against bookings in the household book. The bell collects reminders; in the Android app they also arrive as notifications.'],
+    ['Krypto-Buch','Crypto book','Käufe sortieren und ausklappen, Euro-Zahlungen mit Betrag, Börsen-Schlüssel verschlüsselt sichern. Leertaste übernimmt Vorschläge in allen Feldern.','Sort and expand purchases, euro payments with amount, back up exchange keys encrypted. Space accepts suggestions in all fields.']
+  ]};
+U.whatsNew=()=>{
+  try{
+    const W=U.WN;if(!W||LS('wn-'+W.key)==='1'||document.getElementById('wn-ov'))return;
+    const en=window.I18N&&I18N.lang&&I18N.lang()==='en';
+    const o=document.createElement('div');o.id='wn-ov';o.setAttribute('role','dialog');o.setAttribute('aria-modal','true');
+    o.style.cssText='position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:16px';
+    o.innerHTML='<div style="background:var(--surface,#fff);color:var(--text,inherit);border-radius:16px;max-width:460px;width:100%;max-height:88vh;overflow:auto;padding:20px;box-shadow:0 10px 40px rgba(0,0,0,.3)"><div style="font-size:20px;font-weight:700;margin-bottom:12px">'+esc(en?W.titleEn:W.title)+'</div>'+
+      W.items.map(i=>'<div style="margin:0 0 12px"><div style="font-weight:600">'+esc(en?i[1]:i[0])+'</div><div style="opacity:.75;font-size:14px">'+esc(en?i[3]:i[2])+'</div></div>').join('')+
+      '<button type="button" id="wn-ok" style="width:100%;margin-top:6px;padding:14px;border:0;border-radius:12px;background:var(--accent,#0b6b4d);color:var(--accent-ink,#fff);font:inherit;font-weight:600;cursor:pointer">'+(en?'Got it':'Verstanden')+'</button></div>';
+    document.body.appendChild(o);
+    const done=()=>{LS('wn-'+W.key,'1');o.remove()};
+    o.querySelector('#wn-ok').addEventListener('click',done);
+    o.addEventListener('click',e=>{if(e.target===o)done()});
+    o.querySelector('#wn-ok').focus();
+  }catch(e){}
+};
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',()=>setTimeout(U.whatsNew,900));else setTimeout(U.whatsNew,900);
+
 U.load().then(()=>{if(U.isApk()){if(LS('upd-auto')!=='0')setTimeout(()=>U.check(false),2500)}else{setTimeout(U.webCheck,1500);let t=Date.now();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-t>3e5){t=Date.now();U.webCheck()}})}});
 })();

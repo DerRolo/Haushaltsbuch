@@ -146,7 +146,7 @@ header.top .btn{white-space:nowrap}.gear{display:inline-flex;align-items:center;
     <div><h1>Finanzplan</h1><div class="sum" id="hsum">Lade Daten …</div></div>
     <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
       <div class="sync wait" id="sync"><i></i><span>verbinde …</span></div>
-      <div style="display:flex;gap:6px;align-items:center"><button class="btn sm ghost" data-act="modMenu" aria-label="Modul wählen" title="Modul wählen">Finanzplan ▾</button><button class="btn sm ghost gear" data-act="info" aria-label="Info" title="Info"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div>
+      <div style="display:flex;gap:6px;align-items:center"><button class="btn sm ghost bell" id="bell" data-act="bell" aria-label="Erinnerungen" title="Erinnerungen"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bdg" id="bdg" hidden></span></button><button class="btn sm ghost" data-act="modMenu" aria-label="Modul wählen" title="Modul wählen">Finanzplan ▾</button><button class="btn sm ghost gear" data-act="info" aria-label="Info" title="Info"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg></button></div>
     </div>
   </header>
   <nav class="tabs" id="tabs"></nav>
@@ -276,13 +276,13 @@ I18N.add({"{} 1. Konten anlegen":"{} 1. Create accounts","{} 2. Erste Buchung ei
 I18N.add({"Design":"Design","Hell oder dunkel":"Light or dark","Farbschema":"Color scheme","System":"System","Hell":"Light","Dunkel":"Dark","Ozean":"Ocean","Wald":"Forest","Sonnenuntergang":"Sunset","Lavendel":"Lavender","Rosé":"Rosé","Graphit":"Graphite","Sepia":"Sepia","AMOLED-Schwarz":"AMOLED black"});
 I18N.add({"⚡ Schnell": "⚡ Quick", "Unterwegs schnell erfassen. Hier wird noch nichts gebucht. Die Einträge warten unten im Zwischenspeicher, bis du sie prüfst.": "Capture quickly on the go. Nothing is booked here. Entries wait in the holding area below until you review them.", "Von (Konto)": "From (account)", "Empfänger eintragen oder oben wählen": "Enter a payee or pick one above", "Zwischenspeichern": "Save for later", "Noch nichts zwischengespeichert.": "Nothing saved for later yet.", "ohne Empfänger": "no payee", "Entfernen": "Remove", "Benachrichtigungen": "Notifications", "Alles in Ordnung. Keine Hinweise.": "All good. No notices.", "Ansehen": "View", "Aus dem Zwischenspeicher. Nach dem Buchen wird der Eintrag dort entfernt.": "From the holding area. After booking, the entry is removed there.", "Zurück zu Schnell": "Back to Quick", "Konto antippen oder Empfänger eintragen. Kategorie und Zusatz kommen aus deiner letzten Buchung an denselben Empfänger.": "Tap an account or enter a payee. Category and tag come from your last entry for the same payee.", "Die Kategorie wählst du später beim Buchen.": "You choose the category later when booking.", "Lege zuerst ein Konto an.": "Create an account first.", "Bitte einen Betrag eintragen": "Please enter an amount", "Beleg": "Receipt", "auf dein Okay.": "waiting for your OK.", "Nur Hinweise. Es wird nichts automatisch geändert. „Passt so“ blendet einen Hinweis dauerhaft aus.": "Notices only. Nothing is changed automatically. “Fine as is” hides a notice for good.", "Alle zu diesem": "All to this one", "Löschen": "Delete", "Bearbeiten": "Edit", "Passt so": "Looks fine", "Sicherungen": "Backups", "Jetzt sichern": "Back up now", "Aus Datei": "From file", "Wiederherstellen": "Restore", "Stand wiederherstellen?": "Restore this state?", "Aus Datei wiederherstellen?": "Restore from file?", "Der jetzige Stand wird vorher gesichert.": "The current state is backed up first.", "Sicherung angelegt": "Backup created", "Noch keine.": "None yet.", "Lade …": "Loading …", "Wiederhergestellt": "Restored", "Datei ungültig": "Invalid file"});
 </script>
-<script src="gh.js"></script><script src="fp-core.js"></script><script src="fp-data.js"></script><script src="fp-read.js"></script>
+<script src="changelog.js"></script><script src="upd.js"></script><script src="tutorial.js"></script><script src="gh.js"></script><script src="fp-core.js"></script><script src="fp-rules.js"></script><script src="fp-calc.js"></script><script src="fp-data.js"></script><script src="fp-read.js"></script>
 <script>
 I18N.add({"Finanzplan": "Financial plan", "Finanzplan ▾": "Financial plan ▾", "Übrig pro Monat:": "Left per month:", "Modul wählen": "Choose module", "Übersicht": "Overview", "Plan": "Plan", "Ziele": "Goals", "Investieren": "Investing", "Mehr": "More", "Einnahmen": "Income", "Ausgaben": "Expenses", "Übrig": "Left", "pro Monat": "per month", "Einmalig geplant: Einnahmen {}, Ausgaben {}. Sie zählen nicht im Monatswert.": "Planned one-off: income {}, expenses {}. They are not part of the monthly value.", "{} zugeordnete Buchungen im Haushaltsbuch weichen ab oder fehlen.": "{} assigned bookings in the household book differ or are missing.", "{} zugeordnete Buchung im Haushaltsbuch weicht ab oder fehlt.": "{} assigned booking in the household book differs or is missing.", "Öffne die Position unter „Plan“, um die Änderung zu übernehmen oder die Zuordnung zu entfernen.": "Open the position under “Plan” to accept the change or remove the assignment.", "Zum Plan": "To the plan", "Bereiche": "Areas", "Einnahmen und Ausgaben": "Income and expenses", "noch keine Positionen": "no positions yet", "{} Planposition": "{} plan position", "{} Planpositionen": "{} plan positions", "folgt": "coming", "Investitionen": "Investments", "Rücklagen": "Reserves", "Finanzierungen": "Financing", "Szenarien": "Scenarios", "Steuern und Inflation": "Taxes and inflation", "Der Finanzplan rechnet mit Annahmen. Er liest Daten aus dem Haushaltsbuch (zum Beispiel regelmäßige Buchungen), legt dort aber nie Buchungen an und ändert keine Kontostände. Renditen und Steuerwerte sind später keine Zusagen.": "The financial plan works with assumptions. It reads data from the household book (for example recurring bookings) but never creates bookings there and never changes balances. Returns and tax values will not be promises either.", "Ausgabe planen": "Plan an expense", "Einnahme planen": "Plan an income", "Regelmäßige Buchungen: {}": "Recurring bookings: {}", "Einmalig": "One-off", "Wöchentlich": "Weekly", "Monatlich": "Monthly", "Vierteljährlich": "Quarterly", "Halbjährlich": "Half-yearly", "Jährlich": "Yearly", "prüfen": "check", "beendet {}": "ended {}", "ab {}": "from {}", "einmalig": "one-off", "Alle Beträge sind auf einen Monat umgerechnet. Wöchentlich zählt mit 52 Wochen pro Jahr geteilt durch 12. Einmalige Positionen stehen getrennt. Zugeordnete regelmäßige Buchungen folgen live dem Haushaltsbuch.": "All amounts are converted to one month. Weekly counts with 52 weeks per year divided by 12. One-off positions are shown separately. Assigned recurring bookings follow the household book live.", "Noch nichts eingetragen.": "Nothing entered yet.", "Sparziele mit Zielbetrag, Termin und benötigter Sparrate.": "Savings goals with target amount, date and the savings rate you need.", "ETF- und Aktien-Rechner mit Gebühren, Steuern und Inflation.": "ETF and stock calculators with fees, taxes and inflation.", "Spartöpfe für Auto, Notgroschen, Urlaub und mehr.": "Savings pots for car, emergency fund, holidays and more.", "Kredit- und Tilgungsrechner für Auto, Immobilie und mehr.": "Loan and repayment calculators for car, property and more.", "Mehrere Pläne speichern und vergleichen.": "Save and compare several plans.", "Steuerprofil, Freibeträge und Kaufkraft.": "Tax profile, allowances and purchasing power.", "Dieser Bereich kommt in einem der nächsten Updates.": "This area is coming in one of the next updates.", "Planposition": "Plan position", "Neue Planposition": "New plan position", "Zugeordnete regelmäßige Buchungen": "Assigned recurring bookings", "geändert": "changed", "{} pro Monat · gemerkt: {}": "{} per month · remembered: {}", "{} pro Monat": "{} per month", "Übernehmen": "Accept", "Entfernen": "Remove", "im Haushaltsbuch gelöscht": "deleted in the household book", "pausiert": "paused", "Summe: {} pro Monat. Die Beträge kommen live aus dem Haushaltsbuch.": "Total: {} per month. The amounts come live from the household book.", "Betrag in €": "Amount in €", "Intervall": "Interval", "Beginn (optional)": "Start (optional)", "Ende (optional)": "End (optional)", "Kategorie (optional)": "Category (optional)", "Zuordnung ändern": "Change assignment", "Regelmäßige Buchungen zuordnen": "Assign recurring bookings", "Ausgaben aus dem Haushaltsbuch. Mehrfachauswahl ist möglich.": "Expenses from the household book. You can select several.", "Einnahmen aus dem Haushaltsbuch. Mehrfachauswahl ist möglich.": "Income from the household book. You can select several.", "Suchen": "Search", "Name oder Kategorie": "Name or category", "{} jährlich": "{} yearly", "{} monatlich": "{} monthly", "{} vierteljährlich": "{} quarterly", "{} halbjährlich": "{} half-yearly", "alle {} Monate": "every {} months", "schon zugeordnet in „{}“": "already assigned in “{}”", "Zuordnen ({})": "Assign ({})", "Zurück": "Back", "Keine passenden regelmäßigen Buchungen.": "No matching recurring bookings.", "Über den Finanzplan": "About the financial plan", "Version {}": "Version {}", "Die Daten liegen im selben GitHub-Speicher wie das Haushaltsbuch, im Ordner data/finanz/. Aus dem Haushaltsbuch wird nur gelesen. Der Finanzplan legt dort nie Buchungen an.": "The data is stored in the same GitHub storage as the household book, in the folder data/finanz/. The household book is only read. The financial plan never creates bookings there.", "Bitte einen Namen angeben": "Please enter a name", "Bitte einen Betrag angeben": "Please enter an amount", "Das Ende liegt vor dem Beginn": "The end is before the start", "Position gelöscht": "Position deleted", "Wirklich löschen?": "Really delete?", "nicht verbunden": "not connected", "verbinde …": "connecting …", "Zuerst verbinden": "Connect first", "Der Finanzplan speichert seine Daten im selben GitHub-Speicher wie das Haushaltsbuch. Verbinde dort zuerst deinen Speicher (Einstellungen, Synchronisieren), dann ist er hier sofort bereit.": "The financial plan stores its data in the same GitHub storage as the household book. Connect your storage there first (Settings, Synchronize), then it is ready here right away.", "Haushalt ▾": "Household ▾", "Krypto ▾": "Crypto ▾"});
 </script>
 <script>
 'use strict';
-const APP_VER='4.155';
+const APP_VER='4.156';
 const C=window.FPCORE,D=window.FPDATA;
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -302,13 +302,13 @@ function parseNum(s){s=String(s==null?'':s).trim().replace(/[\s€]/g,'');if(!s)
 const numIn=n=>n===''||n==null?'':String(n).replace('.',',');
 
 /* ---------- State ---------- */
-const S={plan:D.emptyPlan(),rules:{},rulesList:[],view:'uebersicht',booted:false,got:{p:false,c:false},draft:null,pick:null,pend:false};
+const S={plan:D.emptyPlan(),rules:{},rulesList:[],view:'uebersicht',booted:false,got:{p:false,c:false,x:false},extra:D.emptyExtra(),months:new Map(),kats:new Map(),infl:null,sm:today().slice(0,7),draft:null,pick:null,pend:false};
 let acc=null,chain=Promise.resolve(),MH=false,MI=false;
 const enqueue=fn=>{chain=chain.then(fn).catch(e=>toast('Speichern fehlgeschlagen: '+((e&&(e.message||e.code))||e)));return chain};
 const IVN=k=>C.IV[k]?C.IV[k].n:k;
 const IVM={1:'monatlich',3:'vierteljährlich',6:'halbjährlich',12:'jährlich'};
 const TABS=[['uebersicht','Übersicht'],['plan','Plan'],['ziele','Ziele'],['invest','Investieren'],['mehr','Mehr']];
-const MORE=[['ruecklagen','Rücklagen','Spartöpfe für Auto, Notgroschen, Urlaub und mehr.'],['finanzierungen','Finanzierungen','Kredit- und Tilgungsrechner für Auto, Immobilie und mehr.'],['szenarien','Szenarien','Mehrere Pläne speichern und vergleichen.'],['steuern','Steuern und Inflation','Steuerprofil, Freibeträge und Kaufkraft.']];
+const MORE=[['ruecklagen','Rücklagen','Spartöpfe für Auto, Notgroschen, Urlaub und mehr.'],['finanzierungen','Finanzierungen','Kredit- und Tilgungsrechner für Auto, Immobilie und mehr.'],['szenarien','Szenarien','Mehrere Pläne speichern und vergleichen.'],['steuern','Steuern und Inflation','Steuerprofil, Sparer-Pauschbetrag, Inflation und Kaufkraft.'],['soll','Soll-Ist','Plan gegen die Buchungen im Haushaltsbuch.']];
 const SOON={ziele:['Ziele','Sparziele mit Zielbetrag, Termin und benötigter Sparrate.'],invest:['Investitionen','ETF- und Aktien-Rechner mit Gebühren, Steuern und Inflation.']};
 MORE.forEach(m=>SOON[m[0]]=[m[1],m[2]]);
 const MODS=[['h','Haushaltsbuch','index.html?a=h'],['k','Krypto','krypto.html?a=k'],['f','Finanzplan','finanz.html?a=f']];
@@ -325,7 +325,7 @@ function savePlan(){S.plan.v=D.VER;const snap=clone(S.plan);enqueue(()=>acc.writ
 function overview(){return C.uebersicht(S.plan.items,S.rules,today())}
 function setSync(ok,msg){const e=$('#sync');if(!e)return;e.className='sync'+(ok?'':' wait');e.querySelector('span').textContent=msg||''}
 function onStatus(s){setSync(s.state==='ok'||s.state==='busy',s.msg||'')}
-function maybeBoot(){if(S.booted||!(S.got.p&&S.got.c))return;S.booted=true;render()}
+function maybeBoot(){if(S.booted||!(S.got.p&&S.got.c&&S.got.x))return;S.booted=true;render()}
 
 /* ---------- Views ---------- */
 const V={};
@@ -335,8 +335,8 @@ function sumCard(u){
 function warnBanner(u){return u.warn?`<div class="banner"><b>${u.warn} zugeordnete Buchung${u.warn>1?'en':''} im Haushaltsbuch ${u.warn>1?'weichen ab oder fehlen':'weicht ab oder fehlt'}.</b><div class="small muted">Öffne die Position unter „Plan“, um die Änderung zu übernehmen oder die Zuordnung zu entfernen.</div><div class="btns"><button class="btn sm" data-act="go" data-v="plan">Zum Plan</button></div></div>`:''}
 V.uebersicht=()=>{
   const u=overview();
-  const areas=[['plan','Einnahmen und Ausgaben',S.plan.items.length?S.plan.items.length+' Planposition'+(S.plan.items.length>1?'en':''):'noch keine Positionen'],['ziele','Ziele','folgt'],['invest','Investitionen','folgt'],['ruecklagen','Rücklagen','folgt'],['finanzierungen','Finanzierungen','folgt'],['szenarien','Szenarien','folgt'],['steuern','Steuern und Inflation','folgt']];
-  return sumCard(u)+warnBanner(u)+`<div class="card flat"><div style="padding:12px 14px"><h3>Bereiche</h3></div><div class="list">${areas.map(([id,n,st])=>`<button class="kv" data-act="go" data-v="${id}"><span><b>${n}</b></span><span class="muted small">${st}</span></button>`).join('')}</div></div>
+  const ex=S.extra,areas=[['plan','Einnahmen und Ausgaben',S.plan.items.length?S.plan.items.length+' Planposition'+(S.plan.items.length>1?'en':''):'noch keine Positionen'],['ziele','Ziele',ex.ziele.length?ex.ziele.length+' Ziel'+(ex.ziele.length>1?'e':''):'noch keine'],['invest','Investieren','Sparplan-Rechner'],['ruecklagen','Rücklagen',ex.ruecklagen.length?ex.ruecklagen.length+' Rücklage'+(ex.ruecklagen.length>1?'n':''):'noch keine'],['finanzierungen','Finanzierungen',ex.kredite.length?ex.kredite.length+' Kredit'+(ex.kredite.length>1?'e':''):'Kreditrechner'],['szenarien','Szenarien',ex.szenarien.length?ex.szenarien.length+' gespeichert':'vergleichen'],['steuern','Steuern und Inflation','Rechner'],['soll','Soll-Ist','Plan gegen Buchungen']];
+  return sumCard(u)+warnBanner(u)+sollCard()+(ex.ziele.length||ex.ruecklagen.length||ex.kredite.length?mbCard():'')+`<div class="card flat"><div style="padding:12px 14px"><h3>Bereiche</h3></div><div class="list">${areas.map(([id,n,st])=>`<button class="kv" data-act="go" data-v="${id}"><span><b>${n}</b></span><span class="muted small">${st}</span></button>`).join('')}</div></div>
   <div class="small muted">Der Finanzplan rechnet mit Annahmen. Er liest Daten aus dem Haushaltsbuch (zum Beispiel regelmäßige Buchungen), legt dort aber nie Buchungen an und ändert keine Kontostände. Renditen und Steuerwerte sind später keine Zusagen.</div>`;
 };
 function posRow(p){
@@ -354,8 +354,150 @@ V.plan=()=>{
   return sumCard(u)+warnBanner(u)+`<div class="btns"><button class="btn pri" data-act="pNew" data-v="aus">Ausgabe planen</button><button class="btn" data-act="pNew" data-v="ein">Einnahme planen</button></div>`+blk('Einnahmen','ein')+blk('Ausgaben','aus')
    +`<div class="small muted">Alle Beträge sind auf einen Monat umgerechnet. Wöchentlich zählt mit 52 Wochen pro Jahr geteilt durch 12. Einmalige Positionen stehen getrennt. Zugeordnete regelmäßige Buchungen folgen live dem Haushaltsbuch.</div>`;
 };
-const soon=id=>()=>`<div class="card"><h2>${SOON[id][0]}</h2><div class="muted">${SOON[id][1]}</div><div class="small muted" style="margin-top:8px">Dieser Bereich kommt in einem der nächsten Updates.</div></div>`;
-['ziele','invest','ruecklagen','finanzierungen','szenarien','steuern'].forEach(id=>V[id]=soon(id));
+/* ---------- Goals, reserves, loans, investing, scenarios, taxes, plan vs. actual ---------- */
+const K=window.FPCALC,RU=window.FPRULES.RULES;
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}};
+const lsj=k=>{try{return JSON.parse(LS(k))}catch(e){return null}};
+function saveExtra(){S.extra.v=1;const snap=clone(S.extra);enqueue(()=>acc.write.doc(D.DOCS.extra).set(snap));notifSoon()}
+const fld=(id,l,v,x)=>`<div class="field"><label for="${id}">${l}</label><input id="${id}" value="${esc(v==null?'':v)}" autocomplete="off" ${x||''}></div>`;
+const fnum=(id,l,v,x)=>fld(id,l,v===''||v==null?'':numIn(v),'inputmode="decimal" '+(x||''));
+const fsel=(id,l,opts,cur)=>`<div class="field"><label for="${id}">${l}</label><select id="${id}">${opts.map(([k,n])=>`<option value="${esc(k)}" ${String(k)===String(cur)?'selected':''}>${esc(n)}</option>`).join('')}</select></div>`;
+const fchk=(id,l,on)=>`<label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="${id}" ${on?'checked':''}> <span>${l}</span></label>`;
+const gv=id=>{const e=$('#'+id);return e?e.value:''};
+const gn=id=>{const n=parseNum(gv(id));return isNaN(n)?0:n};
+const gc=id=>{const e=$('#'+id);return !!(e&&e.checked)};
+const nfp=new Intl.NumberFormat('de-DE',{maximumFractionDigits:2});const pct=n=>nfp.format(n)+' %';
+const mon=m=>{const[y,mm]=m.split('-');return['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'][+mm-1]+' '+y};
+const effInfl=()=>{const P=S.extra.profil;return P.inflFix?P.infl:(S.infl?S.infl.v:P.infl)};
+const bar=(p,col)=>`<div class="bar"><i style="display:block;height:100%;width:${Math.max(0,Math.min(100,p))}%;background:${col||'var(--accent)'}"></i></div>`;
+function sheet(title,form,body,id,delAct){openModal(`<h2>${title}</h2><form data-form="${form}" style="display:flex;flex-direction:column;gap:12px">${body}<div class="btns"><button class="btn pri" type="submit" style="flex:1">Speichern</button><button class="btn" type="button" data-act="close">Abbrechen</button>${id&&delAct?`<button class="btn dng" type="button" data-act="${delAct}">Löschen</button>`:''}</div></form>`)}
+const disc=t=>`<div class="small muted">${t}</div>`;
+const EST='Das sind Schätzungen mit Annahmen, keine Zusagen und keine Steuer- oder Anlageberatung.';
+
+/* Feasibility card (goals, reserves, loans against the monthly surplus) */
+function mbCard(){
+  const m=K.machbarkeit(overview().saldo,S.extra,today());
+  const txt=m.ok?(m.knapp?'Knapp machbar: wenig Luft nach allen Raten.':'Machbar: nach allen Raten bleibt Geld übrig.'):'Nicht machbar: die Raten sind höher als der Überschuss.';
+  return`<div class="card"><h2>Machbarkeit</h2><div class="grid"><div><h3>Überschuss</h3><div class="big">${sgn(m.saldo)}</div><div class="small muted">laut Plan, pro Monat</div></div><div><h3>Raten</h3><div class="big">${eur(m.summe)}</div><div class="small muted">Ziele, Rücklagen, Kredite</div></div><div><h3>Frei</h3><div class="big ${m.frei<0?'neg':'pos'}">${sgn(m.frei)}</div><div class="small muted">pro Monat</div></div></div>
+  <div class="small ${m.ok?(m.knapp?'':'pos'):'neg'}"><b>${txt}</b></div>${m.posten.length?`<div class="small muted">${m.posten.map(p=>esc(p.name)+' '+eur(p.monat)).join(' · ')}</div>`:''}
+  <div class="small muted">Raten, die schon als Position im Plan stehen, markierst du mit „Steht schon im Plan“. Dann zählen sie nicht doppelt.</div></div>`}
+
+/* ----- Goals ----- */
+V.ziele=()=>{
+  const h=today(),l=S.extra.ziele.slice().sort((a,b)=>(a.termin||'9')<(b.termin||'9')?-1:(a.termin||'9')>(b.termin||'9')?1:0);
+  const row=z=>{const s=K.zielStatus(z,h);
+    const tg=s.status==='erreicht'?'<span class="tag ok">erreicht</span>':s.status==='ueberfaellig'?'<span class="tag warn">überfällig</span>':'';
+    const r=s.status==='ok'?`<b>${eur(s.rate)}</b><br><small class="muted">pro Monat</small>`:s.status==='ueberfaellig'?`<b>${eur(s.rest)}</b><br><small class="muted">fehlt</small>`:`<b>${s.pct} %</b>`;
+    return`<button class="kv" data-act="zEdit" data-id="${esc(z.id)}"><span style="min-width:0"><b>${esc(z.name)}</b> ${tg}<br><small class="muted">${eur(z.gespart)} von ${eur(z.ziel)}${z.termin?' · bis '+pd(z.termin):''}</small>${bar(s.pct)}</span><span class="num" style="text-align:right">${r}</span></button>`};
+  return mbCard()+`<div class="btns"><button class="btn pri" data-act="zNew">Ziel hinzufügen</button></div><div class="card flat"><div class="list">${l.map(row).join('')||'<div class="empty">Noch keine Ziele. Zum Beispiel „Urlaub 2.000 € bis Juli“.</div>'}</div></div>`+disc('Die Rate ist der Restbetrag geteilt durch die Monate bis zum Termin, ohne Zinsen. Der angefangene Monat zählt voll.');
+};
+function zSheet(z){S.draft={kind:'z',id:z.id||''};sheet(z.id?'Ziel':'Neues Ziel','zSave',fld('z-n','Name',z.name||'','required')+`<div class="row2">${fnum('z-z','Zielbetrag in €',z.ziel||'')}${fnum('z-g','Schon gespart in €',z.gespart||'')}</div>`+fld('z-t','Termin (optional)',z.termin||'','type="date"')+fchk('z-p','Steht schon im Plan',z.imPlan),z.id,'zDel')}
+
+/* ----- Reserves ----- */
+V.ruecklagen=()=>{
+  const ng=K.notgroschen(overview().aus),sum=S.extra.ruecklagen.reduce((a,x)=>a+x.betrag,0);
+  const row=x=>{const p=x.soll>0?Math.round(x.betrag/x.soll*100):0;return`<button class="kv" data-act="rEdit" data-id="${esc(x.id)}"><span style="min-width:0"><b>${esc(x.name)}</b><br><small class="muted">${eur(x.betrag)}${x.soll?' von '+eur(x.soll):''}${x.monat?' · '+eur(x.monat)+' pro Monat':''}</small>${x.soll?bar(p):''}</span><span class="num"><b>${x.soll?p+' %':eur(x.betrag)}</b></span></button>`};
+  return`<div class="card"><h2>Notgroschen</h2><div class="muted">Empfehlung: ${RU.annahmen.notgroschenMonate} Monatsausgaben aus deinem Plan, also <b>${eur(ng)}</b>. Zurückgelegt in Rücklagen: <b>${eur(sum)}</b>.</div>${ng>0?bar(sum/ng*100,sum>=ng?'var(--pos)':'var(--accent)'):''}<div class="small muted">Das ist eine Faustregel, kein Muss.</div></div><div class="btns"><button class="btn pri" data-act="rNew">Rücklage hinzufügen</button></div><div class="card flat"><div class="list">${S.extra.ruecklagen.map(row).join('')||'<div class="empty">Noch keine Rücklagen. Zum Beispiel „Auto-Reparatur“.</div>'}</div></div>`};
+function rSheet(x){S.draft={kind:'r',id:x.id||''};sheet(x.id?'Rücklage':'Neue Rücklage','rSave',fld('r-n','Name',x.name||'','required')+`<div class="row2">${fnum('r-b','Aktuell zurückgelegt in €',x.betrag||'')}${fnum('r-s','Soll in € (optional)',x.soll||'')}</div>`+fnum('r-m','Monatlicher Beitrag in € (optional)',x.monat||'')+fchk('r-p','Der Beitrag steht schon im Plan',x.imPlan),x.id,'rlDel')}
+
+/* ----- Loans ----- */
+function kInfo(k){const rate=k.rate>0?k.rate:K.kreditRate(k.betrag,k.zins,k.monate);const pl=K.kreditPlan(k.betrag,k.zins,{monate:k.monate,rate:k.rate>0?k.rate:undefined,sonder:k.sonder});return{rate,pl,rest:K.kreditRestHeute(k,today())}}
+V.finanzierungen=()=>{
+  const row=k=>{const i=kInfo(k);return`<button class="kv" data-act="kEdit" data-id="${esc(k.id)}"><span style="min-width:0"><b>${esc(k.name)}</b><br><small class="muted">${eur(k.betrag)} · ${pct(k.zins)} · ${i.pl.ok?i.pl.monate+' Monate':'Rate prüfen'}${k.start?' · Rest heute '+eur(i.rest.rest):''}</small></span><span class="num"><b>${eur(i.rate)}</b><br><small class="muted">pro Monat</small></span></button>`};
+  return`<div class="btns"><button class="btn pri" data-act="kNew">Kredit hinzufügen</button></div><div class="card flat"><div class="list">${S.extra.kredite.map(row).join('')||'<div class="empty">Noch keine Finanzierung. Du kannst auch nur rechnen: „Kredit hinzufügen“, „Berechnen“.</div>'}</div></div>`+disc('Annuitätendarlehen mit gleichbleibender Rate. Der Zins ist der Sollzins pro Jahr. Gebühren, Zinsbindung und Restschuld am Ende der Bindung rechnet die App nicht. '+EST)};
+function kSheet(k){S.draft={kind:'k',id:k.id||''};sheet(k.id?'Finanzierung':'Neue Finanzierung','kSave',fld('k-n','Name',k.name||'','required')+`<div class="row2">${fnum('k-b','Betrag in €',k.betrag||'')}${fnum('k-z','Zins pro Jahr in %',k.zins===0?'0':k.zins||'')}</div><div class="row2">${fnum('k-m','Laufzeit in Monaten',k.monate||'')}${fnum('k-r','Rate in € (leer = berechnen)',k.rate||'')}</div><div class="row2">${fnum('k-s','Sondertilgung pro Monat in €',k.sonder||'')}${fld('k-d','Beginn (optional)',k.start||'','type="date"')}</div>`+fchk('k-p','Die Rate steht schon im Plan',k.imPlan)+`<div class="btns"><button type="button" class="btn" data-act="kCalc">Berechnen</button></div><div id="k-res"></div>`,k.id,'kDel')}
+function kRead(){return K.normKredit({id:S.draft&&S.draft.id||undefined,name:gv('k-n'),betrag:gn('k-b'),zins:gn('k-z'),monate:gn('k-m'),rate:gn('k-r'),sonder:gn('k-s'),start:gv('k-d'),imPlan:gc('k-p')})}
+function kCalc(){const k=kRead(),e=$('#k-res');if(!e)return;
+  if(!(k.betrag>0)||!(k.rate>0||k.monate>0)){e.innerHTML='<div class="small muted">Trage Betrag und Laufzeit oder Rate ein.</div>';return}
+  const pl=K.kreditPlan(k.betrag,k.zins,{monate:k.monate,rate:k.rate>0?k.rate:undefined,sonder:k.sonder});
+  if(!pl.ok){e.innerHTML='<div class="small neg"><b>Die Rate deckt nicht einmal die Zinsen.</b> Erhöhe die Rate oder senke den Zins.</div>';return}
+  e.innerHTML=`<div class="card" style="background:var(--soft)"><div class="grid"><div><h3>Rate</h3><div class="big">${eur(pl.rate)}</div></div><div><h3>Laufzeit</h3><div class="big">${pl.monate} <span class="small muted">Monate</span></div></div><div><h3>Zinsen</h3><div class="big">${eur(pl.zinsen)}</div></div></div><div class="small muted">Gesamt zurückgezahlt: ${eur(pl.gesamt)}</div>
+  <div style="overflow:auto"><table class="small" style="width:100%;text-align:right"><tr class="muted"><th style="text-align:left">Jahr</th><th>Zinsen</th><th>Tilgung</th><th>Rest</th></tr>${pl.jahre.map(j=>`<tr><td style="text-align:left">${j.jahr}</td><td>${eur(j.zinsen)}</td><td>${eur(j.tilgung)}</td><td>${eur(j.rest)}</td></tr>`).join('')}</table></div></div>`}
+
+/* ----- Investing (savings plan) ----- */
+const FONDS=[['aktien','Aktienfonds / ETF (30 % steuerfrei)'],['misch','Mischfonds (15 % steuerfrei)'],['immo','Immobilienfonds (60 % steuerfrei)'],['sonst','Sonstiges, Zinsen, Einzelaktien (0 %)']];
+function spState(){const P=S.extra.profil,sp=S.extra.sp;return{start:sp.start,rate:sp.rate,jahre:sp.jahre,dynamik:P.dynamik,rendite:P.rendite,ter:P.ter,fonds:P.fonds,veranlagung:P.veranlagung,kirche:P.kirche,infl:effInfl()}}
+function spHtml(){
+  const o=spState(),r=K.sparplan(o);const step=Math.max(1,Math.round(r.verlauf.length/6));
+  const rows=r.verlauf.filter((v,i)=>(i+1)%step===0||i===r.verlauf.length-1);
+  return`<div class="grid"><div><h3>Vor Steuern</h3><div class="big">${eur(r.brutto)}</div><div class="small muted">Eingezahlt ${eur(r.eingezahlt)}</div></div><div><h3>Nach Steuern</h3><div class="big pos">${eur(r.netto)}</div><div class="small muted">Steuer ca. ${eur(r.steuer)}</div></div><div><h3>Kaufkraft heute</h3><div class="big">${eur(r.real)}</div><div class="small muted">bei ${pct(o.infl)} Inflation</div></div></div>
+  <div class="small muted">Gewinn ${eur(r.gewinn)} vor Steuern. Steuer: ${(r.satz*100).toFixed(2).replace('.',',')} % auf den steuerpflichtigen Teil nach Teilfreistellung und Sparer-Pauschbetrag, alles am Ende auf einmal gerechnet.</div>
+  <div style="overflow:auto"><table class="small" style="width:100%;text-align:right"><tr class="muted"><th style="text-align:left">Nach</th><th>Eingezahlt</th><th>Wert</th></tr>${rows.map(v=>`<tr><td style="text-align:left">${v.jahr} Jahren</td><td>${eur(v.eingezahlt)}</td><td>${eur(v.wert)}</td></tr>`).join('')}</table></div>`}
+V.invest=()=>{const P=S.extra.profil,sp=S.extra.sp;
+  return`<div class="card"><h2>Sparplan-Rechner</h2><div class="row2">${fnum('sp-start','Startbetrag in €',sp.start)}${fnum('sp-rate','Sparrate pro Monat in €',sp.rate)}</div><div class="row2">${fnum('sp-jahre','Laufzeit in Jahren',sp.jahre)}${fnum('sp-dyn','Ratenerhöhung pro Jahr in %',P.dynamik)}</div><div class="row2">${fnum('pf-rendite','Rendite pro Jahr in % (Annahme)',P.rendite)}${fnum('pf-ter','Kosten pro Jahr in % (z. B. ETF)',P.ter)}</div>${fsel('pf-fonds','Art der Anlage',FONDS,P.fonds)}<div id="sp-res" style="display:flex;flex-direction:column;gap:10px">${spHtml()}</div></div>
+  ${disc('Die Rendite ist eine Annahme, keine Prognose. Echte Renditen schwanken stark und können negativ sein. Die Inflation kommt aus „Steuern und Inflation“. Vorabpauschale und Verlustverrechnung rechnet die App nicht mit. '+EST)}`};
+
+/* ----- Scenarios ----- */
+V.szenarien=()=>{
+  const h=today(),base=C.uebersicht(S.plan.items,S.rules,h);
+  const row=s=>{const u=K.szenarioUebersicht(S.plan.items,s,S.rules,h),d=u.saldo-base.saldo;return`<button class="kv" data-act="sEdit" data-id="${esc(s.id)}"><span style="min-width:0"><b>${esc(s.name)}</b><br><small class="muted">Einnahmen ${eur(u.ein)} · Ausgaben ${eur(u.aus)}</small></span><span class="num" style="text-align:right"><b>${sgn(u.saldo)}</b><br><small class="${d>=0?'pos':'neg'}">${sgn(d)} zum Plan</small></span></button>`};
+  return`<div class="card"><h2>Dein Plan heute</h2><div class="grid"><div><h3>Übrig</h3><div class="big">${sgn(base.saldo)}</div><div class="small muted">pro Monat</div></div></div></div><div class="btns"><button class="btn pri" data-act="sNew">Szenario hinzufügen</button></div><div class="card flat"><div class="list">${S.extra.szenarien.map(row).join('')||'<div class="empty">Noch keine Szenarien. Zum Beispiel „Gehalt +10 %“ oder „Ohne Auto“.</div>'}</div></div>`+disc('Ein Szenario ändert deinen Plan nur zum Vergleichen. Dein echter Plan bleibt unverändert.')};
+function sSheet(s){S.draft={kind:'s',id:s.id||''};const ch=new Map((s.aend||[]).map(a=>[a.pid,a])),neu=(s.neu||[]).slice(0,3);while(neu.length<3)neu.push({name:'',art:'aus',betrag:'',iv:'monatlich'});
+  sheet(s.id?'Szenario':'Neues Szenario','sSave',fld('s-n','Name',s.name||'','required')+`<h3>Positionen ändern</h3><div class="small muted">Prozent ändern den Betrag. „Fällt weg“ nimmt die Position heraus. Zugeordnete Buchungen werden mit skaliert.</div>${S.plan.items.map((p,i)=>{const a=ch.get(p.id)||{};return`<div class="row2" style="align-items:end"><div class="field"><label for="s-p${i}">${esc(p.name)} <span class="muted">(${p.art==='ein'?'Einnahme':'Ausgabe'}, ${eur(C.positionWert(p,S.rules).monat)})</span></label><input id="s-p${i}" data-pid="${esc(p.id)}" inputmode="decimal" placeholder="Änderung in %" value="${a.pct?numIn(a.pct):''}"></div><label style="display:flex;gap:6px;align-items:center;padding-bottom:10px"><input type="checkbox" id="s-w${i}" ${a.weg?'checked':''}> Fällt weg</label></div>`}).join('')||'<div class="small muted">Dein Plan hat noch keine Positionen.</div>'}<h3>Zusätzlich</h3>${neu.map((p,i)=>`<div class="row2"><div class="field"><label for="s-nn${i}">Name</label><input id="s-nn${i}" value="${esc(p.name)}" autocomplete="off"></div><div class="field"><label for="s-nb${i}">Pro Monat in €</label><input id="s-nb${i}" inputmode="decimal" value="${p.betrag?numIn(p.betrag):''}"></div></div>${fsel('s-na'+i,'Art',[['aus','Ausgabe'],['ein','Einnahme']],p.art)}`).join('')}`,s.id,'sDel')}
+
+/* ----- Taxes and inflation ----- */
+V.steuern=()=>{
+  const P=S.extra.profil,pr=window.FPRULES.pruefen(today()),inf=S.infl;
+  return`<div class="card"><h2>Steuerprofil</h2>${fsel('pf-ver','Veranlagung',[['einzel','Einzeln (1.000 € Pauschbetrag)'],['zusammen','Zusammen (2.000 € Pauschbetrag)']],P.veranlagung)}${fsel('pf-kirche','Kirchensteuer',[[0,'Keine'],[0.08,'8 % (Bayern, Baden-Württemberg)'],[0.09,'9 % (übrige Länder)']],P.kirche)}${fsel('pf-fonds2','Art der Anlage',FONDS,P.fonds)}<div class="small muted">Gilt für Sparplan und Steuerrechner. Satz auf Kapitalerträge: <b id="pf-satz">${(K.kestFaktor(P.kirche)*100).toFixed(3).replace('.',',')} %</b> (25 % Abgeltungsteuer, 5,5 % Soli darauf, Kirchensteuer).</div></div>
+  <div class="card"><h2>Inflation</h2><div class="muted">${inf?`Aktuell <b>${pct(inf.v)}</b> (Deutschland, ${mon(inf.per)}, Quelle: EZB). Abgerufen im ${mon(inf.m)}.`:'Noch kein Wert abgerufen. Die App holt ihn einmal im Monat, sobald du sie öffnest und online bist.'}</div>
+  ${fchk('pf-infix','Eigene Inflation annehmen statt des abgerufenen Werts',P.inflFix)}${fnum('pf-infl','Eigene Inflation pro Jahr in %',P.infl)}<div class="small muted">Gerechnet wird mit <b id="pf-eff">${pct(effInfl())}</b> pro Jahr. Die aktuelle Rate ist keine Prognose, der Rechner nimmt sie als gleichbleibend an.</div><div class="btns"><button class="btn" data-act="inflNow">Jetzt abrufen</button></div></div>
+  <div class="card"><h2>Kaufkraft</h2><div class="row2">${fnum('kk-b','Betrag in €','1000')}${fnum('kk-j','In Jahren','10')}</div><div id="kk-res">${kkHtml(1000,10)}</div></div>
+  <div class="card"><h2>Steuer auf Gewinn</h2><div class="row2">${fnum('st-g','Gewinn in €','3000')}${fnum('st-u','Pauschbetrag schon genutzt in €','0')}</div><div id="st-res">${stHtml(3000,0)}</div></div>
+  <div class="card"><h2>Regeln</h2><div class="muted">Stand der Steuerregeln: <b>${pd(RU.stand)}</b> (Jahr ${RU.jahr}). ${pr.alt||pr.neuesJahr?'<span class="neg"><b>Neues Jahr: Die Werte können sich geändert haben. Such nach einem App-Update.</b></span>':'Die Regeln kommen mit den App-Updates.'}</div>
+  <div class="small">${RU.quellen.map(q=>`<div>${q.geprueft?'✓':'○'} ${q.u?`<a href="${esc(q.u)}" target="_blank" rel="noopener">${esc(q.n)}</a>`:esc(q.n)}</div>`).join('')}</div>
+  <div class="btns"><button class="btn" data-act="rulesCheck">Regeln prüfen (Update suchen)</button></div></div>`+disc(EST+' Der Rechner kennt keine Einkommensteuer und keine Sonderfälle.')};
+const kkHtml=(b,j)=>{const k=K.kaufkraft(b,effInfl(),j);return`<div class="grid"><div><h3>Wert in ${j} Jahren</h3><div class="big">${eur(k.real)}</div><div class="small muted">Kaufkraft von heute</div></div><div><h3>Nötig dann</h3><div class="big">${eur(k.noetig)}</div><div class="small muted">für denselben Einkauf</div></div></div>`};
+const stHtml=(g,u)=>{const P=S.extra.profil,t=K.kapitalSteuer(g,{fonds:P.fonds,veranlagung:P.veranlagung,kirche:P.kirche,pauschGenutzt:u});return`<div class="grid"><div><h3>Steuer</h3><div class="big ${t.steuer>0?'neg':''}">${eur(t.steuer)}</div></div><div><h3>Netto</h3><div class="big pos">${eur(g-t.steuer)}</div></div></div><div class="small muted">Steuerpflichtig nach Teilfreistellung ${eur(t.steuerpflichtig)}, davon Pauschbetrag ${eur(t.pauschGenutzt)}, zu versteuern ${eur(t.zuVersteuern)}.</div>`};
+
+/* ----- Plan vs. actual ----- */
+const typOf=k=>S.kats.get(k)||null;
+function sollistFor(m){return K.sollIst(S.plan.items,S.rules,S.months.get(m)||[],m+'-15',typOf)}
+V.soll=()=>{
+  const m=S.sm,r=sollistFor(m),has=S.months.has(m);
+  const row=x=>{const over=x.art==='aus'?x.diff>0:x.diff<0;return`<div class="qd"><div class="qm"><b>${esc(x.kat)}</b><small>${x.art==='ein'?'Einnahme':'Ausgabe'} · Plan ${eur(x.soll)}</small>${bar(Math.min(100,x.pct),over?'var(--neg)':'var(--pos)')}</div><div class="qa ${over?'neg':'pos'}">${eur(x.ist)}<br><small class="muted">${x.pct} %</small></div></div>`};
+  return`<div class="card"><div class="segrow"><button class="btn sm" data-act="smPrev">‹</button><b>${mon(m)}</b><button class="btn sm" data-act="smNext">›</button></div>${has?`<div class="grid"><div><h3>Ausgaben Plan</h3><div class="big">${eur(r.soll)}</div></div><div><h3>Gebucht</h3><div class="big ${r.ist>r.soll?'neg':'pos'}">${eur(r.ist)}</div></div></div>`:'<div class="muted">Für diesen Monat gibt es keine Buchungen im Haushaltsbuch.</div>'}</div>
+  <div class="card flat"><div class="list">${r.rows.map(row).join('')||'<div class="empty">Keine Planpositionen mit Kategorie. Trage bei einer Planposition eine Kategorie aus dem Haushaltsbuch ein, dann vergleicht die App sie mit den Buchungen.</div>'}</div></div>`+disc('Verglichen werden Planpositionen mit Kategorie und die Buchungen derselben Kategorie im Haushaltsbuch. Die Namen müssen gleich geschrieben sein. Umbuchungen und Rückerstattungen zählen nicht.')};
+function sollCard(){const m=today().slice(0,7),r=sollistFor(m);if(!r.rows.length||!S.months.has(m))return'';const bad=r.rows.filter(x=>x.art==='aus'&&x.diff>0).length;
+  return`<button class="card kvc" data-act="go" data-v="soll" style="text-align:left;width:100%"><h3>Soll-Ist ${mon(m)}</h3><div class="grid"><div><div class="small muted">Plan</div><b>${eur(r.soll)}</b></div><div><div class="small muted">Gebucht</div><b class="${r.ist>r.soll?'neg':'pos'}">${eur(r.ist)}</b></div></div><div class="small muted">${bad?bad+' Kategorie'+(bad>1?'n':'')+' über Plan':'Alle Kategorien im Plan'} · Tippen für Details</div></button>`}
+
+/* ----- Reminders: bell and system notifications ----- */
+function remState(){return{extra:S.extra,items:S.plan.items,warn:overview().warn}}
+function reminders(){return K.erinnerungen(remState(),today())}
+const seenSet=()=>new Set((lsj('fp-notif')||{}).seen||[]);
+function bellUpdate(){const b=$('#bdg');if(!b)return;let n=0;try{const s=seenSet();n=reminders().filter(e=>!s.has(e.key)).length}catch(e){}b.hidden=!n;b.textContent=n>99?'99+':String(n)}
+const ICO={ziel:'Ziel',ruecklage:'Rücklage',kredit:'Kredit',plan:'Plan',regeln:'Regeln'};
+const GOTO={ziel:'ziele',ruecklage:'ruecklagen',kredit:'finanzierungen',plan:'plan',regeln:'steuern'};
+function bellOpen(){
+  const l=reminders(),s=seenSet();
+  openModal(`<h2>Erinnerungen</h2>${l.length?`<div class="card flat"><div class="list">${l.map(e=>`<button class="kv" data-act="bellGo" data-v="${GOTO[e.typ]||'uebersicht'}"><span style="min-width:0"><span class="tag ${s.has(e.key)?'':'warn'}">${ICO[e.typ]||''}</span> ${esc(e.text)}</span><span class="muted small">›</span></button>`).join('')}</div></div>`:'<div class="empty">Nichts zu erinnern.</div>'}
+  ${nativeLN()?`<label style="display:flex;gap:8px;align-items:center">${'<input type="checkbox" data-act="notifToggle" '+(LS('fp-nat')!=='0'?'checked':'')+'>'} Auch als Android-Benachrichtigung (morgens um 9 Uhr)</label>`:'<div class="small muted">Android-Benachrichtigungen gibt es in der App (APK). Hier im Browser siehst du die Erinnerungen in dieser Liste.</div>'}
+  <div class="btns"><button class="btn" data-act="close">Schließen</button></div>`);
+  LS('fp-notif',JSON.stringify({seen:l.map(e=>e.key).concat([...s]).slice(-500)}));bellUpdate();
+}
+const nativeLN=()=>{try{const C=window.Capacitor;if(!(C&&C.isNativePlatform&&C.isNativePlatform()))return null;return C.registerPlugin?C.registerPlugin('LocalNotifications'):(C.Plugins&&C.Plugins.LocalNotifications)||null}catch(e){return null}};
+let notifT=null;const notifSoon=()=>{clearTimeout(notifT);notifT=setTimeout(()=>{try{bellUpdate();notifSync()}catch(e){}},1500)};
+async function notifSync(){
+  const LN=nativeLN();if(!LN||!S.booted||LS('fp-nat')==='0')return;
+  try{
+    let p=await LN.checkPermissions();
+    if(p.display!=='granted'){if(LS('fp-nperm')==='no')return;p=await LN.requestPermissions();if(p.display!=='granted'){LS('fp-nperm','no');return}}
+    const pend=await LN.getPending();if(pend&&pend.notifications&&pend.notifications.length)await LN.cancel({notifications:pend.notifications.map(n=>({id:n.id}))});
+    const s=seenSet(),h=today(),now=Date.now();
+    const list=K.erinnerungsPlan(remState(),h,14).filter(e=>e.tag>h||!s.has(e.key)).slice(0,40).map((e,i)=>{let at=new Date(e.tag+'T09:00:00');if(at.getTime()<=now)at=new Date(now+60000);return{id:5000+i,title:'Finanzplan',body:e.text,schedule:{at,allowWhileIdle:true}}});
+    if(list.length)await LN.schedule({notifications:list});
+  }catch(e){}
+}
+
+/* ----- Inflation: once a month when the app is opened ----- */
+async function inflLoad(force){
+  const st=lsj('fp-infl');if(!S.infl)S.infl=st;
+  if(!force&&!K.inflFaellig(st,today()))return;
+  try{const ac=new AbortController(),t=setTimeout(()=>ac.abort(),8000);const r=await fetch(K.INFL_URL,{signal:ac.signal,headers:{Accept:'application/json'}});clearTimeout(t);
+    if(!r.ok)throw new Error('http '+r.status);const x=K.parseInflation(await r.json());if(!x)throw new Error('format');
+    S.infl={m:today().slice(0,7),v:x.v,per:x.per};LS('fp-infl',JSON.stringify(S.infl));if(S.booted&&!$('#modal.open'))refresh();if(force)toast('Inflation: '+pct(x.v)+' ('+mon(x.per)+')');return true}
+  catch(e){if(force)toast('Abruf nicht möglich. Es gilt der letzte Wert.');return false}
+}
+
 V.mehr=()=>`<div class="card flat"><div class="list">${MORE.map(([id,n,d])=>`<button class="kv" data-act="go" data-v="${id}"><span style="min-width:0"><b>${n}</b><br><small class="muted">${d}</small></span><span class="muted small">›</span></button>`).join('')}</div></div>`;
 function renderSetup(){
   $('#hsum').textContent='';setSync(false,'nicht verbunden');
@@ -402,7 +544,7 @@ const A={
   go:t=>{S.view=t.dataset.v;render()},
   close:()=>closeModal(),
   modMenu:()=>openModal(`<h2>Modul wählen</h2><div class="card flat"><div class="list">${MODS.map(([k,n,u])=>`<a class="kv" href="${u}" style="text-decoration:none;color:inherit"><span><b>${n}</b></span><span class="num">${k==='f'?'✓':'›'}</span></a>`).join('')}</div></div><div class="btns"><button class="btn" data-act="close">Schließen</button></div>`),
-  info:()=>openModal(`<h2>Über den Finanzplan</h2><div class="small muted">Version ${APP_VER}</div><div>Die Daten liegen im selben GitHub-Speicher wie das Haushaltsbuch, im Ordner data/finanz/. Aus dem Haushaltsbuch wird nur gelesen. Der Finanzplan legt dort nie Buchungen an.</div><div class="btns"><a class="btn" href="index.html?a=h" style="text-decoration:none">Zum Haushaltsbuch</a><button class="btn" data-act="close">Schließen</button></div>`),
+  info:()=>openModal(`<h2>Über den Finanzplan</h2>${window.UPD?UPD.html('Finanzplan',APP_VER,''):'<div class="small muted">Version '+APP_VER+'</div>'}<div>Die Daten liegen im selben GitHub-Speicher wie das Haushaltsbuch, im Ordner data/finanz/. Aus dem Haushaltsbuch wird nur gelesen. Der Finanzplan legt dort nie Buchungen an.</div><div class="btns"><button class="btn" data-act="tut">Tutorial</button><a class="btn" href="index.html?a=h" style="text-decoration:none">Zum Haushaltsbuch</a><button class="btn" data-act="close">Schließen</button></div>`),
   pNew:t=>{S.draft=newDraft(t.dataset.v);posSheet()},
   pEdit:t=>{const p=S.plan.items.find(x=>x.id===t.dataset.id);if(!p)return;S.draft={id0:p.id,name:p.name,art:p.art,betrag:numIn(p.betrag),iv:p.iv,start:p.start,ende:p.ende,kategorie:p.kategorie,refs:clone(p.refs||[])};posSheet()},
   pArt:t=>{collectDraft();const d=S.draft;d.art=t.dataset.v;const want=d.art==='ein'?'in':'out';d.refs=d.refs.filter(r=>r.typ===want);posSheet()},
@@ -426,6 +568,51 @@ const FORMS={
     savePlan();closeModal();render();toast('Gespeichert');
   }
 };
+
+/* ----- Actions and forms for the new areas ----- */
+const byId=(l,id)=>l.find(x=>x.id===id);
+function del2(t,list,after){if(t.dataset.confirm==='1'){S.extra[list]=S.extra[list].filter(x=>x.id!==S.draft.id);saveExtra();closeModal();render();toast('Gelöscht');return}t.dataset.confirm='1';t.textContent='Wirklich löschen?'}
+Object.assign(A,{
+  zNew:()=>zSheet({}),zEdit:t=>{const z=byId(S.extra.ziele,t.dataset.id);if(z)zSheet(z)},zDel:t=>del2(t,'ziele'),
+  rNew:()=>rSheet({}),rEdit:t=>{const x=byId(S.extra.ruecklagen,t.dataset.id);if(x)rSheet(x)},rlDel:t=>del2(t,'ruecklagen'),
+  kNew:()=>kSheet({}),kEdit:t=>{const k=byId(S.extra.kredite,t.dataset.id);if(k){kSheet(k);kCalc()}},kDel:t=>del2(t,'kredite'),kCalc:()=>kCalc(),
+  sNew:()=>sSheet({}),sEdit:t=>{const s=byId(S.extra.szenarien,t.dataset.id);if(s)sSheet(s)},sDel:t=>del2(t,'szenarien'),
+  smPrev:()=>{const[y,m]=S.sm.split('-').map(Number),d=new Date(y,m-2,1);S.sm=d.getFullYear()+'-'+pad(d.getMonth()+1);render()},
+  smNext:()=>{const[y,m]=S.sm.split('-').map(Number),d=new Date(y,m,1);S.sm=d.getFullYear()+'-'+pad(d.getMonth()+1);render()},
+  inflNow:async()=>{await inflLoad(true);render()},
+  rulesCheck:()=>{if(window.UPD){A.info();setTimeout(()=>{try{UPD.check&&UPD.check()}catch(e){}},50)}else toast('Update-Suche nicht verfügbar')},
+  bell:()=>bellOpen(),bellGo:t=>{closeModal();S.view=t.dataset.v;render()},
+  notifToggle:t=>{LS('fp-nat',t.checked?'1':'0');if(t.checked){LS('fp-nperm',null);notifSync()}},
+  tut:()=>openModal(window.TUT?TUT.html('f','close'):'<div class="empty">Kein Tutorial</div>')
+});
+Object.assign(FORMS,{
+  zSave:()=>{const n=gv('z-n').trim();if(!n)return toast('Bitte einen Namen angeben');const ziel=gn('z-z');if(!(ziel>0))return toast('Bitte einen Zielbetrag angeben');
+    const old=byId(S.extra.ziele,S.draft.id),z=K.normZiel(Object.assign({},old||{},{id:S.draft.id||undefined,name:n,ziel,gespart:gn('z-g'),termin:gv('z-t'),imPlan:gc('z-p')}));
+    S.extra.ziele=old?S.extra.ziele.map(x=>x.id===old.id?z:x):S.extra.ziele.concat([z]);saveExtra();closeModal();render();toast('Gespeichert')},
+  rSave:()=>{const n=gv('r-n').trim();if(!n)return toast('Bitte einen Namen angeben');
+    const old=byId(S.extra.ruecklagen,S.draft.id),x=K.normRuecklage(Object.assign({},old||{},{id:S.draft.id||undefined,name:n,betrag:gn('r-b'),soll:gn('r-s'),monat:gn('r-m'),imPlan:gc('r-p')}));
+    S.extra.ruecklagen=old?S.extra.ruecklagen.map(y=>y.id===old.id?x:y):S.extra.ruecklagen.concat([x]);saveExtra();closeModal();render();toast('Gespeichert')},
+  kSave:()=>{const k=kRead();if(!k.name)return toast('Bitte einen Namen angeben');if(!(k.betrag>0))return toast('Bitte einen Betrag angeben');if(!(k.monate>0||k.rate>0))return toast('Bitte Laufzeit oder Rate angeben');
+    const old=byId(S.extra.kredite,S.draft.id);k.id=S.draft.id||k.id;S.extra.kredite=old?S.extra.kredite.map(y=>y.id===old.id?k:y):S.extra.kredite.concat([k]);saveExtra();closeModal();render();toast('Gespeichert')},
+  sSave:()=>{const n=gv('s-n').trim();if(!n)return toast('Bitte einen Namen angeben');
+    const aend=[];S.plan.items.forEach((p,i)=>{const pc_=gn('s-p'+i),w=gc('s-w'+i);if(pc_||w)aend.push({pid:p.id,pct:pc_,weg:w})});
+    const neu=[];for(let i=0;i<3;i++){const nm=gv('s-nn'+i).trim(),b=gn('s-nb'+i);if(nm&&b>0)neu.push({name:nm,art:gv('s-na'+i)==='ein'?'ein':'aus',betrag:b,iv:'monatlich'})}
+    const old=byId(S.extra.szenarien,S.draft.id),s=K.normSzenario(Object.assign({},old||{},{id:S.draft.id||undefined,name:n,aend,neu}));
+    S.extra.szenarien=old?S.extra.szenarien.map(y=>y.id===old.id?s:y):S.extra.szenarien.concat([s]);saveExtra();closeModal();render();toast('Gespeichert')}
+});
+/* Live updates of calculators and profile fields (saved when the field is left) */
+function readSp(){const sp=S.extra.sp,P=S.extra.profil,g=(id,f)=>{if($('#'+id))f(gn(id))};
+  g('sp-start',v=>sp.start=v);g('sp-rate',v=>sp.rate=v);g('sp-jahre',v=>sp.jahre=Math.min(60,Math.max(0,v)));g('sp-dyn',v=>P.dynamik=v);g('pf-rendite',v=>P.rendite=v);g('pf-ter',v=>P.ter=v);
+  if($('#pf-fonds'))P.fonds=gv('pf-fonds');if($('#pf-fonds2'))P.fonds=gv('pf-fonds2');if($('#pf-ver'))P.veranlagung=gv('pf-ver');if($('#pf-kirche'))P.kirche=+gv('pf-kirche')||0;
+  if($('#pf-infl'))P.infl=gn('pf-infl');if($('#pf-infix'))P.inflFix=gc('pf-infix')}
+function liveCalc(ev){const id=ev.target&&ev.target.id||'';
+  if(/^(sp-|pf-)/.test(id)){readSp();const r=$('#sp-res');if(r)r.innerHTML=spHtml();const e=$('#pf-eff');if(e)e.textContent=pct(effInfl());const s=$('#pf-satz');if(s)s.textContent=(K.kestFaktor(S.extra.profil.kirche)*100).toFixed(3).replace('.',',')+' %';if($('#st-res'))$('#st-res').innerHTML=stHtml(gn('st-g'),gn('st-u'));if($('#kk-res'))$('#kk-res').innerHTML=kkHtml(gn('kk-b'),gn('kk-j'));return id}
+  if(/^kk-/.test(id)){$('#kk-res').innerHTML=kkHtml(gn('kk-b'),gn('kk-j'));return}
+  if(/^st-/.test(id)){$('#st-res').innerHTML=stHtml(gn('st-g'),gn('st-u'));return}
+  if(/^k-/.test(id)&&$('#k-res')&&$('#k-res').innerHTML)kCalc()}
+document.addEventListener('input',ev=>{liveCalc(ev)});
+document.addEventListener('change',ev=>{const id=ev.target&&ev.target.id||'';if(/^(sp-|pf-)/.test(id)){liveCalc(ev);saveExtra()}});
+
 document.addEventListener('click',ev=>{const t=ev.target.closest('[data-act]');if(ev.target.id==='modal'){closeModal();return}if(t&&A[t.dataset.act])A[t.dataset.act](t,ev)});
 document.addEventListener('submit',ev=>{ev.preventDefault();const f=ev.target;if(FORMS[f.dataset.form])FORMS[f.dataset.form](f)});
 document.addEventListener('input',ev=>{if(ev.target.id==='pk-q'&&S.pick){S.pick.q=ev.target.value;$('#pk-list').innerHTML=pickRows()}});
@@ -433,7 +620,7 @@ document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset&&t.datase
 
 /* ---------- Frame ---------- */
 function renderTabs(){$('#tabs').innerHTML=TABS.map(([id,l])=>`<button class="${S.view===id||(id==='mehr'&&MORE.some(m=>m[0]===S.view))?'on':''}" data-act="go" data-v="${id}">${l}</button>`).join('')}
-function updateHeader(){const e=$('#hsum');if(!S.booted){e.textContent='Lade Daten …';return}const u=overview();e.innerHTML='Übrig pro Monat: <b>'+sgn(u.saldo)+'</b>'}
+function updateHeader(){try{bellUpdate()}catch(e){}const e=$('#hsum');if(!S.booted){e.textContent='Lade Daten …';return}const u=overview();e.innerHTML='Übrig pro Monat: <b>'+sgn(u.saldo)+'</b>'}
 function render(){renderTabs();updateHeader();const m=$('#main');if(!S.booted){m.innerHTML='<div class="empty">Lade Daten …</div>';return}m.innerHTML=V[S.view]();window.scrollTo(0,0)}
 function refresh(){if($('#modal.open')){S.pend=true;updateHeader();return}const y=window.scrollY;renderTabs();updateHeader();if(S.booted){$('#main').innerHTML=V[S.view]();window.scrollTo(0,y)}}
 window.addEventListener('langchange',()=>{render()});
@@ -443,16 +630,26 @@ function start(){
   const c=window.HBX&&HBX.ghLoad();
   if(!c){renderSetup();return}
   const db=HBX.ghMake(c,onStatus);acc=FPREAD.makeAccess(db);
-  const timer=setTimeout(()=>{S.got.p=S.got.c=true;maybeBoot()},6000);
+  const timer=setTimeout(()=>{S.got.p=S.got.c=S.got.x=true;maybeBoot()},6000);
   acc.read.doc(D.DOCS.plan).onSnapshot(s=>{
     if(!S.got.p||!s.metadata.hasPendingWrites)S.plan=s.exists?D.migratePlan(clone(s.data())):D.emptyPlan(); /* the first snapshot always wins (unsynced local changes of an earlier visit must show up); later own writes are echoes */
     S.got.p=true;if(S.booted)refresh();else maybeBoot();
   });
   acc.read.doc('config/main').onSnapshot(s=>{
     const cfg=s.exists?s.data():null,list=(cfg&&Array.isArray(cfg.regeln)?cfg.regeln:[]).filter(r=>r&&r.id);
-    S.rulesList=clone(list);S.rules=C.regelnMap(S.rulesList);S.got.c=true;if(S.booted)refresh();else maybeBoot();
+    S.rulesList=clone(list);S.rules=C.regelnMap(S.rulesList);S.kats=new Map(((cfg&&Array.isArray(cfg.kats)?cfg.kats:[])).filter(k=>k&&k.n).map(k=>[k.n,k.typ]));S.got.c=true;if(S.booted)refresh();else maybeBoot();
+  });
+  acc.read.doc(D.DOCS.extra).onSnapshot(s=>{
+    if(!S.got.x||!s.metadata.hasPendingWrites)S.extra=s.exists?D.migrateExtra(clone(s.data())):D.emptyExtra();
+    S.got.x=true;if(S.booted)refresh();else maybeBoot();
+  });
+  acc.read.collection('monate').onSnapshot(s=>{
+    s.docChanges().forEach(ch=>{const id=ch.doc.id;if(ch.type==='removed')S.months.delete(id);else S.months.set(id,clone(ch.doc.data().e||[]))});
+    if(S.booted)refresh();
   });
   acc.startSync();
+  inflLoad();notifSoon();
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){inflLoad();notifSoon()}});
 }
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 start();

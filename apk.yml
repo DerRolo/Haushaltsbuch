@@ -200,6 +200,7 @@ jobs:
           # Erlaubnis zum Installieren und Dateifreigabe für den Cache-Ordner
           MF=android/app/src/main/AndroidManifest.xml
           grep -q REQUEST_INSTALL_PACKAGES "$MF" || sed -i 's#<application#<uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />\n    <application#' "$MF"
+          grep -q POST_NOTIFICATIONS "$MF" || sed -i 's#<application#<uses-permission android:name="android.permission.POST_NOTIFICATIONS" />\n    <application#' "$MF"
           mkdir -p android/app/src/main/res/xml
           cat > android/app/src/main/res/xml/file_paths.xml <<XML
           <?xml version="1.0" encoding="utf-8"?>
