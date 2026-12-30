@@ -1,5 +1,24 @@
 [
  {
+  "v": "4.160",
+  "d": "30.12.2026",
+  "neu": [
+   "Börse bearbeiten: Auswahl, ob die Gebühr bei Auszahlungen zur Menge dazukommt oder darin enthalten ist"
+  ],
+  "fix": [
+   "Einzahlungen bei einer Börse wurden verworfen, wenn kurz vorher eine fast gleich große Auszahlung bei einer anderen gebucht war. Dadurch fehlten sie und erschienen als Abweichung",
+   "Abweichungen: Knöpfe stehen nebeneinander statt untereinander"
+  ]
+ },
+ {
+  "v": "4.159",
+  "d": "30.12.2026",
+  "fix": [
+   "Binance: Bei Auszahlungen wurde die Gebühr doppelt abgezogen, dadurch blieb ein Restbestand stehen. Neue Abrufe rechnen richtig",
+   "Schon gebuchte Auszahlungen lassen sich unter Prüfen mit „Binance-Gebühr korrigieren“ nach Bestätigung berichtigen"
+  ]
+ },
+ {
   "v": "4.158",
   "d": "30.12.2026",
   "neu": [

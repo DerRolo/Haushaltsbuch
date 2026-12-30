@@ -56,7 +56,7 @@ function create(o){
     /* 2 Einzahlungen / Auszahlungen */
     if(op.parts.money!==false){
       await part('Einzahlungen',async()=>{const L=wins(from,to,90);for(let i=0;i<L.length;i++){prog('Einzahlungen '+(i+1)+'/'+L.length);const a=await call('/sapi/v1/capital/deposit/hisrec',{startTime:L[i][0],endTime:L[i][1],limit:1000,status:1},true);(a||[]).forEach(x=>{R.deposits.push(x);R.coins.add(x.coin)})}});
-      await part('Auszahlungen',async()=>{const L=wins(from,to,90);for(let i=0;i<L.length;i++){prog('Auszahlungen '+(i+1)+'/'+L.length);const a=await call('/sapi/v1/capital/withdraw/history',{startTime:L[i][0],endTime:L[i][1],limit:1000,status:6},true);(a||[]).forEach(x=>{R.withdrawals.push(x);R.coins.add(x.coin)})}});
+      await part('Auszahlungen',async()=>{const L=wins(from,to,90);for(let i=0;i<L.length;i++){prog('Auszahlungen '+(i+1)+'/'+L.length);const a=await call('/sapi/v1/capital/withdraw/history',{startTime:L[i][0],endTime:L[i][1],limit:1000,status:6},true);(a||[]).forEach(x=>{R.withdrawals.push(Object.assign({net:true},x));R.coins.add(x.coin)})}});
       await part('Euro-Ein-/Auszahlungen',async()=>{const L=wins(from,to,30);for(const ty of[0,1])for(let i=0;i<L.length;i++){prog('Euro '+(ty?'Auszahlungen ':'Einzahlungen ')+(i+1)+'/'+L.length);const f=await call('/sapi/v1/fiat/orders',{transactionType:ty,beginTime:L[i][0],endTime:L[i][1],rows:500,page:1},true);(f&&f.data||[]).forEach(x=>R.fiat.push(Object.assign({ty},x)))}});
       await part('Kartenkäufe',async()=>{const L=wins(from,to,30);for(const ty of[0,1])for(let i=0;i<L.length;i++){prog('Karten-/Bankkäufe '+(i+1)+'/'+L.length);const f=await call('/sapi/v1/fiat/payments',{transactionType:ty,beginTime:L[i][0],endTime:L[i][1],rows:500,page:1},true);(f&&f.data||[]).forEach(x=>{R.pay.push(Object.assign({ty},x));R.coins.add(x.cryptoCurrency)})}})}
     /* 3 Convert, Staub */
@@ -95,9 +95,9 @@ function toDrafts(R,agg,opt){opt=opt||{};const P=opt.p||'bn',N=opt.n||'Binance';
   const tx=[],st={skipped:0,fiatSkip:0};
   const hxOk=h=>h&&!/^off-?chain/i.test(h)&&!/internal/i.test(h);
   for(const x of R.deposits){const h=hxOk(x.txId)?String(x.txId):'';tx.push({t:'transfer',d:iso(x.insertTime||x.completeTime),a:x.coin,as:+x.amount,b:x.coin,bs:+x.amount,eur:0,w:'',w2:'$W',url:h,src:P+'d:'+(x.id||x.txId),note:N+' Einzahlung'+(x.network?' ('+x.network+')':'')+(x.address?' von Adresse '+x.address:''),cp:x.address||undefined})}
-  for(const x of R.withdrawals){const fee=+x.transactionFee||0,net=Math.max(0,+x.amount-fee),h=hxOk(x.txId)?String(x.txId):'';
+  for(const x of R.withdrawals){const fee=+x.transactionFee||0,net=x.net?+x.amount:Math.max(0,+x.amount-fee),h=hxOk(x.txId)?String(x.txId):'';
     const t={t:'transfer',d:String(x.completeTime||x.applyTime).replace(' ','T').slice(0,19),a:x.coin,as:net,b:x.coin,bs:net,eur:0,w:'$W',w2:'',url:h,src:P+'w:'+(x.id||x.txId),note:N+' Auszahlung'+(x.network?' ('+x.network+')':'')+(x.address?' an Adresse '+x.address:''),cp:x.address||undefined};
-    if(fee>0){t.fc=x.coin;t.fs=fee;t.fe=0;t.fest=2}tx.push(t)}
+    if(fee>0){t.fc=x.coin;t.fs=fee;t.fe=0;t.fest=2}if(x.net)t.fk=1;tx.push(t)}
   for(const x of R.fiat){if(String(x.fiatCurrency||x.currency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}if(!/success|complet|finish/i.test(x.status||''))continue;
     const am=+(x.amount||x.indicatedAmount);if(!(am>0))continue;tx.push({t:x.ty?'aus':'ein',d:iso(x.updateTime||x.createTime),a:'€',as:am,eur:am,src:P+'f:'+x.orderNo,note:N+' Euro '+(x.ty?'Auszahlung':'Einzahlung')+(x.method?' ('+x.method+')':'')})}
   for(const x of R.pay){if(!/success|complet/i.test(x.status||''))continue;if(String(x.fiatCurrency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}

@@ -23,4 +23,18 @@ setTimeout(()=>{const w=d.window;w.eval("S.wallets=[{id:'b',n:'Binance',st:'akti
  ok(run([o,n,Object.assign({},n,{i:'n2',src:'gtd:8'})]).length===3,'zwei mögliche Partner: nichts verbinden');
  ok(run([o,Object.assign({},n,{as:100,bs:100})]).length===2,'andere Menge: nichts');
  ok(run([o,Object.assign({},n,{d:'2027-01-05T13:00:00'})]).length===2,'zu spät: nichts');
+ const B=require(path.join(W,'bn.js'));
+ const D=B.toDrafts({deposits:[],withdrawals:[{net:true,coin:'TRX',amount:'173',transactionFee:'2',completeTime:'2026-12-30 12:55:00',id:'1'}],fiat:[],pay:[],convert:[],dust:[],rewards:[],fills:[]},()=>({tx:[],st:{}}));
+ ok(D.tx[0].as===173&&D.tx[0].fs===2&&D.tx[0].fk===1,'Binance: Gebühr nur einmal');
+ w.confirm=()=>true;w.eval('S.tx='+JSON.stringify([{i:'a',t:'transfer',d:'2026-12-30T12:55:00',w:'b',w2:'',a:'TRX',as:171,b:'TRX',bs:171,fc:'TRX',fs:2,src:'bnw:1'}])+';feeFix();feeFix()');
+ ok(w.eval('S.tx[0].as')===173&&w.eval('feeFixL().length')===0,'alte Buchung wird genau einmal korrigiert');
+ // Ganzer Weg mit echten Mengen: erst Binance, dann Gate (alte Buchungen ohne und neue mit Gebührenkorrektur)
+ const R=[['ETH',.0006,.0002],['BTC',.00006,.00002],['ETH',1.20297721,.0002],['XRP',120.6,.2],['TRX',173,2],['BNB',.57952911,.00001],['BTC',.07520072,.00002],['ADA',1268.345204,1.5]];
+ const sum=(x)=>Math.round((x[1]+x[2])*1e8)/1e8,dep=R.map((x,i)=>({t:'transfer',d:'2026-12-30T12:50:00',w:'',w2:'$W',a:x[0],as:sum(x),b:x[0],bs:sum(x),src:'gtd:'+i}));
+ for(const neu of[false,true]){const wd=R.map((x,i)=>({t:'transfer',d:'2026-12-30T12:55:00',w:'$W',w2:'',a:x[0],as:neu?sum(x):x[1],b:x[0],bs:neu?sum(x):x[1],fc:x[0],fs:x[2],fk:neu?1:undefined,src:'bnw:'+i}));
+  w.eval('S.tx=[];applyImport('+JSON.stringify(wd)+",'b',true);applyImport("+JSON.stringify(dep)+",'g',true)");const s=JSON.parse(w.eval('JSON.stringify(S.tx)'));
+  ok(s.length===8&&s.every(t=>t.w==='b'&&t.w2==='g'),(neu?'neu':'alt')+': 8 Auszahlungen + 8 Eingänge = 8 Transfers ('+s.length+')');
+  w.eval('applyImport('+JSON.stringify(dep)+",'g',true)");ok(w.eval('S.tx.length')===8,'zweiter Abruf bucht nichts doppelt')}
+ // Gebühren-Einstellung hin und zurück
+ ok(w.eval("(()=>{const t={t:'transfer',a:'TRX',as:173,fc:'TRX',fs:2,src:'kcw:1'};feeApply(t,'top');const a=t.as;feeApply(t,'top');const b=t.as;feeApply(t,'in');return [a,b,t.as].join()})()")==='175,175,173','Gebühr je Börse umrechnen');
  console.log(fails?'FEHLER':'ALLE TESTS OK');process.exit(fails?1:0)},500);

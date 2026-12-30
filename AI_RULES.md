@@ -354,3 +354,10 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 
 ## 4.158
 - **Börse → Börse automatisch (Wunsch des Nutzers, Ausnahme zu „kein automatisches Paaren“):** `pairHalves()` läuft in `applyImport` und verbindet Abgang ohne Ziel mit Eingang ohne Herkunft (beide API, gleicher Coin, Menge netto oder netto+Gebühr, -1 h bis +48 h, Hash darf nicht widersprechen, genau ein Partner). Die zweite Quelle steht in `src2` (für `sameTx`). Test: `tests/ttransfer.js`.
+
+## 4.159
+- **Binance-Auszahlungen:** `amount` der Binance-API gilt als Menge ohne Gebühr (`net:true`, `fk=1` an der Buchung). KuCoin und Crypto.com übergeben weiter Menge inkl. Gebühr. Alte Buchungen werden nur per Knopf korrigiert (`feeFix`). Gate ist in diesem Punkt nicht geprüft.
+
+## 4.160
+- **`sameTx`:** Eingang (`w` leer) und Auszahlung (`w2` leer) sind nie Dubletten; API-Sätze verschiedener Börsen auch nicht. Sonst verschwinden Eingänge. Test dafür immer über `applyImport`, nicht nur über `pairHalves`.
+- **Gebühr je Börse:** `wallet.fee` = '' / 'top' / 'in', angewendet mit `feeApply`.

@@ -59,6 +59,6 @@ const ez={dataSets:[{series:{'0:0:0:0:0:0':{observations:{'0':[2.3]}}}}],structu
   const bd=w.document.querySelector('#bdg');ok(bd&&!bd.hidden&&bd.textContent==='1','Glocke: Zähler 1 (Rücklage „Auto“ unter der Hälfte)');
   click(w,'#bell');ok(/Rücklage „Auto“/.test(sheet(w)),'Glocke öffnet die Liste mit der Rücklagen-Erinnerung');ok(w.document.querySelector('#bdg').hidden,'Nach dem Öffnen ist der Zähler weg (gesehen)');click(w,'[data-act="close"]');
   // Info mit Update-Bereich und Tutorial
-  click(w,'[data-act="info"]');ok(/Version 4\.15\d/.test(sheet(w)),'Info zeigt Version und Update-Bereich');
+  click(w,'[data-act="info"]');ok(/Version 4\.1\d\d/.test(sheet(w)),'Info zeigt Version und Update-Bereich');
   console.log(fails?'FEHLER: '+fails:'ALLE TESTS OK');process.exit(fails?1:0);
 })().catch(e=>{console.log('ABBRUCH',e.message);process.exit(1)});

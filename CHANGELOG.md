@@ -2,6 +2,21 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.160 (30.12.2026)
+
+**Neu**
+- Börse bearbeiten: Auswahl, ob die Gebühr bei Auszahlungen zur Menge dazukommt oder darin enthalten ist
+
+**Behoben**
+- Einzahlungen bei einer Börse wurden verworfen, wenn kurz vorher eine fast gleich große Auszahlung bei einer anderen gebucht war. Dadurch fehlten sie und erschienen als Abweichung
+- Abweichungen: Knöpfe stehen nebeneinander statt untereinander
+
+## 4.159 (30.12.2026)
+
+**Behoben**
+- Binance: Bei Auszahlungen wurde die Gebühr doppelt abgezogen, dadurch blieb ein Restbestand stehen. Neue Abrufe rechnen richtig
+- Schon gebuchte Auszahlungen lassen sich unter Prüfen mit „Binance-Gebühr korrigieren“ nach Bestätigung berichtigen
+
 ## 4.158 (30.12.2026)
 
 **Neu**
