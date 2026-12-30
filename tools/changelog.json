@@ -1,5 +1,22 @@
 [
  {
+  "v": "4.158",
+  "d": "30.12.2026",
+  "neu": [
+   "Krypto-Buch: Auszahlung bei einer Börse und passende Einzahlung bei einer anderen (per API) werden beim Abruf automatisch zu einem Transfer verbunden, wenn es genau einen Partner gibt"
+  ]
+ },
+ {
+  "v": "4.157",
+  "d": "30.12.2026",
+  "fix": [
+   "Krypto-Buch: Auszahlungen ohne bekanntes Ziel wurden als Börse → dieselbe Börse angezeigt. Jetzt steht dort „Ziel unbekannt“, bei Einzahlungen „Herkunft unbekannt“",
+   "Krypto-Buch: Beim Bearbeiten eines Transfers bleibt eine unbekannte Seite unbekannt, statt still das erste Wallet zu übernehmen",
+   "Binance: Euro-Ein- und Auszahlungen mit Status „Finished“ werden nicht mehr übersprungen",
+   "Börsen-Abruf: Hinweise und Fehler stehen nach dem automatischen Eintragen im Protokoll"
+  ]
+ },
+ {
   "v": "4.156",
   "d": "25.12.2026",
   "neu": [

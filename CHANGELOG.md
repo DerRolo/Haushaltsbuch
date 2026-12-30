@@ -2,6 +2,19 @@
 
 Quelle: `changelog.json`. Daraus entstehen `changelog.js` (Anzeige in den Einstellungen) und diese Datei (`python3 gen_changelog.py`).
 
+## 4.158 (30.12.2026)
+
+**Neu**
+- Krypto-Buch: Auszahlung bei einer Börse und passende Einzahlung bei einer anderen (per API) werden beim Abruf automatisch zu einem Transfer verbunden, wenn es genau einen Partner gibt
+
+## 4.157 (30.12.2026)
+
+**Behoben**
+- Krypto-Buch: Auszahlungen ohne bekanntes Ziel wurden als Börse → dieselbe Börse angezeigt. Jetzt steht dort „Ziel unbekannt“, bei Einzahlungen „Herkunft unbekannt“
+- Krypto-Buch: Beim Bearbeiten eines Transfers bleibt eine unbekannte Seite unbekannt, statt still das erste Wallet zu übernehmen
+- Binance: Euro-Ein- und Auszahlungen mit Status „Finished“ werden nicht mehr übersprungen
+- Börsen-Abruf: Hinweise und Fehler stehen nach dem automatischen Eintragen im Protokoll
+
 ## 4.156 (25.12.2026)
 
 **Neu**

@@ -348,3 +348,9 @@ Diese Punkte sind Entscheidungen des Nutzers oder feste technische Vorgaben. Nic
 - **Neuerungen-Meldung:** `UPD.WN` in `upd.js`, einmal pro `key` und Gerät (`localStorage wn-<key>`). Beim nächsten Update `key`, Titel und Einträge ändern, sonst erscheint nichts Neues.
 - **Namen in `A` (finanz.html):** Aktionsnamen sind global. Neue Aktionen nie wie vorhandene benennen (`rDel` gehört zur Zuordnung, Rücklage löschen heißt `rlDel`).
 - Tests: `tests/tfp2.js`, `tests/tfz.js`, `tests/tfz2.js`, `tests/twn.js`.
+
+## 4.157
+- **Transfer mit leerer Seite:** Ein leeres `w`/`w2` nie durch das andere Wallet ersetzen (weder in der Anzeige noch im Formular). Anzeige: „Ziel unbekannt“ / „Herkunft unbekannt“. Test: `tests/ttransfer.js`.
+
+## 4.158
+- **Börse → Börse automatisch (Wunsch des Nutzers, Ausnahme zu „kein automatisches Paaren“):** `pairHalves()` läuft in `applyImport` und verbindet Abgang ohne Ziel mit Eingang ohne Herkunft (beide API, gleicher Coin, Menge netto oder netto+Gebühr, -1 h bis +48 h, Hash darf nicht widersprechen, genau ein Partner). Die zweite Quelle steht in `src2` (für `sameTx`). Test: `tests/ttransfer.js`.

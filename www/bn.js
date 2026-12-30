@@ -98,7 +98,7 @@ function toDrafts(R,agg,opt){opt=opt||{};const P=opt.p||'bn',N=opt.n||'Binance';
   for(const x of R.withdrawals){const fee=+x.transactionFee||0,net=Math.max(0,+x.amount-fee),h=hxOk(x.txId)?String(x.txId):'';
     const t={t:'transfer',d:String(x.completeTime||x.applyTime).replace(' ','T').slice(0,19),a:x.coin,as:net,b:x.coin,bs:net,eur:0,w:'$W',w2:'',url:h,src:P+'w:'+(x.id||x.txId),note:N+' Auszahlung'+(x.network?' ('+x.network+')':'')+(x.address?' an Adresse '+x.address:''),cp:x.address||undefined};
     if(fee>0){t.fc=x.coin;t.fs=fee;t.fe=0;t.fest=2}tx.push(t)}
-  for(const x of R.fiat){if(String(x.fiatCurrency||x.currency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}if(!/success|complet/i.test(x.status||''))continue;
+  for(const x of R.fiat){if(String(x.fiatCurrency||x.currency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}if(!/success|complet|finish/i.test(x.status||''))continue;
     const am=+(x.amount||x.indicatedAmount);if(!(am>0))continue;tx.push({t:x.ty?'aus':'ein',d:iso(x.updateTime||x.createTime),a:'€',as:am,eur:am,src:P+'f:'+x.orderNo,note:N+' Euro '+(x.ty?'Auszahlung':'Einzahlung')+(x.method?' ('+x.method+')':'')})}
   for(const x of R.pay){if(!/success|complet/i.test(x.status||''))continue;if(String(x.fiatCurrency||'').toUpperCase()!=='EUR'){st.fiatSkip++;continue}
     const src=+x.sourceAmount,fee=+x.totalFee||0,ob=+x.obtainAmount;if(!(src>0&&ob>0))continue;
